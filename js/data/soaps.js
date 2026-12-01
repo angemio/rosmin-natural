@@ -161,7 +161,7 @@ export const SOAPS = [
       wordBottomColor: '#68421B',
       wordBottomSize: 'calc(74 * var(--u))',
       wordBottomShadow: 'drop',
-      haloBg: '#E6CBA9',
+      haloBg: '#C7DFD3',
       glassBg: '#FFFFFF',
       wingBg: '#E6CFA0',
       actionBg: '#68421B',
