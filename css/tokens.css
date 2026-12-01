@@ -1,0 +1,34 @@
+/* ==========================================================================
+   ROSMIN Natural — Tokens exactos del archivo de Figma (TKkfG1xKuPtdbeX3jubzG5)
+   ========================================================================== */
+
+:root {
+  /* Colores base */
+  --base-fondo: #F4F8EE;
+  --base-fondo-tarjeta: #FFFFFF;
+  --base-fondo-seccion: #E2F0CB;
+  --surface-cream: #FAF6F0;
+
+  /* Textos y acciones */
+  --texto-principal: #232B22;
+  --texto-secundario: #6E655F;
+  --texto-suave: #5A544E;
+
+  /* Pasteles exactos de Figma */
+  --durazno-pastel: #FFE5D9;
+  --amarillo-mantequilla: #FFF3B0;
+  --malva-suave: #D4A5A5;
+  --boton-wasa: #25D366;
+
+  /* Sombras de Figma */
+  --shadow-card: 0 10px 28px -6px rgba(35, 43, 34, 0.06), 0 2px 6px -1px rgba(35, 43, 34, 0.03);
+  --shadow-sheet: 0 -8px 30px 0 rgba(20, 31, 18, 0.16);
+  --shadow-btn-dark: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+
+  /* Tipografías exactas de Figma */
+  --font-serif: 'Playfair Display', Georgia, serif;
+  --font-cormorant: 'Cormorant Garamond', Georgia, serif;
+  --font-script: 'Allura', cursive;
+  --font-sans: 'Lato', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: 'Montserrat', sans-serif;
+}

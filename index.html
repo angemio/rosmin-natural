@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ROSMIN Natural — Jabones Artesanales</title>
+  <link rel="icon" href="./assets/logo-rosmin.png" type="image/png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Allura&family=Cormorant+Garamond:wght@600&family=Lato:wght@400;700;900&family=Montserrat:wght@700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="./css/tokens.css">
+  <link rel="stylesheet" href="./css/styles.css">
+  <link rel="stylesheet" href="./css/detail.css">
+</head>
+<body>
+  <div class="app-canvas">
+    <!-- Header con degradado verde bosque (Figma 23:15 + 20:255) -->
+    <header class="navbar-fade">
+      <div class="navbar-top">
+        <a class="brand-lockup" href="#coleccion">
+          <h1 class="brand-title">ROSMIN</h1>
+          <span class="brand-sub">NATURAL</span>
+          <span class="brand-script">Jabones Artesanales</span>
+        </a>
+
+        <a class="hero-cta-pill" href="#coleccion">
+          <span>Conoce tus jabones favoritos</span>
+          <span aria-hidden="true">→</span>
+        </a>
+
+        <button id="header-cart-btn" class="navbar-cart-btn" type="button" aria-label="Ver pedido">
+          <img src="./assets/icon-bag-header.svg" alt="" width="20" height="20">
+          <span id="header-cart-badge" class="navbar-cart-badge" data-count="0">0</span>
+        </button>
+      </div>
+
+      <!-- Nuestra Colección + 4 filtros pastel (Figma 20:255) -->
+      <div id="coleccion" class="collection-head">
+        <div class="collection-title-row">
+          <h2 class="collection-title">Nuestra Colección</h2>
+          <span id="collection-count" class="collection-count">8 jabones hechos a mano</span>
+        </div>
+        <div id="filter-bar" class="filter-bar" role="group" aria-label="Filtrar colección"></div>
+      </div>
+    </header>
+
+    <!-- Catálogo: Tarjeta Arma tu propio combo + Grid de 8 jabones (Figma 20:256) -->
+    <main class="catalog-main">
+      <article class="combo-promo-card">
+        <div class="combo-promo-left">
+          <span class="combo-promo-tag">A TU MEDIDA</span>
+          <div class="combo-promo-visual">
+            <img class="combo-promo-img" src="./assets/combo-soaps.jpg" alt="Todos los jabones ROSMIN" width="128" height="128">
+          </div>
+          <p class="combo-promo-note">Precios base en Barra Clásica</p>
+        </div>
+
+        <div class="combo-promo-right">
+          <div>
+            <h3 class="combo-promo-title">Arma tu<br>propio combo</h3>
+            <p class="combo-promo-desc">Combina aromas y elige<br>el molde de cada jabón.</p>
+            <div class="combo-promo-prices">
+              <span id="promo-duo">2 jabones · RD$520</span>
+              <span id="promo-trio">3 jabones · RD$750</span>
+            </div>
+          </div>
+          <button id="open-combo-btn" class="combo-promo-cta" type="button">
+            <span>Elegir mi combo</span>
+            <span aria-hidden="true">→</span>
+          </button>
+        </div>
+      </article>
+
+      <div id="soap-grid" class="soap-grid"></div>
+    </main>
+
+    <!-- Sección 5: Confianza Botánica (Figma 20:355) -->
+    <section class="trust-section" aria-label="Confianza botánica">
+      <div class="trust-box">
+        <span class="trust-pill">100% Natural • Hecho a Mano</span>
+        <h3 class="trust-heading">Tu piel también merece un poquito de<br>naturaleza</h3>
+        <div class="trust-cards">
+          <div class="trust-card">
+            <span class="trust-emoji" aria-hidden="true">🌿</span>
+            <div>
+              <h4 class="trust-card-title">Rutina de<br>Autocuidado</h4>
+              <p class="trust-card-desc">Sin químicos agresivos, con aceites y extractos puros.</p>
+            </div>
+          </div>
+          <div class="trust-card">
+            <span class="trust-emoji" aria-hidden="true">🎁</span>
+            <div>
+              <h4 class="trust-card-title">Ideal para Regalo</h4>
+              <p class="trust-card-desc">Empaque artesanal con sello ROSMIN listo para sorprender.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sección 6: Footer Mínimo (Figma 20:375) -->
+    <footer class="site-footer">
+      <p class="footer-brand">ROSMIN NATURAL</p>
+      <p class="footer-script">Hechos con amor</p>
+      <p class="footer-wa">
+        Pedidos directos por WhatsApp:
+        <a id="footer-wa-link" href="https://wa.me/18099498662" target="_blank" rel="noopener noreferrer">809-949-8662</a>
+      </p>
+    </footer>
+  </div>
+
+  <!-- Carrito flotante inferior -->
+  <button id="floating-cart-btn" class="floating-cart" type="button" aria-label="Abrir carrito">
+    <span class="floating-cart__left">
+      <span class="floating-cart__icon-wrap" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 7h12l-1 13H7L6 7z"></path>
+          <path d="M9 7a3 3 0 0 1 6 0"></path>
+        </svg>
+      </span>
+      <span class="floating-cart__copy">
+        <span class="floating-cart__title">Ver mi pedido</span>
+        <span id="floating-cart-pill" class="floating-cart__pill">0 jabones · RD$0</span>
+      </span>
+    </span>
+    <span class="floating-cart__arrow" aria-hidden="true">→</span>
+  </button>
+
+  <!-- Vista de Detalle (Figma 39:433 y 70:12..70:847) -->
+  <div id="detail-overlay" class="detail-overlay" role="dialog" aria-modal="true" hidden>
+    <svg width="0" height="0" style="position:absolute;pointer-events:none" aria-hidden="true">
+      <defs>
+        <filter id="word-inner-shadow" x="-5%" y="-5%" width="110%" height="110%">
+          <feOffset dx="0" dy="3"></feOffset>
+          <feGaussianBlur stdDeviation="2.4" result="offset-blur"></feGaussianBlur>
+          <feComposite operator="out" in="SourceGraphic" in2="offset-blur" result="inverse"></feComposite>
+          <feFlood flood-color="#000000" flood-opacity="0.34" result="color"></feFlood>
+          <feComposite operator="in" in="color" in2="inverse" result="shadow"></feComposite>
+          <feComposite operator="over" in="shadow" in2="SourceGraphic"></feComposite>
+        </filter>
+      </defs>
+    </svg>
+    <article id="detail-frame" class="detail-frame">
+      <div class="detail-botanicals" aria-hidden="true">
+        <img class="b-left" src="./assets/botanical-left-oats.svg" alt="">
+        <img class="b-right" src="./assets/botanical-right-leaves.svg" alt="">
+      </div>
+
+      <header class="detail-header">
+        <div class="detail-nav">
+          <button id="detail-close-btn" class="detail-back-btn" type="button" aria-label="Volver">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M15 18l-6-6 6-6"></path>
+            </svg>
+          </button>
+
+          <div class="detail-brand">
+            <span class="detail-brand__title">ROSMIN</span>
+            <span class="detail-brand__sub">NATURAL</span>
+          </div>
+
+          <button id="detail-cart-btn" class="detail-cart-btn" type="button" aria-label="Carrito">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M6 7h12l-1 13H7L6 7z"></path>
+              <path d="M9 7a3 3 0 0 1 6 0"></path>
+            </svg>
+            <span id="detail-cart-count">0</span>
+          </button>
+        </div>
+
+        <div class="detail-title-row">
+          <div>
+            <h2 id="detail-title" class="detail-title">Avena &amp; Arroz</h2>
+            <p id="detail-subtitle" class="detail-subtitle"></p>
+          </div>
+          <span id="detail-weight" class="detail-weight">100 g</span>
+        </div>
+
+        <div class="detail-mold-row">
+          <span class="detail-mold-label">FORMA DEL JABÓN:</span>
+          <button id="detail-mold-btn" class="detail-mold-btn" type="button">
+            <span id="detail-mold-label">Barra Clásica</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M6 9l6 6 6-6"></path>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <div class="detail-hero">
+        <div class="detail-hero-stage">
+          <div id="detail-word-top" class="detail-word-top" aria-hidden="true">AVENA</div>
+          <div id="detail-word-bottom" class="detail-word-bottom" aria-hidden="true">ARROZ</div>
+          <div class="detail-halo" aria-hidden="true"></div>
+          <div id="detail-garnish-layer" class="detail-garnish-layer" aria-hidden="true"></div>
+          <img id="detail-soap-photo" class="detail-soap-photo" src="./assets/soap-avena-arroz.png" alt="">
+        </div>
+      </div>
+
+      <div class="detail-bottom">
+        <div class="detail-card">
+          <p id="detail-card-desc" class="detail-card-desc"></p>
+          <div id="detail-pills" class="detail-pills"></div>
+          <div id="detail-extra-details" class="detail-extra-details"></div>
+        </div>
+
+        <div class="detail-qty-row">
+          <button id="detail-qty-minus" class="detail-wing detail-wing--left" type="button" aria-label="Disminuir cantidad">−</button>
+          <div class="detail-qty-center">
+            <span id="detail-qty-num" class="detail-qty-num">1</span>
+            <span class="detail-qty-label">Cantidad</span>
+          </div>
+          <button id="detail-qty-plus" class="detail-wing detail-wing--right" type="button" aria-label="Aumentar cantidad">+</button>
+        </div>
+
+        <button id="detail-combo-pill" class="detail-combo-pill" type="button">
+          ¿Más variedad? Arma tu combo →
+        </button>
+
+        <div class="detail-cta-wrap">
+          <button id="detail-add-btn" class="detail-cta" type="button">
+            <span class="detail-cta__left">
+              <span class="detail-cta__icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M6 7h12l-1 13H7L6 7z"></path>
+                  <path d="M9 7a3 3 0 0 1 6 0"></path>
+                </svg>
+              </span>
+              <span class="detail-cta__label">Agregar al carrito</span>
+            </span>
+            <span id="detail-cta-price" class="detail-cta__price">RD$280</span>
+          </button>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <!-- Elegir molde · jabón individual (Figma 836:165) -->
+  <div id="mold-modal" class="modal-backdrop modal-backdrop--sub" role="dialog" aria-modal="true" hidden>
+    <div class="dialog-box">
+      <div class="dialog-head">
+        <div>
+          <h2 class="dialog-title">Dale forma a tu jabón</h2>
+          <p class="dialog-sub">Precio por unidad · Barra Clásica RD$280</p>
+        </div>
+        <button id="mold-close-btn" class="close-circle" type="button" aria-label="Cerrar">×</button>
+      </div>
+      <div id="mold-list" class="mold-list" role="radiogroup"></div>
+    </div>
+  </div>
+
+  <!-- Arma tu propio combo (Figma 901:6) -->
+  <div id="combo-modal" class="modal-backdrop" role="dialog" aria-modal="true" hidden>
+    <div class="sheet-shell">
+      <header class="combo-topbar">
+        <button id="combo-close-btn" class="combo-back" type="button" aria-label="Volver al catálogo">‹</button>
+        <div class="combo-brand">
+          <span class="combo-brand__title">ROSMIN</span>
+          <span class="combo-brand__sub">NATURAL · HECHO A MANO</span>
+        </div>
+        <img class="combo-logo" src="./assets/logo-rosmin.png" alt="Logo ROSMIN Natural" width="56" height="56">
+      </header>
+
+      <div class="combo-scroll">
+        <div class="combo-hero">
+          <img class="combo-hero__img" src="./assets/combo-soaps.jpg" alt="Colección de jabones artesanales ROSMIN">
+          <button id="combo-to-cart-btn" class="combo-hero__cart-link" type="button">Ver mi carrito →</button>
+        </div>
+
+        <h2 class="combo-h2">Arma tu propio combo</h2>
+        <p class="combo-sub">Mezcla tus favoritos. Dale forma a cada jabón.</p>
+
+        <p class="combo-step-title">1. Elige el tamaño de tu combo</p>
+        <div id="combo-size-row" class="combo-size-row"></div>
+
+        <p class="combo-step-title">2. Elige tus jabones y sus moldes</p>
+        <div id="combo-slots" class="combo-slots"></div>
+
+        <button id="combo-upsell-btn" class="combo-upsell" type="button">
+          <span class="combo-upsell__t">¿Uno más para tu ritual?</span>
+          <span id="combo-upsell-sub" class="combo-upsell__s">3 jabones por RD$750 · Ahorra RD$90 →</span>
+        </button>
+      </div>
+
+      <div class="combo-dock">
+        <div class="combo-dock-row">
+          <span>Base del combo</span>
+          <strong id="combo-base-val">RD$520</strong>
+        </div>
+        <div class="combo-dock-row">
+          <span>Extra por moldes</span>
+          <strong id="combo-extra-val">+RD$0</strong>
+        </div>
+        <button id="combo-save-btn" class="combo-dock-btn" type="button">
+          <span id="combo-save-label">Agregar combo al carrito</span>
+          <span id="combo-total-val" class="combo-dock-price">RD$520</span>
+        </button>
+        <p class="combo-dock-note">Floral +RD$35 y Masajeador +RD$45 por jabón.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Elegir aroma · menú del combo (Figma 836:136) -->
+  <div id="aroma-modal" class="modal-backdrop modal-backdrop--sub" role="dialog" aria-modal="true" hidden>
+    <div class="dialog-box">
+      <div class="dialog-head">
+        <div>
+          <h2 class="dialog-title">Elige tu jabón</h2>
+          <p class="dialog-sub">Puedes repetir tus favoritos.</p>
+        </div>
+        <button id="aroma-close-btn" class="close-circle" type="button" aria-label="Cerrar">×</button>
+      </div>
+      <div id="aroma-list" class="aroma-list"></div>
+    </div>
+  </div>
+
+  <!-- Carrito único · Combos e individuales (Figma 831:6) -->
+  <div id="cart-modal" class="modal-backdrop" role="dialog" aria-modal="true" hidden>
+    <div class="sheet-shell">
+      <div class="cart-top-brand">
+        <img class="cart-top-brand__leaves" src="./assets/botanical-leaves-cart.svg" alt="" aria-hidden="true">
+        <div class="cart-top-brand__name">
+          <strong>ROSMIN</strong>
+          <span>NATURAL</span>
+        </div>
+        <img class="cart-top-brand__logo" src="./assets/logo-rosmin.png" alt="Logo ROSMIN Natural" width="62" height="62">
+      </div>
+
+      <div class="cart-white-sheet">
+        <div class="cart-peach-head">
+          <img class="cart-peach-head__leaves" src="./assets/botanical-leaves-cart.svg" alt="" aria-hidden="true">
+          <div class="cart-grab" aria-hidden="true"></div>
+          <p class="cart-eyebrow">TU CARRITO</p>
+          <div class="cart-head-row">
+            <h2 class="cart-h2">Tu pedido</h2>
+            <button id="cart-close-btn" class="cart-close-btn" type="button" aria-label="Cerrar carrito">×</button>
+          </div>
+          <div class="cart-sub-row">
+            <span id="cart-count-text" class="cart-count-text">0 jabones en total</span>
+            <button id="cart-open-fav-top" class="cart-add-one-btn" type="button">Añadir jabón +</button>
+          </div>
+        </div>
+
+        <div class="cart-list-scroll">
+          <div id="cart-items" style="display:grid; gap:10px;"></div>
+
+          <div>
+            <div class="cart-note-head">
+              <label for="cart-note">¿Algo que debamos saber?</label>
+              <span>Opcional</span>
+            </div>
+            <textarea id="cart-note" class="cart-note-area" placeholder="Por ejemplo: es para un regalo…"></textarea>
+          </div>
+
+          <button id="cart-open-fav-bottom" class="cart-more-btn" type="button">
+            Añadir más jabones individuales +
+          </button>
+        </div>
+
+        <div class="cart-summary">
+          <div class="cart-sum-row">
+            <span>Combos</span>
+            <strong id="cart-combos-total">RD$0</strong>
+          </div>
+          <div class="cart-sum-row">
+            <span>Jabones individuales</span>
+            <strong id="cart-singles-total">RD$0</strong>
+          </div>
+          <div class="cart-sum-total">
+            <span>Total del pedido</span>
+            <strong id="cart-grand-total">RD$0</strong>
+          </div>
+          <p class="cart-sum-note">Entrega y pago a coordinar por WhatsApp.</p>
+        </div>
+
+        <div class="cart-wa-footer">
+          <a id="cart-wa-btn" class="cart-wa-btn" href="https://wa.me/18099498662" target="_blank" rel="noopener noreferrer">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12.03 2a9.94 9.94 0 0 0-8.44 15.19L2 22l4.94-1.56A9.95 9.95 0 1 0 12.03 2Zm5.78 14.08c-.24.68-1.4 1.3-1.94 1.38-.5.08-1.13.11-1.83-.11-.42-.14-.97-.32-1.67-.62-2.94-1.27-4.86-4.24-5-4.44-.15-.2-1.2-1.6-1.2-3.05s.76-2.16 1.03-2.46c.27-.3.59-.37.79-.37h.57c.18 0 .43-.07.67.51.25.6.84 2.07.92 2.22.07.15.12.33.02.53-.1.2-.15.33-.3.5-.15.18-.31.4-.44.54-.15.15-.3.31-.13.6.17.3.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.36 1.46.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.72.81 2.02.96.3.15.49.22.56.34.08.13.08.73-.16 1.41Z"></path>
+            </svg>
+            <span>Enviar pedido por WhatsApp</span>
+          </a>
+          <p class="cart-wa-disclaimer">Se enviará tu lista para confirmar disponibilidad.<br>No se realizará ningún cobro aquí.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Añadir jabones individuales · Mismo carrito (Figma 849:469) -->
+  <div id="favorites-modal" class="modal-backdrop modal-backdrop--sub" role="dialog" aria-modal="true" hidden>
+    <div class="dialog-box">
+      <div class="dialog-head">
+        <div>
+          <h2 class="dialog-title">Suma tus favoritos</h2>
+          <p class="dialog-sub">Cada toque añade 1 jabón al mismo carrito.</p>
+        </div>
+        <button id="fav-close-btn" class="close-circle" type="button" aria-label="Cerrar">×</button>
+      </div>
+      <div id="fav-list" class="fav-list"></div>
+      <div class="fav-footer">
+        <p id="fav-footer-sum" class="fav-footer-sum">0 jabones · RD$0</p>
+        <button id="fav-done-btn" class="fav-done-btn" type="button">Listo, ver mi carrito</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

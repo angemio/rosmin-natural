@@ -1,0 +1,1677 @@
+/* ==========================================================================
+   ROSMIN Natural — Estilos 1:1 del archivo de Figma (Mobile-first 393px)
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  overflow-x: clip;
+  scroll-behavior: smooth;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  overflow-x: clip;
+  background-color: var(--base-fondo);
+  color: var(--texto-principal);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+textarea,
+a {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  border: 0;
+  padding: 0;
+  background: none;
+  cursor: pointer;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+/* Contenedor mobile-first 1:1 con Figma (393px -> 372px inner) */
+.app-canvas {
+  position: relative;
+  width: 100%;
+  max-width: 430px;
+  min-height: 100dvh;
+  margin-inline: auto;
+  background-color: var(--base-fondo);
+  padding-bottom: 120px;
+}
+
+@media (min-width: 768px) {
+  .app-canvas {
+    max-width: 820px;
+  }
+}
+
+/* ==========================================================================
+   Header · navbar fade (Figma 23:15)
+   ========================================================================== */
+.navbar-fade {
+  position: relative;
+  width: 100%;
+  padding: 24px 10.5px 18px;
+  background: linear-gradient(
+    180deg,
+    rgba(39, 54, 38, 0.92) 2.88%,
+    rgba(58, 78, 56, 0.72) 43.27%,
+    rgba(128, 152, 122, 0.28) 75.96%,
+    rgba(128, 152, 122, 0) 100%
+  );
+}
+
+.navbar-top {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 0;
+}
+
+.navbar-cart-btn {
+  position: absolute;
+  top: 4px;
+  right: 10px;
+  width: 40px;
+  height: 40px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.navbar-cart-btn img {
+  width: 20px;
+  height: 20px;
+}
+
+.navbar-cart-badge {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  min-width: 20px;
+  height: 20px;
+  padding-inline: 4px;
+  border-radius: 9999px;
+  background: var(--boton-wasa);
+  color: #FFFFFF;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 20px;
+  text-align: center;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1), 0 1px 2px -1px rgba(0, 0, 0, 0.1);
+}
+
+.navbar-cart-badge[data-count="0"] {
+  display: none;
+}
+
+.brand-lockup {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  text-decoration: none;
+}
+
+.brand-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: 36px;
+  line-height: 40px;
+  letter-spacing: 5.04px;
+  color: var(--surface-cream);
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.05));
+}
+
+.brand-sub {
+  margin-top: 1px;
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 11px;
+  line-height: 16.5px;
+  letter-spacing: 3.74px;
+  text-transform: uppercase;
+  color: var(--base-fondo-seccion);
+}
+
+.brand-script {
+  margin-top: 4px;
+  font-family: var(--font-script);
+  font-weight: 400;
+  font-size: 36px;
+  line-height: 40px;
+  color: var(--texto-principal);
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.05));
+}
+
+.hero-cta-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 6px;
+  padding: 6px 14px;
+  border-radius: 9999px;
+  background: var(--texto-principal);
+  color: #FFFFFF;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 16px;
+  text-decoration: none;
+}
+
+/* ==========================================================================
+   Nuestra Colección + 4 Píldoras de filtro (Figma 20:255)
+   ========================================================================== */
+.collection-head {
+  padding: 18px 10px 0;
+}
+
+.collection-title-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.collection-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: 20px;
+  line-height: 28px;
+  color: var(--texto-principal);
+}
+
+.collection-count {
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--texto-secundario);
+  white-space: nowrap;
+}
+
+.filter-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 24px;
+  padding-bottom: 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.filter-bar::-webkit-scrollbar {
+  display: none;
+}
+
+.filter-pill {
+  flex: 0 0 auto;
+  height: 28px;
+  padding: 6px 13px;
+  border-radius: 9999px;
+  background: var(--pill-bg);
+  color: var(--texto-principal);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+}
+
+.filter-pill[aria-pressed="true"] {
+  font-weight: 700;
+  box-shadow: 0 0 0 1px rgba(212, 165, 165, 0.5), 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+/* ==========================================================================
+   Main Grid: Tarjeta Arma tu propio combo + 8 Jabones (Figma 20:256)
+   ========================================================================== */
+.catalog-main {
+  padding: 12px 10.5px 0;
+}
+
+/* Tarjeta Arma tu propio combo (Figma 836:110) */
+.combo-promo-card {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  gap: 16px;
+  background: var(--durazno-pastel);
+  border-radius: 26px;
+  padding: 18px 17px 14px;
+  margin-bottom: 16px;
+}
+
+.combo-promo-left {
+  flex: 0 0 128px;
+  width: 128px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.combo-promo-tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 113px;
+  height: 19px;
+  border-radius: 10px;
+  background: var(--base-fondo-tarjeta);
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  color: var(--texto-principal);
+  margin-bottom: 5px;
+}
+
+.combo-promo-visual {
+  position: relative;
+  width: 128px;
+  height: 128px;
+  border-radius: 20px;
+  background: #DFEBE3;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.combo-promo-img {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.combo-promo-note {
+  margin: 10px 0 0;
+  font-size: 10px;
+  line-height: 13px;
+  color: var(--texto-secundario);
+  text-align: left;
+  width: 100%;
+}
+
+.combo-promo-right {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.combo-promo-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: 21px;
+  line-height: 26px;
+  color: var(--texto-principal);
+}
+
+.combo-promo-desc {
+  margin: 6px 0 8px;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--texto-secundario);
+}
+
+.combo-promo-prices {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 12px;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 16px;
+  color: var(--texto-principal);
+}
+
+.combo-promo-cta {
+  width: 100%;
+  height: 40px;
+  border-radius: 17px;
+  background: var(--texto-principal);
+  color: var(--base-fondo-tarjeta);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+/* Grid de tarjetas de jabón */
+.soap-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+@media (min-width: 768px) {
+  .soap-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Tarjeta individual de jabón (Figma 20:257, 20:284, etc.) */
+.soap-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 212px;
+  padding: 14px 16px;
+  border-radius: 24px;
+  background: var(--base-fondo-tarjeta);
+  border: 1px solid rgba(226, 240, 203, 0.6);
+  box-shadow: var(--shadow-card);
+}
+
+.soap-thumb-btn {
+  position: relative;
+  flex: 0 0 128px;
+  width: 128px;
+  height: 128px;
+  border-radius: 20px;
+  background: var(--card-bg);
+  overflow: hidden;
+}
+
+.soap-thumb-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  pointer-events: none;
+}
+
+.soap-thumb-badge {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  z-index: 2;
+  padding: 2px 8px;
+  border-radius: 9999px;
+  background: var(--badge-bg);
+  color: var(--texto-principal);
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 15px;
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.05));
+}
+
+.soap-thumb-cam {
+  position: absolute;
+  right: 6px;
+  bottom: 6px;
+  z-index: 2;
+  width: 28px;
+  height: 28px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1), 0 1px 2px -1px rgba(0, 0, 0, 0.1);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.soap-thumb-cam img {
+  width: 14px;
+  height: 14px;
+}
+
+.soap-info {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.soap-title-btn {
+  text-align: left;
+  display: block;
+  width: 100%;
+}
+
+.soap-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: 18px;
+  line-height: 24px;
+  color: var(--texto-principal);
+}
+
+.soap-desc {
+  margin: 6px 0 0;
+  font-size: 12px;
+  line-height: 17px;
+  color: var(--texto-secundario);
+}
+
+.soap-price-block {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.soap-price-val {
+  display: block;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 22px;
+  color: var(--texto-principal);
+}
+
+.soap-price-sub {
+  display: block;
+  font-size: 10px;
+  line-height: 14px;
+  color: var(--texto-secundario);
+}
+
+.soap-add-btn {
+  width: 100%;
+  height: 40px;
+  border-radius: 20px;
+  background: var(--malva-suave);
+  color: var(--texto-principal);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 18px;
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.05));
+}
+
+.soap-stepper {
+  width: 134px;
+  height: 40px;
+  padding: 4px 10px;
+  border-radius: 20px;
+  background: var(--base-fondo-seccion);
+  border: 1px solid rgba(35, 43, 34, 0.15);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.05);
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.soap-stepper-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 9999px;
+  background: #FFFFFF;
+  color: var(--texto-principal);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.05));
+}
+
+.soap-stepper-num {
+  min-width: 20px;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--texto-principal);
+}
+
+/* ==========================================================================
+   Sección 5: Confianza Botánica (Figma 20:355)
+   ========================================================================== */
+.trust-section {
+  margin-top: 20px;
+  padding-inline: 10.5px;
+}
+
+.trust-box {
+  background: rgba(226, 240, 203, 0.75);
+  border: 1px solid var(--base-fondo-seccion);
+  border-radius: 24px;
+  padding: 24px 20px 20px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.trust-pill {
+  padding: 2px 12px;
+  border-radius: 9999px;
+  background: var(--surface-cream);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 16.5px;
+  letter-spacing: 0.55px;
+  text-transform: uppercase;
+  color: var(--texto-principal);
+}
+
+.trust-heading {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: 18px;
+  line-height: 28px;
+  text-align: center;
+  color: var(--texto-principal);
+}
+
+.trust-cards {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  padding-top: 4px;
+}
+
+.trust-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px;
+  border-radius: 16px;
+  background: rgba(250, 246, 240, 0.9);
+}
+
+.trust-emoji {
+  font-size: 18px;
+  line-height: 24px;
+  flex-shrink: 0;
+}
+
+.trust-card-title {
+  margin: 0 0 2px;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 16px;
+  color: var(--texto-principal);
+}
+
+.trust-card-desc {
+  margin: 0;
+  font-size: 11px;
+  line-height: 15.13px;
+  color: var(--texto-secundario);
+}
+
+/* ==========================================================================
+   Sección 6: Footer Mínimo (Figma 20:375)
+   ========================================================================== */
+.site-footer {
+  margin-top: 18px;
+  padding: 0 10.5px 16px;
+  text-align: center;
+}
+
+.footer-brand {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 1.4px;
+  color: var(--texto-principal);
+}
+
+.footer-script {
+  margin: 4px 0 0;
+  font-family: var(--font-script);
+  font-size: 24px;
+  line-height: 32px;
+  color: var(--texto-secundario);
+}
+
+.footer-wa {
+  margin: 0;
+  font-size: 11px;
+  line-height: 16px;
+  color: var(--texto-secundario);
+}
+
+.footer-wa a {
+  font-weight: 700;
+  color: var(--texto-principal);
+  text-decoration: none;
+}
+
+/* ==========================================================================
+   Carrito flotante inferior (alineado al diseño botánico ROSMIN)
+   ========================================================================== */
+.floating-cart {
+  position: fixed;
+  left: 50%;
+  bottom: max(14px, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  z-index: 40;
+  width: min(372px, calc(100% - 24px));
+  height: 60px;
+  padding: 8px 10px 8px 10px;
+  border-radius: 9999px;
+  background: var(--texto-principal);
+  color: var(--surface-cream);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 16px 32px -8px rgba(35, 43, 34, 0.34), 0 4px 10px -2px rgba(35, 43, 34, 0.16);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.floating-cart:active {
+  transform: translateX(-50%) scale(0.985);
+}
+
+.floating-cart__left {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.floating-cart__icon-wrap {
+  width: 42px;
+  height: 42px;
+  border-radius: 9999px;
+  background: var(--durazno-pastel);
+  color: var(--texto-principal);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.floating-cart__copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  text-align: left;
+}
+
+.floating-cart__title {
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 18px;
+  letter-spacing: 0.2px;
+  color: var(--surface-cream);
+}
+
+.floating-cart__pill {
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 16px;
+  color: var(--base-fondo-seccion);
+  white-space: nowrap;
+}
+
+.floating-cart__arrow {
+  width: 34px;
+  height: 34px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--surface-cream);
+  font-size: 16px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   Overlays y Sheets (Moldes 836:165, Combos 836:6, Aroma 836:136, Carrito 831:6)
+   ========================================================================== */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  background: rgba(20, 31, 18, 0.45);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.modal-backdrop[hidden] {
+  display: none;
+}
+
+.modal-backdrop--sub {
+  z-index: 95;
+  align-items: center;
+  padding: 16px;
+}
+
+@media (min-width: 540px) {
+  .modal-backdrop {
+    align-items: center;
+    padding: 16px;
+  }
+}
+
+.sheet-shell {
+  width: 100%;
+  max-width: 395px;
+  max-height: 94dvh;
+  background: var(--base-fondo);
+  border-radius: 32px 32px 0 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow-sheet);
+}
+
+@media (min-width: 540px) {
+  .sheet-shell {
+    border-radius: 32px;
+  }
+}
+
+.dialog-box {
+  width: 100%;
+  max-width: 355px;
+  max-height: 86dvh;
+  background: var(--base-fondo-tarjeta);
+  border-radius: 28px;
+  padding: 20px 16px 16px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 24px 60px rgba(20, 31, 18, 0.24);
+}
+
+.dialog-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 6px 14px;
+}
+
+.dialog-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: 22px;
+  line-height: 1.25;
+  color: var(--texto-principal);
+}
+
+.dialog-sub {
+  margin: 4px 0 0;
+  font-size: 11px;
+  line-height: 1.25;
+  color: var(--texto-secundario);
+}
+
+.close-circle {
+  width: 32px;
+  height: 32px;
+  border-radius: 16px;
+  background: var(--base-fondo);
+  color: var(--texto-principal);
+  font-size: 22px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* Moldes (Figma 836:165) */
+.mold-list {
+  display: grid;
+  gap: 10px;
+}
+
+.mold-row {
+  width: 100%;
+  height: 56px;
+  padding: 0 16px;
+  border-radius: 16px;
+  background: var(--base-fondo);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  text-align: left;
+}
+
+.mold-row[aria-checked="true"] {
+  background: var(--durazno-pastel);
+}
+
+.mold-row__name {
+  display: block;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--texto-principal);
+}
+
+.mold-row__note {
+  display: block;
+  margin-top: 2px;
+  font-size: 10px;
+  color: var(--texto-secundario);
+}
+
+.mold-row__price {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--texto-principal);
+}
+
+/* ==========================================================================
+   Configurador Arma tu propio combo (Figma 836:6)
+   ========================================================================== */
+.combo-topbar {
+  height: 78px;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+}
+
+.combo-back {
+  width: 38px;
+  height: 38px;
+  border-radius: 19px;
+  background: var(--base-fondo-tarjeta);
+  font-size: 26px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.combo-brand {
+  flex: 1 1 auto;
+  padding-left: 16px;
+}
+
+.combo-brand__title {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 25px;
+  line-height: 1.2;
+  letter-spacing: 2.75px;
+}
+
+.combo-brand__sub {
+  display: block;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.99px;
+  color: var(--texto-secundario);
+}
+
+.combo-logo {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.combo-scroll {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  padding: 0 20px 18px;
+}
+
+.combo-hero {
+  position: relative;
+  height: 250px;
+  border-radius: 26px;
+  background: #DFEBE3;
+  overflow: hidden;
+  margin-bottom: 22px;
+}
+
+.combo-hero__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.combo-hero__cart-link {
+  position: absolute;
+  z-index: 2;
+  right: 12px;
+  top: 12px;
+  height: 28px;
+  padding: 0 12px;
+  border-radius: 14px;
+  background: var(--base-fondo-tarjeta);
+  font-size: 10px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+}
+
+.combo-h2 {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: 27px;
+  line-height: 36px;
+}
+
+.combo-sub {
+  margin: 6px 0 20px;
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--texto-secundario);
+}
+
+.combo-step-title {
+  margin: 0 0 12px;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 20px;
+}
+
+.combo-size-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+  margin-bottom: 22px;
+}
+
+.combo-size-card {
+  height: 72px;
+  padding: 12px 14px;
+  border-radius: 16px;
+  background: var(--base-fondo-tarjeta);
+  color: var(--texto-principal);
+  text-align: left;
+}
+
+.combo-size-card[aria-pressed="true"] {
+  background: var(--texto-principal);
+  color: #FFFFFF;
+}
+
+.combo-size-card__title {
+  display: block;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 22px;
+}
+
+.combo-size-card__sub {
+  display: block;
+  margin-top: 4px;
+  font-size: 11px;
+  line-height: 16px;
+  opacity: 0.9;
+}
+
+.combo-slots {
+  display: grid;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.combo-slot-card {
+  background: var(--base-fondo-tarjeta);
+  border-radius: 18px;
+  padding: 10px 12px 12px;
+}
+
+.combo-slot-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.combo-slot-num {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--texto-secundario);
+}
+
+.combo-slot-picker {
+  flex: 1 1 auto;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 15px;
+  font-weight: 700;
+  text-align: left;
+}
+
+.combo-slot-molds {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 5px;
+}
+
+.combo-mold-pill {
+  height: 48px;
+  border-radius: 12px;
+  background: var(--base-fondo);
+  color: var(--texto-principal);
+  font-size: 12px;
+  line-height: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.combo-mold-pill[aria-pressed="true"] {
+  background: var(--durazno-pastel);
+  font-weight: 700;
+}
+
+.combo-upsell {
+  width: 100%;
+  padding: 13px 16px;
+  border-radius: 16px;
+  background: var(--base-fondo-seccion);
+  text-align: left;
+}
+
+.combo-upsell__t {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 18px;
+  line-height: 24px;
+}
+
+.combo-upsell__s {
+  display: block;
+  margin-top: 4px;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 20px;
+}
+
+.combo-dock {
+  background: var(--base-fondo-tarjeta);
+  border-radius: 24px 24px 0 0;
+  padding: 16px 20px 16px;
+  flex-shrink: 0;
+}
+
+.combo-dock-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--texto-secundario);
+  margin-bottom: 8px;
+}
+
+.combo-dock-row strong {
+  color: var(--texto-principal);
+}
+
+.combo-dock-btn {
+  width: 100%;
+  height: 54px;
+  padding: 0 20px;
+  border-radius: 27px;
+  background: var(--texto-principal);
+  color: var(--base-fondo-tarjeta);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 14px;
+  font-weight: 700;
+  margin-top: 8px;
+}
+
+.combo-dock-price {
+  font-size: 17px;
+}
+
+.combo-dock-note {
+  margin: 10px 0 0;
+  text-align: center;
+  font-size: 11px;
+  line-height: 16px;
+  color: var(--texto-secundario);
+}
+
+/* Aroma list (Figma 836:136) */
+.aroma-list {
+  overflow-y: auto;
+  display: grid;
+  gap: 6px;
+}
+
+.aroma-row {
+  height: 48px;
+  padding: 5px;
+  border-radius: 14px;
+  background: var(--base-fondo);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+}
+
+.aroma-row[aria-selected="true"] {
+  background: var(--durazno-pastel);
+}
+
+.aroma-row img {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  object-fit: cover;
+}
+
+.aroma-row span {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   Carrito único (Figma 831:6) + Suma tus favoritos (Figma 849:469)
+   ========================================================================== */
+.cart-top-brand {
+  position: relative;
+  height: 92px;
+  padding: 18px 24px 0;
+  background: var(--base-fondo);
+  overflow: hidden;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-shrink: 0;
+}
+
+.cart-top-brand__leaves {
+  position: absolute;
+  left: 132px;
+  top: -40px;
+  width: 205px;
+  opacity: 0.18;
+  pointer-events: none;
+}
+
+.cart-top-brand__name {
+  position: relative;
+  z-index: 1;
+}
+
+.cart-top-brand__name strong {
+  display: block;
+  font-family: var(--font-cormorant);
+  font-weight: 600;
+  font-size: 24px;
+  letter-spacing: 3.36px;
+}
+
+.cart-top-brand__name span {
+  display: block;
+  margin-left: 20px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--texto-secundario);
+}
+
+.cart-top-brand__logo {
+  position: relative;
+  z-index: 1;
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.cart-white-sheet {
+  flex: 1 1 auto;
+  min-height: 0;
+  margin-top: -12px;
+  background: var(--base-fondo-tarjeta);
+  border-radius: 32px 32px 0 0;
+  box-shadow: var(--shadow-sheet);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.cart-peach-head {
+  position: relative;
+  background: var(--durazno-pastel);
+  border-radius: 30px;
+  padding: 10px 24px 16px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.cart-peach-head__leaves {
+  position: absolute;
+  right: -4px;
+  top: -18px;
+  width: 190px;
+  opacity: 0.13;
+  pointer-events: none;
+}
+
+.cart-grab {
+  width: 47px;
+  height: 4px;
+  border-radius: 3px;
+  background: var(--texto-secundario);
+  margin: 0 auto 14px;
+}
+
+.cart-eyebrow {
+  margin: 0;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  color: var(--texto-secundario);
+}
+
+.cart-head-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.cart-h2 {
+  margin: 0;
+  font-family: var(--font-cormorant);
+  font-weight: 600;
+  font-size: 34px;
+  line-height: 1.25;
+}
+
+.cart-close-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 20px;
+  background: var(--base-fondo-tarjeta);
+  font-size: 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cart-sub-row {
+  margin-top: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.cart-count-text {
+  font-size: 13px;
+  color: var(--texto-secundario);
+}
+
+.cart-add-one-btn {
+  height: 30px;
+  padding: 0 12px;
+  border-radius: 15px;
+  background: var(--base-fondo-tarjeta);
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.cart-list-scroll {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  padding: 14px 24px;
+  display: grid;
+  gap: 10px;
+  align-content: start;
+}
+
+.cart-combo-box {
+  background: var(--base-fondo-seccion);
+  border-radius: 22px;
+  padding: 12px;
+}
+
+.cart-row-top {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+}
+
+.cart-row-thumb {
+  width: 50px;
+  height: 50px;
+  border-radius: 14px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.cart-row-meta {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.cart-row-title {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.cart-row-sub {
+  margin: 3px 0 0;
+  font-size: 10px;
+  color: var(--texto-secundario);
+}
+
+.cart-row-total {
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.cart-combo-lines {
+  list-style: none;
+  margin: 10px 0 12px;
+  padding: 0;
+  display: grid;
+  gap: 3px;
+}
+
+.cart-combo-lines li {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+}
+
+.cart-combo-lines span:last-child {
+  font-size: 10px;
+  color: var(--texto-secundario);
+}
+
+.cart-row-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.cart-edit-btn {
+  height: 32px;
+  padding: 0 14px;
+  border-radius: 16px;
+  background: var(--base-fondo-tarjeta);
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.cart-single-box {
+  background: var(--base-fondo);
+  border-radius: 20px;
+  padding: 12px 10px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.cart-single-thumb {
+  width: 60px;
+  height: 60px;
+  border-radius: 14px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.cart-qty-control {
+  width: 108px;
+  height: 32px;
+  border-radius: 16px;
+  background: var(--base-fondo-tarjeta);
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.cart-qty-control button {
+  width: 32px;
+  height: 32px;
+  border-radius: 16px;
+  font-size: 16px;
+}
+
+.cart-qty-control span {
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.cart-note-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 6px;
+}
+
+.cart-note-head label {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.cart-note-head span {
+  font-size: 11px;
+  color: var(--texto-secundario);
+}
+
+.cart-note-area {
+  width: 100%;
+  height: 56px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--base-fondo);
+  padding: 14px;
+  font-size: 13px;
+  resize: none;
+}
+
+.cart-more-btn {
+  width: 100%;
+  height: 36px;
+  border-radius: 18px;
+  background: var(--durazno-pastel);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.cart-summary {
+  padding: 10px 24px 12px;
+  flex-shrink: 0;
+}
+
+.cart-sum-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--texto-secundario);
+  margin-bottom: 6px;
+}
+
+.cart-sum-row strong {
+  color: var(--texto-principal);
+}
+
+.cart-sum-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-top: 8px;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.cart-sum-total strong {
+  font-size: 20px;
+}
+
+.cart-sum-note {
+  margin: 4px 0 0;
+  font-size: 9px;
+  color: var(--texto-secundario);
+}
+
+.cart-wa-footer {
+  background: var(--base-fondo);
+  border-radius: 26px 26px 0 0;
+  padding: 14px 24px 14px;
+  flex-shrink: 0;
+}
+
+.cart-wa-btn {
+  width: 100%;
+  height: 54px;
+  border-radius: 27px;
+  background: var(--boton-wasa);
+  color: var(--texto-principal);
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.cart-wa-btn[aria-disabled="true"] {
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.cart-wa-disclaimer {
+  margin: 10px 0 0;
+  text-align: center;
+  font-size: 11px;
+  line-height: 1.3;
+  color: var(--texto-secundario);
+}
+
+/* Modal Suma tus favoritos (Figma 849:469) */
+.fav-list {
+  overflow-y: auto;
+  display: grid;
+  gap: 9px;
+  padding-bottom: 10px;
+}
+
+.fav-card {
+  background: var(--base-fondo);
+  border-radius: 18px;
+  padding: 9px 8px 8px;
+}
+
+.fav-card-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.fav-card-top img {
+  width: 37px;
+  height: 37px;
+  border-radius: 10px;
+  object-fit: cover;
+}
+
+.fav-card-top strong {
+  display: block;
+  font-size: 13px;
+}
+
+.fav-card-top span {
+  display: block;
+  font-size: 9px;
+  color: var(--texto-secundario);
+}
+
+.fav-card-btns {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 5px;
+}
+
+.fav-add-pill {
+  height: 32px;
+  border-radius: 12px;
+  background: var(--base-fondo-tarjeta);
+  font-size: 9px;
+  font-weight: 700;
+  line-height: 1.25;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.fav-add-pill--classic {
+  background: var(--durazno-pastel);
+}
+
+.fav-footer {
+  background: var(--base-fondo);
+  margin: 0 -16px -16px;
+  padding: 11px 16px 12px;
+  border-radius: 24px 24px 0 0;
+  text-align: center;
+}
+
+.fav-footer-sum {
+  margin: 0 0 8px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.fav-done-btn {
+  width: 100%;
+  height: 35px;
+  border-radius: 18px;
+  background: var(--texto-principal);
+  color: var(--base-fondo-tarjeta);
+  font-size: 11px;
+  font-weight: 700;
+}
