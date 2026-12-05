@@ -6,9 +6,7 @@
   position: fixed;
   inset: 0;
   z-index: 70;
-  background: rgba(20, 31, 18, 0.52);
-  backdrop-filter: blur(5px);
-  -webkit-backdrop-filter: blur(5px);
+  background: rgba(18, 22, 19, 0.94);
   display: flex;
   justify-content: center;
   align-items: stretch;
@@ -17,13 +15,6 @@
 
 .detail-overlay[hidden] {
   display: none;
-}
-
-@media (min-width: 540px) {
-  .detail-overlay {
-    align-items: center;
-    padding: 16px;
-  }
 }
 
 .detail-frame {
@@ -43,7 +34,24 @@
   justify-content: space-between;
 }
 
-@media (min-width: 540px) {
+@media (max-width: 768px) {
+  .detail-frame {
+    width: 100%;
+    max-width: none;
+    min-height: 100dvh;
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+}
+
+@media (min-width: 769px) {
+  .detail-overlay {
+    align-items: center;
+    padding: 16px;
+  }
+
   .detail-frame {
     max-width: 395px;
     min-height: min(850px, 94dvh);
@@ -85,7 +93,7 @@
   position: relative;
   z-index: 10;
   flex-shrink: 0;
-  padding: clamp(10px, 2dvh, 20px) 24px 0;
+  padding: calc(clamp(10px, 2dvh, 20px) + env(safe-area-inset-top, 0px)) 24px 0;
 }
 
 .detail-nav {
@@ -409,7 +417,7 @@
   z-index: 10;
   flex-shrink: 0;
   margin-top: clamp(2px, 0.6dvh, 10px);
-  padding-bottom: max(clamp(8px, 1.8dvh, 22px), env(safe-area-inset-bottom));
+  padding-bottom: calc(16px + env(safe-area-inset-bottom, 0px));
 }
 
 .detail-pager {

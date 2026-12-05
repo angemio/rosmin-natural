@@ -7,7 +7,7 @@
   position: fixed;
   inset: 0;
   z-index: 72;
-  background: rgba(0, 0, 0, 0.8);
+  background: rgba(11, 14, 12, 0.96);
   display: flex;
   justify-content: center;
   align-items: stretch;
@@ -16,13 +16,6 @@
 
 .dna-overlay[hidden] {
   display: none;
-}
-
-@media (min-width: 540px) {
-  .dna-overlay {
-    align-items: center;
-    padding: 16px;
-  }
 }
 
 .dna-frame {
@@ -42,7 +35,25 @@
   flex-direction: column;
 }
 
-@media (min-width: 540px) {
+@media (max-width: 768px) {
+  .dna-frame {
+    width: 100%;
+    max-width: none;
+    height: 100dvh;
+    max-height: 100dvh;
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+}
+
+@media (min-width: 769px) {
+  .dna-overlay {
+    align-items: center;
+    padding: 16px;
+  }
+
   .dna-frame {
     max-width: 395px;
     height: min(850px, 94dvh);
@@ -66,15 +77,50 @@
   display: none;
 }
 
-/* Header simple: volver, nombre del jabón y carrito */
+/* Header simple: volver, nombre del jabón con flechas sutiles y carrito */
 .dna-header {
   position: relative;
   z-index: 6;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
-  padding: clamp(10px, 1.8dvh, 16px) 16px 4px;
+  gap: 6px;
+  padding: calc(clamp(10px, 1.8dvh, 16px) + env(safe-area-inset-top, 0px)) 14px 4px;
+}
+
+.dna-title-nav {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+}
+
+.dna-nav-arrow {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.62);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: color 200ms ease-out;
+}
+
+.dna-nav-arrow:hover,
+.dna-nav-arrow:active {
+  color: #FFFFFF;
+}
+
+.dna-nav-arrow:focus-visible {
+  outline: 2px solid #FFFFFF;
+  outline-offset: -4px;
+  border-radius: 10px;
 }
 
 .dna-icon-btn {
@@ -128,10 +174,41 @@
   width: 100%;
   height: clamp(310px, 46dvh, 400px);
   overflow: hidden;
+  perspective: 900px;
   touch-action: pan-y;
   user-select: none;
   cursor: pointer;
   outline: none;
+}
+
+.dna-peek {
+  position: absolute;
+  top: 50%;
+  width: 72%;
+  height: 64%;
+  margin-top: -32%;
+  object-fit: contain;
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0.25;
+  transform-origin: center;
+  will-change: transform, opacity;
+  transition: opacity 220ms ease-out;
+}
+
+.dna-peek--prev {
+  left: -52%;
+  transform: scale(0.62);
+}
+
+.dna-peek--next {
+  right: -52%;
+  transform: scale(0.62);
+}
+
+.dna-stage[data-open="true"] .dna-peek {
+  opacity: 0;
+  visibility: hidden;
 }
 
 .dna-stage:focus-visible {
@@ -230,9 +307,13 @@
 
 .dna-ingredients-layer {
   z-index: 2;
-  mix-blend-mode: lighten;
+  mix-blend-mode: normal;
   opacity: 0;
   visibility: hidden;
+}
+
+.dna-stage[data-open="true"] .dna-ingredients-layer:not(.is-fallback-ingredients) {
+  mix-blend-mode: lighten;
 }
 
 .dna-ingredients-layer.is-fallback-ingredients {
@@ -410,9 +491,19 @@
   );
 }
 
-/* Dots de paginación y pista única (se oculta tras el primer toque) */
+/* Dots de paginación, contador sutil y pista única (se oculta tras el primer toque) */
 .dna-stage-meta {
   padding: 2px 12px 0;
+}
+
+.dna-counter {
+  margin: 0 0 2px;
+  text-align: center;
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.58);
+  font-variant-numeric: tabular-nums;
 }
 
 .dna-dots {
@@ -431,6 +522,12 @@
   align-items: center;
   justify-content: center;
   cursor: pointer;
+}
+
+@media (max-width: 390px) {
+  .dna-dot-btn {
+    min-width: 38px;
+  }
 }
 
 .dna-dot-btn::before {
@@ -539,7 +636,7 @@
   flex-shrink: 0;
   background: #0A0A0A;
   border-top: 1px solid rgba(255, 255, 255, 0.08);
-  padding: 14px 20px max(16px, env(safe-area-inset-bottom));
+  padding: 14px 20px calc(16px + env(safe-area-inset-bottom, 0px));
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -596,6 +693,8 @@
 
 @media (prefers-reduced-motion: reduce) {
   .dna-icon-btn,
+  .dna-nav-arrow,
+  .dna-peek,
   .dna-light-fixture__bar,
   .dna-render-img,
   .dna-split-fallback,

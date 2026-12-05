@@ -2,10 +2,10 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>ROSMIN Natural — Jabones Artesanales</title>
   <meta name="description" content="Jabones artesanales naturales hechos a mano en República Dominicana. Avena y Arroz, Cúrcuma, Eucalipto y Menta, Sandía, Lavanda y más. Arma tu combo y ordena por WhatsApp.">
-  <meta name="theme-color" content="#F4F8EE">
+  <meta id="theme-color-meta" name="theme-color" content="#3c4f38">
   <link rel="icon" href="./assets/logo-rosmin.png" type="image/png">
   <link rel="apple-touch-icon" href="./assets/logo-rosmin.png">
 
@@ -29,10 +29,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Allura&family=Cormorant+Garamond:wght@600&family=Lato:wght@400;700;900&family=Montserrat:wght@700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="./css/tokens.css?v=20261205k">
-  <link rel="stylesheet" href="./css/styles.css?v=20261205k">
-  <link rel="stylesheet" href="./css/detail.css?v=20261205k">
-  <link rel="stylesheet" href="./css/dna.css?v=20261205k">
+  <link rel="stylesheet" href="./css/tokens.css?v=20261205l">
+  <link rel="stylesheet" href="./css/styles.css?v=20261205l">
+  <link rel="stylesheet" href="./css/detail.css?v=20261205l">
+  <link rel="stylesheet" href="./css/dna.css?v=20261205l">
 </head>
 <body>
   <div id="app-loader" class="app-loader" aria-hidden="true">
@@ -384,7 +384,19 @@
             </svg>
           </button>
 
-          <h2 id="dna-title" class="dna-title">Sandía</h2>
+          <div class="dna-title-nav">
+            <button id="dna-prev-btn" class="dna-nav-arrow" type="button" aria-label="Jabón anterior">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M15 18l-6-6 6-6"></path>
+              </svg>
+            </button>
+            <h2 id="dna-title" class="dna-title">Sandía</h2>
+            <button id="dna-next-btn" class="dna-nav-arrow" type="button" aria-label="Siguiente jabón">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M9 18l6-6-6-6"></path>
+              </svg>
+            </button>
+          </div>
 
           <button id="dna-cart-btn" class="dna-icon-btn dna-cart-btn" type="button" aria-label="Ver pedido">
             <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -403,6 +415,9 @@
             <div id="dna-light-beam" class="dna-light-beam"></div>
             <div id="dna-spotlight" class="dna-spotlight"></div>
           </div>
+
+          <img id="dna-peek-prev" class="dna-peek dna-peek--prev" src="" alt="" aria-hidden="true" decoding="async">
+          <img id="dna-peek-next" class="dna-peek dna-peek--next" src="" alt="" aria-hidden="true" decoding="async">
 
           <div id="dna-ingredients-layer" class="dna-ingredients-layer" aria-hidden="true">
             <img id="dna-ingredients-img" class="dna-render-img dna-render-img--ingredients" src="./assets/dna/sandia-ingredients.webp" alt="" decoding="async">
@@ -426,6 +441,7 @@
         </section>
 
         <div class="dna-stage-meta">
+          <p id="dna-counter" class="dna-counter">6 / 8 · Sandía</p>
           <nav id="dna-dots" class="dna-dots" aria-label="Cambiar de jabón"></nav>
           <p id="dna-tap-hint" class="dna-tap-hint">Toca el jabón para revelar su interior</p>
         </div>
@@ -606,6 +622,6 @@
   <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/Flip.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.3.29/dist/lenis.min.js"></script>
-  <script type="module" src="./js/app.js?v=20261205k"></script>
+  <script type="module" src="./js/app.js?v=20261205l"></script>
 </body>
 </html>

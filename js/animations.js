@@ -1496,13 +1496,13 @@ export function createDnaCutController(frameEl, { onOpenChange } = {}) {
     } = getNodes();
     const hasDedicatedCut = frameEl.dataset.dnaDedicatedCut === 'true';
 
-    if (soapLayer) gsap.killTweensOf(soapLayer, 'x,opacity,visibility');
+    if (soapLayer) gsap.killTweensOf(soapLayer, 'x,rotationY,opacity,visibility');
     if (ingredientsLayer) gsap.killTweensOf(ingredientsLayer, 'x,scale,opacity,visibility');
     gsap.killTweensOf(
       [intactImg, cutImg, splitFallback, splitLeft, splitRight, lightBeam, spotlight].filter(Boolean)
     );
 
-    if (soapLayer) gsap.set(soapLayer, { x: 0, opacity: 1, visibility: 'visible' });
+    if (soapLayer) gsap.set(soapLayer, { x: 0, rotationY: 0, opacity: 1, visibility: 'visible' });
 
     if (nextOpen) {
       if (intactImg) gsap.set(intactImg, { scale: 0.96, autoAlpha: 0 });
@@ -1701,22 +1701,36 @@ export function createDnaCutController(frameEl, { onOpenChange } = {}) {
 }
 
 /**
- * Transición direccional breve (240ms ease-out) al deslizar entre jabones.
+ * Transición física (0.35s power3.out) únicamente por GPU (x, rotationY, opacity) al cambiar de jabón.
  */
 export function animateDnaSoapSwap(stageEl, direction = 1) {
   const gsap = getGsap();
-  if (!gsap || !stageEl || !direction || prefersReducedMotion()) return;
+  if (!gsap || !stageEl || !direction) return;
 
   const soapLayer = stageEl.querySelector('#dna-soap-layer');
   const ingredientsLayer = stageEl.querySelector('#dna-ingredients-layer');
-  if (soapLayer) gsap.killTweensOf(soapLayer, 'x,opacity');
+  const peekPrev = stageEl.querySelector('#dna-peek-prev');
+  const peekNext = stageEl.querySelector('#dna-peek-next');
+  const peeks = [peekPrev, peekNext].filter(Boolean);
+
+  if (soapLayer) gsap.killTweensOf(soapLayer, 'x,rotationY,opacity');
   if (ingredientsLayer) gsap.killTweensOf(ingredientsLayer, 'x,scale,opacity,visibility');
+  if (peeks.length) gsap.killTweensOf(peeks);
+
+  if (prefersReducedMotion()) {
+    if (soapLayer) gsap.set(soapLayer, { x: 0, rotationY: 0, opacity: 1 });
+    if (peeks.length) gsap.set(peeks, { x: 0, scale: 0.62, opacity: 0.25 });
+    return;
+  }
+
+  const stageW = stageEl.clientWidth || 390;
+  const slideInDist = Math.min(stageW * 0.55, 220);
 
   if (soapLayer) {
     gsap.fromTo(
       soapLayer,
-      { x: direction * 24, opacity: 0 },
-      { x: 0, opacity: 1, duration: 0.24, ease: 'power2.out', force3D: true }
+      { x: direction * slideInDist, rotationY: direction * 8, opacity: 0 },
+      { x: 0, rotationY: 0, opacity: 1, duration: 0.35, ease: 'power3.out', force3D: true }
     );
   }
 
@@ -1724,13 +1738,256 @@ export function animateDnaSoapSwap(stageEl, direction = 1) {
     if (stageEl.dataset.open === 'true') {
       gsap.fromTo(
         ingredientsLayer,
-        { x: direction * 18, scale: 1.06, autoAlpha: 0 },
-        { x: 0, scale: 1.12, autoAlpha: 1, duration: 0.24, ease: 'power2.out', force3D: true }
+        { x: direction * 24, scale: 1.06, autoAlpha: 0 },
+        { x: 0, scale: 1.12, autoAlpha: 1, duration: 0.35, ease: 'power3.out', force3D: true }
       );
     } else {
       gsap.set(ingredientsLayer, { x: 0, scale: 0.72, autoAlpha: 0 });
     }
   }
+
+  if (peeks.length) {
+    gsap.fromTo(
+      peeks,
+      { scale: 0.54, opacity: 0.08 },
+      { x: 0, scale: 0.62, opacity: 0.25, duration: 0.35, ease: 'power3.out', force3D: true }
+    );
+  }
+}
+
+/**
+ * Desliza suavemente el jabón actual hacia afuera antes de cambiar con flechas o dots.
+ */
+export function animateDnaArrowSwap(stageEl, direction = 1, onMidpoint) {
+  const gsap = getGsap();
+  if (!gsap || !stageEl || prefersReducedMotion()) {
+    onMidpoint?.();
+    return;
+  }
+
+  const soapLayer = stageEl.querySelector('#dna-soap-layer');
+  const stageW = stageEl.clientWidth || 390;
+  if (!soapLayer) {
+    onMidpoint?.();
+    return;
+  }
+
+  gsap.killTweensOf(soapLayer, 'x,rotationY,opacity');
+  gsap.to(soapLayer, {
+    x: -direction * Math.min(stageW * 0.42, 160),
+    rotationY: -direction * 6,
+    opacity: 0,
+    duration: 0.14,
+    ease: 'power2.in',
+    force3D: true,
+    onComplete: () => onMidpoint?.(),
+  });
+}
+
+/**
+ * Arrastre táctil 1:1 en vivo sobre ADN del Jabón con inclinación, peeks, umbral del 22% y flick.
+ */
+export function bindDnaSwipe(stageEl, { onCommit, onTap } = {}) {
+  const gsap = getGsap();
+  if (!stageEl) return () => {};
+
+  let pointerId = null;
+  let startX = 0;
+  let startY = 0;
+  let startTime = 0;
+  let axis = null;
+  let wasDrag = false;
+  let animatingOut = false;
+
+  const clamp = (min, max, val) => Math.max(min, Math.min(max, val));
+
+  const getNodes = () => ({
+    soapLayer: stageEl.querySelector('#dna-soap-layer'),
+    ingredientsLayer: stageEl.querySelector('#dna-ingredients-layer'),
+    peekPrev: stageEl.querySelector('#dna-peek-prev'),
+    peekNext: stageEl.querySelector('#dna-peek-next'),
+  });
+
+  const resetVisuals = (immediate = false) => {
+    const { soapLayer, ingredientsLayer, peekPrev, peekNext } = getNodes();
+    const peeks = [peekPrev, peekNext].filter(Boolean);
+    if (!gsap) return;
+    if (immediate || prefersReducedMotion()) {
+      if (soapLayer) gsap.set(soapLayer, { x: 0, rotationY: 0, opacity: 1 });
+      if (ingredientsLayer && stageEl.dataset.open === 'true') {
+        gsap.set(ingredientsLayer, { x: 0, opacity: 1 });
+      }
+      if (peeks.length) gsap.set(peeks, { x: 0, scale: 0.62, opacity: 0.25 });
+      return;
+    }
+    if (soapLayer) {
+      gsap.to(soapLayer, {
+        x: 0,
+        rotationY: 0,
+        opacity: 1,
+        duration: 0.28,
+        ease: 'power3.out',
+        force3D: true,
+      });
+    }
+    if (ingredientsLayer && stageEl.dataset.open === 'true') {
+      gsap.to(ingredientsLayer, { x: 0, opacity: 1, duration: 0.28, ease: 'power3.out', force3D: true });
+    }
+    if (peeks.length) {
+      gsap.to(peeks, { x: 0, scale: 0.62, opacity: 0.25, duration: 0.28, ease: 'power3.out', force3D: true });
+    }
+  };
+
+  const onPointerDown = (e) => {
+    if (animatingOut || (e.pointerType === 'mouse' && e.button !== 0)) return;
+    pointerId = e.pointerId;
+    startX = e.clientX;
+    startY = e.clientY;
+    startTime = performance.now();
+    axis = null;
+    wasDrag = false;
+  };
+
+  const onPointerMove = (e) => {
+    if (pointerId === null || e.pointerId !== pointerId) return;
+    const dx = e.clientX - startX;
+    const dy = e.clientY - startY;
+
+    if (!axis) {
+      if (Math.max(Math.abs(dx), Math.abs(dy)) < 8) return;
+      if (Math.abs(dy) > Math.abs(dx) * 1.15) {
+        axis = 'y';
+        return;
+      }
+      axis = 'x';
+      try {
+        stageEl.setPointerCapture?.(e.pointerId);
+      } catch {
+        // ignore pointer capture restriction
+      }
+    }
+
+    if (axis !== 'x') return;
+    if (Math.abs(dx) > 10) wasDrag = true;
+    if (!gsap || prefersReducedMotion()) return;
+
+    const stageW = stageEl.clientWidth || 390;
+    const maxFree = stageW * 0.42;
+    const sign = dx < 0 ? -1 : 1;
+    const absDx = Math.abs(dx);
+    const liveX = absDx <= maxFree ? dx : sign * (maxFree + (absDx - maxFree) * 0.35);
+    const rotY = clamp(-8, 8, (liveX / stageW) * 18);
+    const ratio = clamp(0, 1, Math.abs(liveX) / (stageW * 0.45));
+
+    const { soapLayer, ingredientsLayer, peekPrev, peekNext } = getNodes();
+    if (soapLayer) {
+      gsap.killTweensOf(soapLayer, 'x,rotationY,opacity');
+      gsap.set(soapLayer, {
+        x: liveX,
+        rotationY: rotY,
+        opacity: clamp(0.42, 1, 1 - ratio * 0.48),
+        force3D: true,
+      });
+    }
+    if (ingredientsLayer && stageEl.dataset.open === 'true') {
+      gsap.killTweensOf(ingredientsLayer, 'x,opacity');
+      gsap.set(ingredientsLayer, {
+        x: liveX * 0.65,
+        opacity: clamp(0.18, 1, 1 - ratio * 0.72),
+        force3D: true,
+      });
+    }
+
+    const activePeek = dx < 0 ? peekNext : peekPrev;
+    const idlePeek = dx < 0 ? peekPrev : peekNext;
+    if (activePeek && stageEl.dataset.open !== 'true') {
+      gsap.set(activePeek, {
+        x: dx < 0 ? -ratio * 26 : ratio * 26,
+        scale: 0.62 + ratio * 0.16,
+        opacity: 0.25 + ratio * 0.38,
+        force3D: true,
+      });
+    }
+    if (idlePeek && stageEl.dataset.open !== 'true') {
+      gsap.set(idlePeek, {
+        x: 0,
+        scale: 0.62 - ratio * 0.06,
+        opacity: Math.max(0.08, 0.25 - ratio * 0.17),
+        force3D: true,
+      });
+    }
+  };
+
+  const finishGesture = (e, cancelled = false) => {
+    if (pointerId === null || e.pointerId !== pointerId) return;
+    pointerId = null;
+
+    if (cancelled) {
+      if (axis === 'x' || wasDrag) resetVisuals();
+      axis = null;
+      wasDrag = false;
+      return;
+    }
+
+    const dx = e.clientX - startX;
+    const dy = e.clientY - startY;
+    const stageW = stageEl.clientWidth || 390;
+    const elapsed = Math.max(16, performance.now() - startTime);
+    const velocity = Math.abs(dx) / elapsed;
+    const shouldCommit =
+      axis === 'x' && (Math.abs(dx) > stageW * 0.22 || (Math.abs(dx) > 28 && velocity > 0.45));
+
+    if (shouldCommit) {
+      const delta = dx < 0 ? 1 : -1;
+      axis = null;
+      wasDrag = false;
+      const { soapLayer } = getNodes();
+      if (gsap && soapLayer && !prefersReducedMotion()) {
+        animatingOut = true;
+        gsap.to(soapLayer, {
+          x: -delta * Math.min(stageW * 0.72, 280),
+          rotationY: -delta * 8,
+          opacity: 0,
+          duration: 0.15,
+          ease: 'power2.in',
+          force3D: true,
+          onComplete: () => {
+            animatingOut = false;
+            onCommit?.(delta);
+          },
+        });
+      } else {
+        onCommit?.(delta);
+      }
+      return;
+    }
+
+    if (axis === 'x' || wasDrag || Math.abs(dx) > 10 || Math.abs(dy) > 10) {
+      resetVisuals();
+      axis = null;
+      wasDrag = false;
+      return;
+    }
+
+    axis = null;
+    wasDrag = false;
+    onTap?.();
+  };
+
+  const onPointerUp = (e) => finishGesture(e, false);
+  const onPointerCancel = (e) => finishGesture(e, true);
+
+  stageEl.addEventListener('pointerdown', onPointerDown, { passive: true });
+  stageEl.addEventListener('pointermove', onPointerMove, { passive: true });
+  stageEl.addEventListener('pointerup', onPointerUp);
+  stageEl.addEventListener('pointercancel', onPointerCancel);
+
+  return () => {
+    stageEl.removeEventListener('pointerdown', onPointerDown);
+    stageEl.removeEventListener('pointermove', onPointerMove);
+    stageEl.removeEventListener('pointerup', onPointerUp);
+    stageEl.removeEventListener('pointercancel', onPointerCancel);
+  };
 }
 
 /**

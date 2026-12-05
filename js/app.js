@@ -11,9 +11,9 @@ import {
   getComboPrice,
   formatPrice,
   formatCardPrice,
-} from './data/config.js?v=20261205k';
-import { CATEGORIES, SOAPS, getSoapById } from './data/soaps.js?v=20261205k';
-import { getSoapDna } from './data/dna.js?v=20261205k';
+} from './data/config.js?v=20261205l';
+import { CATEGORIES, SOAPS, getSoapById } from './data/soaps.js?v=20261205l';
+import { getSoapDna } from './data/dna.js?v=20261205l';
 import {
   playIntroLoader,
   prepareHomeEntrance,
@@ -38,11 +38,13 @@ import {
   initInteractiveFeedback,
   createDnaCutController,
   animateDnaSoapSwap,
+  animateDnaArrowSwap,
+  bindDnaSwipe,
   animateDnaCardSwap,
   animateDnaAddFeedback,
   animateToastIn,
   animateToastOut,
-} from './animations.js?v=20261205k';
+} from './animations.js?v=20261205l';
 
 const CART_ICONS = {
   minus: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"></path></svg>`,
@@ -149,14 +151,19 @@ const el = {
   detailCtaPrice: document.getElementById('detail-cta-price'),
 
   // ADN de Nuestros Jabones
+  themeColorMeta: document.getElementById('theme-color-meta'),
   dnaOverlay: document.getElementById('dna-overlay'),
   dnaFrame: document.getElementById('dna-frame'),
   dnaScroll: document.getElementById('dna-scroll'),
   dnaCloseBtn: document.getElementById('dna-close-btn'),
+  dnaPrevBtn: document.getElementById('dna-prev-btn'),
+  dnaNextBtn: document.getElementById('dna-next-btn'),
   dnaTitle: document.getElementById('dna-title'),
   dnaCartBtn: document.getElementById('dna-cart-btn'),
   dnaCartCount: document.getElementById('dna-cart-count'),
   dnaStage: document.getElementById('dna-stage'),
+  dnaPeekPrev: document.getElementById('dna-peek-prev'),
+  dnaPeekNext: document.getElementById('dna-peek-next'),
   dnaIngredientsLayer: document.getElementById('dna-ingredients-layer'),
   dnaIngredientsImg: document.getElementById('dna-ingredients-img'),
   dnaIngredientsFallback: document.getElementById('dna-ingredients-fallback'),
@@ -166,6 +173,7 @@ const el = {
   dnaSplitFallback: document.getElementById('dna-split-fallback'),
   dnaSplitLeftImg: document.getElementById('dna-split-left-img'),
   dnaSplitRightImg: document.getElementById('dna-split-right-img'),
+  dnaCounter: document.getElementById('dna-counter'),
   dnaDots: document.getElementById('dna-dots'),
   dnaTapHint: document.getElementById('dna-tap-hint'),
   dnaLayerTabs: document.getElementById('dna-layer-tabs'),
@@ -902,11 +910,15 @@ function renderDnaInfoCard({ animate = false } = {}) {
   if (animate) animateDnaCardSwap(el.dnaInfoBody);
 }
 
+function setThemeColor(hex) {
+  el.themeColorMeta?.setAttribute('content', hex);
+}
+
 function navigateDnaSoap(delta) {
   const currentIdx = SOAPS.findIndex((s) => s.id === state.dna.soapId);
   const nextIdx = ((currentIdx === -1 ? 0 : currentIdx) + delta + SOAPS.length) % SOAPS.length;
   populateDnaView(SOAPS[nextIdx].id, {
-    preserveOpen: true,
+    preserveOpen: false,
     waitDecode: true,
     swipeDir: delta >= 0 ? 1 : -1,
   });
@@ -919,9 +931,13 @@ async function populateDnaView(
   const token = ++dnaSwapToken;
   const soap = getSoapById(soapId);
   const dna = getSoapDna(soap.id);
+  const soapIdx = Math.max(0, SOAPS.findIndex((s) => s.id === soap.id));
+  const prevSoap = SOAPS[(soapIdx - 1 + SOAPS.length) % SOAPS.length];
+  const nextSoap = SOAPS[(soapIdx + 1) % SOAPS.length];
 
   state.dna.soapId = soap.id;
   if (el.dnaTitle) el.dnaTitle.textContent = soap.detailTitle;
+  if (el.dnaCounter) el.dnaCounter.textContent = `${soapIdx + 1} / ${SOAPS.length} · ${soap.shortName}`;
   if (el.dnaDockPrice) el.dnaDockPrice.textContent = formatPrice(getUnitPrice('clasica'));
   if (el.dnaAddLabel) el.dnaAddLabel.textContent = 'Agregar al pedido';
   if (el.dnaTapHint) {
@@ -929,6 +945,9 @@ async function populateDnaView(
     if (!state.dna.hasTappedOnce) el.dnaTapHint.style.opacity = '';
   }
   renderDnaDots();
+
+  if (el.dnaPeekPrev) el.dnaPeekPrev.src = getSoapDna(prevSoap.id).intactImg;
+  if (el.dnaPeekNext) el.dnaPeekNext.src = getSoapDna(nextSoap.id).intactImg;
 
   if (waitDecode) {
     await Promise.race([
@@ -1025,6 +1044,7 @@ async function populateDnaView(
 }
 
 function openDna(soapId = state.dna.soapId, { immediate = false, skipHistory = false } = {}) {
+  setThemeColor('#0b0e0c');
   populateDnaView(soapId, { preserveOpen: false, waitDecode: false });
   if (!skipHistory) ensureHistoryState();
   animateScreenOpen(el.dnaOverlay, {
@@ -1039,6 +1059,7 @@ function openDna(soapId = state.dna.soapId, { immediate = false, skipHistory = f
 
 function closeDna({ immediate = false, keepHomeRecessed = false, onClosed } = {}) {
   dnaSwapToken += 1;
+  setThemeColor('#3c4f38');
   if (dnaHintHideTimer) {
     clearTimeout(dnaHintHideTimer);
     dnaHintHideTimer = null;
@@ -1820,37 +1841,20 @@ function bindEvents() {
     closeDna({ keepHomeRecessed: true, onClosed: () => openCartModal() });
   });
 
+  el.dnaPrevBtn?.addEventListener('click', () => {
+    animateDnaArrowSwap(el.dnaStage, -1, () => navigateDnaSoap(-1));
+  });
+  el.dnaNextBtn?.addEventListener('click', () => {
+    animateDnaArrowSwap(el.dnaStage, 1, () => navigateDnaSoap(1));
+  });
+
   if (el.dnaStage) {
-    let startX = 0;
-    let startY = 0;
-    let handledSwipe = false;
-
-    el.dnaStage.addEventListener(
-      'pointerdown',
-      (e) => {
-        startX = e.clientX;
-        startY = e.clientY;
-        handledSwipe = false;
+    bindDnaSwipe(el.dnaStage, {
+      onCommit: (delta) => navigateDnaSoap(delta),
+      onTap: () => {
+        dismissDnaTapHint();
+        getDnaController().toggle();
       },
-      { passive: true }
-    );
-
-    el.dnaStage.addEventListener('pointerup', (e) => {
-      const dx = e.clientX - startX;
-      const dy = e.clientY - startY;
-      if (Math.abs(dx) >= 38 && Math.abs(dx) > Math.abs(dy)) {
-        handledSwipe = true;
-        navigateDnaSoap(dx < 0 ? 1 : -1);
-      }
-    });
-
-    el.dnaStage.addEventListener('click', () => {
-      if (handledSwipe) {
-        handledSwipe = false;
-        return;
-      }
-      dismissDnaTapHint();
-      getDnaController().toggle();
     });
 
     el.dnaStage.addEventListener('keydown', (e) => {
@@ -1869,10 +1873,12 @@ function bindEvents() {
     const currentIdx = SOAPS.findIndex((s) => s.id === state.dna.soapId);
     const nextIdx = SOAPS.findIndex((s) => s.id === dot.dataset.dnaSoap);
     const dir = nextIdx >= currentIdx ? 1 : -1;
-    populateDnaView(dot.dataset.dnaSoap, {
-      preserveOpen: true,
-      waitDecode: true,
-      swipeDir: dir,
+    animateDnaArrowSwap(el.dnaStage, dir, () => {
+      populateDnaView(dot.dataset.dnaSoap, {
+        preserveOpen: false,
+        waitDecode: true,
+        swipeDir: dir,
+      });
     });
   });
 
