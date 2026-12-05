@@ -1,0 +1,610 @@
+/* ==========================================================================
+   ROSMIN Natural — "ADN del Jabón"
+   Fondo neutro #0A0A0A, un único acento pastel por jabón (--accent) y sin bordes/cajas anidadas
+   ========================================================================== */
+
+.dna-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 72;
+  background: rgba(0, 0, 0, 0.8);
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  overflow: hidden;
+}
+
+.dna-overlay[hidden] {
+  display: none;
+}
+
+@media (min-width: 540px) {
+  .dna-overlay {
+    align-items: center;
+    padding: 16px;
+  }
+}
+
+.dna-frame {
+  --accent: #F7A396;
+  --accent-rgb: 247, 163, 150;
+
+  position: relative;
+  width: 100%;
+  max-width: 460px;
+  height: 100dvh;
+  max-height: 100dvh;
+  background: #0A0A0A;
+  color: #FFFFFF;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+@media (min-width: 540px) {
+  .dna-frame {
+    max-width: 395px;
+    height: min(850px, 94dvh);
+    max-height: 94dvh;
+    border-radius: 36px;
+    box-shadow: 0 32px 72px rgba(0, 0, 0, 0.78);
+  }
+}
+
+/* Área desplazable por encima de la barra fija inferior */
+.dna-scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  padding-bottom: 24px;
+}
+
+.dna-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+/* Header simple: volver, nombre del jabón y carrito */
+.dna-header {
+  position: relative;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: clamp(10px, 1.8dvh, 16px) 16px 4px;
+}
+
+.dna-icon-btn {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 8px;
+  background: transparent;
+  border: none;
+  color: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition: opacity 200ms ease-out;
+}
+
+.dna-icon-btn:hover {
+  opacity: 0.72;
+}
+
+.dna-icon-btn:active {
+  opacity: 0.56;
+}
+
+.dna-icon-btn:focus-visible {
+  outline: 2px solid #FFFFFF;
+  outline-offset: 2px;
+  border-radius: 10px;
+}
+
+.dna-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: 22px;
+  line-height: 28px;
+  color: #FFFFFF;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Escenario a sangre (sin marcos ni bordes) */
+.dna-stage {
+  position: relative;
+  width: 100%;
+  height: clamp(310px, 46dvh, 400px);
+  overflow: hidden;
+  touch-action: pan-y;
+  user-select: none;
+  cursor: pointer;
+  outline: none;
+}
+
+.dna-stage:focus-visible {
+  outline: 2px solid #FFFFFF;
+  outline-offset: -4px;
+}
+
+/* Luz cenital superior con tinte pastel sutil por jabón */
+.dna-light-rig {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.dna-light-fixture {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 108px;
+  height: 10px;
+  margin-left: -54px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.14) 0%, transparent 100%);
+  border-radius: 0 0 12px 12px;
+}
+
+.dna-light-fixture__bar {
+  width: 80px;
+  height: 3px;
+  margin-top: 2px;
+  border-radius: 9999px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.9) 22%,
+    #FFFFFF 50%,
+    rgba(255, 255, 255, 0.9) 78%,
+    transparent 100%
+  );
+  box-shadow:
+    0 2px 14px 3px rgba(var(--accent-rgb), 0.55),
+    0 0 8px rgba(255, 255, 255, 0.72);
+  transition: box-shadow 260ms ease-out;
+  will-change: transform, opacity;
+}
+
+.dna-light-beam {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 146%;
+  height: 92%;
+  margin-left: -73%;
+  background: radial-gradient(
+    ellipse 46% 84% at 50% 0%,
+    rgba(255, 255, 255, 0.2) 0%,
+    rgba(var(--accent-rgb), 0.15) 38%,
+    rgba(var(--accent-rgb), 0.03) 68%,
+    transparent 88%
+  );
+  clip-path: polygon(39% 0%, 61% 0%, 98% 100%, 2% 100%);
+  filter: blur(10px);
+  transform-origin: 50% 0%;
+  will-change: transform, opacity;
+}
+
+.dna-spotlight {
+  position: absolute;
+  inset: -14%;
+  z-index: 1;
+  background: radial-gradient(
+    ellipse 62% 56% at 50% 48%,
+    rgba(var(--accent-rgb), 0.24) 0%,
+    rgba(var(--accent-rgb), 0.07) 44%,
+    transparent 74%
+  );
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+/* Capas de jabón e ingredientes */
+.dna-ingredients-layer,
+.dna-soap-layer {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.dna-ingredients-layer {
+  z-index: 2;
+  mix-blend-mode: lighten;
+  opacity: 0;
+  visibility: hidden;
+}
+
+.dna-ingredients-layer.is-fallback-ingredients {
+  mix-blend-mode: normal;
+}
+
+.dna-soap-layer {
+  z-index: 4;
+  mix-blend-mode: normal;
+  filter: drop-shadow(0 20px 32px rgba(0, 0, 0, 0.72));
+}
+
+.dna-render-img {
+  position: absolute;
+  width: 162%;
+  max-width: none;
+  height: 86%;
+  object-fit: contain;
+  object-position: center;
+  pointer-events: none;
+  transition: filter 240ms ease-out;
+  will-change: transform, opacity;
+}
+
+.dna-render-img--ingredients {
+  width: 144%;
+  height: 88%;
+  -webkit-mask-image: radial-gradient(ellipse 88% 84% at 50% 50%, #000000 62%, transparent 98%);
+  mask-image: radial-gradient(ellipse 88% 84% at 50% 50%, #000000 62%, transparent 98%);
+}
+
+.dna-render-img--cut {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.dna-render-img[hidden] {
+  display: none;
+}
+
+/* Fallback cuando falta render de corte (aloe-vera, lavanda-karite) */
+.dna-split-fallback {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: filter 240ms ease-out;
+}
+
+.dna-split-fallback[hidden] {
+  display: none;
+}
+
+.dna-split-half {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  will-change: transform;
+}
+
+.dna-split-half--left {
+  clip-path: inset(0 49.7% 0 0);
+  transform-origin: 42% 68%;
+}
+
+.dna-split-half--right {
+  clip-path: inset(0 0 0 49.7%);
+  transform-origin: 58% 68%;
+}
+
+/* Fallback cuando falta render de ingredientes (avena-arroz, avena-miel) */
+.dna-ingredients-fallback {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transition: filter 240ms ease-out;
+}
+
+.dna-ingredients-fallback[hidden] {
+  display: none;
+}
+
+.dna-fallback-garnish {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 94px;
+  height: 94px;
+  margin-left: -47px;
+  margin-top: -47px;
+  object-fit: contain;
+  filter: drop-shadow(0 8px 18px rgba(var(--accent-rgb), 0.35)) contrast(1.04);
+}
+
+/* Resplandor focal y atenuación del resto del jabón abierto según capa activa */
+.dna-layer-glow {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  opacity: 0;
+  mix-blend-mode: screen;
+  transition: opacity 240ms ease-out, background 240ms ease-out;
+}
+
+/* Base: jabón protagonista al frente con calidez sutil; ingredientes atenuados detrás */
+.dna-stage[data-open="true"][data-focus-layer="base"] .dna-ingredients-layer {
+  z-index: 2;
+}
+
+.dna-stage[data-open="true"][data-focus-layer="base"] .dna-ingredients-layer > * {
+  filter: opacity(0.18) brightness(0.45) saturate(0.6);
+}
+
+.dna-stage[data-open="true"][data-focus-layer="base"] .dna-soap-layer > * {
+  filter: brightness(1.06) contrast(1.03) drop-shadow(0 0 18px rgba(var(--accent-rgb), 0.34));
+}
+
+.dna-stage[data-open="true"][data-focus-layer="base"] .dna-layer-glow {
+  z-index: 3;
+  opacity: 0.78;
+  background: radial-gradient(ellipse 140px 160px at 50% 52%, rgba(var(--accent-rgb), 0.34) 0%, transparent 72%);
+}
+
+/* Activo: ingredientes por DELANTE del jabón (z-index: 6), nítidos y luminosos; jabón atenuado detrás */
+.dna-stage[data-open="true"][data-focus-layer="active"] .dna-soap-layer > * {
+  filter: opacity(0.32) brightness(0.48) saturate(0.65);
+}
+
+.dna-stage[data-open="true"][data-focus-layer="active"] .dna-layer-glow {
+  z-index: 5;
+  opacity: 0.9;
+  background: radial-gradient(circle 145px at 50% 52%, rgba(var(--accent-rgb), 0.42) 0%, transparent 72%);
+}
+
+.dna-stage[data-open="true"][data-focus-layer="active"] .dna-ingredients-layer {
+  z-index: 6;
+}
+
+.dna-stage[data-open="true"][data-focus-layer="active"] .dna-render-img--ingredients {
+  filter: brightness(1.18) contrast(1.08) saturate(1.12);
+}
+
+.dna-stage[data-open="true"][data-focus-layer="active"] .dna-ingredients-fallback {
+  filter: brightness(1.12) contrast(1.06) drop-shadow(0 0 22px rgba(var(--accent-rgb), 0.42));
+}
+
+/* Nutrición: halo luminoso envolvente en --accent rodeando el contorno del jabón; ingredientes atenuados detrás */
+.dna-stage[data-open="true"][data-focus-layer="nutrition"] .dna-ingredients-layer {
+  z-index: 2;
+}
+
+.dna-stage[data-open="true"][data-focus-layer="nutrition"] .dna-ingredients-layer > * {
+  filter: opacity(0.22) brightness(0.48) saturate(0.6);
+}
+
+.dna-stage[data-open="true"][data-focus-layer="nutrition"] .dna-soap-layer > * {
+  filter: brightness(0.94) saturate(0.95)
+    drop-shadow(0 0 8px rgba(var(--accent-rgb), 0.88))
+    drop-shadow(0 0 26px rgba(var(--accent-rgb), 0.56));
+}
+
+.dna-stage[data-open="true"][data-focus-layer="nutrition"] .dna-layer-glow {
+  z-index: 3;
+  opacity: 1;
+  background: radial-gradient(
+    ellipse 165px 190px at 50% 50%,
+    rgba(var(--accent-rgb), 0.14) 0%,
+    rgba(var(--accent-rgb), 0.44) 46%,
+    rgba(var(--accent-rgb), 0.14) 68%,
+    transparent 82%
+  );
+}
+
+/* Dots de paginación y pista única (se oculta tras el primer toque) */
+.dna-stage-meta {
+  padding: 2px 12px 0;
+}
+
+.dna-dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dna-dot-btn {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  background: transparent;
+  border: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.dna-dot-btn::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.28);
+  transition: width 240ms ease-out, background-color 240ms ease-out;
+}
+
+.dna-dot-btn[aria-current="true"]::before {
+  width: 18px;
+  background: var(--accent);
+}
+
+.dna-dot-btn:focus-visible {
+  outline: 2px solid #FFFFFF;
+  outline-offset: -4px;
+  border-radius: 10px;
+}
+
+.dna-tap-hint {
+  margin: 0 20px;
+  text-align: center;
+  font-size: 14px;
+  line-height: 20px;
+  color: rgba(255, 255, 255, 0.65);
+  transition: opacity 220ms ease-out;
+}
+
+.dna-tap-hint[hidden] {
+  display: none;
+}
+
+/* Capas: control segmentado de 3 pasos + info sin tarjetas */
+.dna-layers {
+  padding: 18px 20px 0;
+}
+
+.dna-segmented {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  padding: 3px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.dna-seg-btn {
+  min-height: 44px;
+  border-radius: 9px;
+  border: none;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.65);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 220ms ease-out, color 220ms ease-out;
+}
+
+.dna-seg-btn:hover:not([aria-selected="true"]) {
+  color: #FFFFFF;
+}
+
+.dna-seg-btn[aria-selected="true"] {
+  background: var(--accent);
+  color: #0A0A0A;
+  font-weight: 700;
+}
+
+.dna-seg-btn:focus-visible {
+  outline: 2px solid #FFFFFF;
+  outline-offset: -2px;
+}
+
+.dna-layer-info {
+  margin-top: 20px;
+}
+
+.dna-layer-name {
+  display: block;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.dna-layer-headline {
+  margin: 6px 0 0;
+  font-family: var(--font-serif);
+  font-size: 21px;
+  line-height: 27px;
+  font-weight: 600;
+  color: #FFFFFF;
+}
+
+.dna-layer-summary {
+  margin: 8px 0 0;
+  font-size: 15px;
+  line-height: 22px;
+  color: rgba(255, 255, 255, 0.65);
+}
+
+/* Barra inferior fija siempre visible */
+.dna-bottom-bar {
+  flex-shrink: 0;
+  background: #0A0A0A;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 14px 20px max(16px, env(safe-area-inset-bottom));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.dna-price-wrap {
+  min-width: 0;
+}
+
+.dna-price {
+  display: block;
+  font-size: 18px;
+  line-height: 22px;
+  font-weight: 700;
+  color: #FFFFFF;
+}
+
+.dna-weight {
+  display: block;
+  margin-top: 2px;
+  font-size: 14px;
+  line-height: 18px;
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.dna-add-btn {
+  min-height: 48px;
+  padding: 0 24px;
+  border-radius: 14px;
+  border: none;
+  background: var(--accent);
+  color: #0A0A0A;
+  font-size: 15px;
+  font-weight: 700;
+  white-space: nowrap;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: background-color 260ms ease-out, opacity 200ms ease-out;
+}
+
+.dna-add-btn:hover {
+  opacity: 0.92;
+}
+
+.dna-add-btn:active {
+  opacity: 0.8;
+}
+
+.dna-add-btn:focus-visible {
+  outline: 2px solid #FFFFFF;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dna-icon-btn,
+  .dna-light-fixture__bar,
+  .dna-render-img,
+  .dna-split-fallback,
+  .dna-ingredients-fallback,
+  .dna-layer-glow,
+  .dna-dot-btn::before,
+  .dna-tap-hint,
+  .dna-seg-btn,
+  .dna-add-btn {
+    transition: none !important;
+  }
+}

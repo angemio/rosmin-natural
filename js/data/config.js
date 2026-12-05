@@ -4,6 +4,8 @@
 
 export const WHATSAPP_NUMBER = '18099498662';
 export const WHATSAPP_DISPLAY = '809-949-8662';
+export const INSTAGRAM_URL = 'https://www.instagram.com/rosmin_natural/';
+export const INSTAGRAM_HANDLE = '@rosmin_natural';
 export const CURRENCY = 'RD$';
 
 export const BASE_SOAP_PRICE = 280;

@@ -1,0 +1,15 @@
+# Agent / local tooling
+.agents/
+skills-lock.json
+
+# Raw studio source renders (live app uses optimized .webp cutouts)
+assets/dna/*.jpeg
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.vscode/
+.idea/
+node_modules/
