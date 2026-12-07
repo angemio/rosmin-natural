@@ -181,6 +181,20 @@
   outline: none;
 }
 
+.dna-stage::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 16%;
+  width: 58%;
+  height: 28px;
+  margin-left: -29%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.72) 0%, transparent 72%);
+  pointer-events: none;
+  z-index: 2;
+}
+
 .dna-peek {
   position: absolute;
   top: 50%;
@@ -206,7 +220,21 @@
   transform: scale(0.62);
 }
 
-.dna-stage[data-open="true"] .dna-peek {
+.dna-stage[data-open="true"] .dna-stage::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 16%;
+  width: 58%;
+  height: 28px;
+  margin-left: -29%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.72) 0%, transparent 72%);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.dna-peek {
   opacity: 0;
   visibility: hidden;
 }
@@ -268,13 +296,12 @@
   margin-left: -73%;
   background: radial-gradient(
     ellipse 46% 84% at 50% 0%,
-    rgba(255, 255, 255, 0.2) 0%,
-    rgba(var(--accent-rgb), 0.15) 38%,
-    rgba(var(--accent-rgb), 0.03) 68%,
+    rgba(255, 255, 255, 0.18) 0%,
+    rgba(var(--accent-rgb), 0.14) 36%,
+    rgba(var(--accent-rgb), 0.04) 64%,
     transparent 88%
   );
   clip-path: polygon(39% 0%, 61% 0%, 98% 100%, 2% 100%);
-  filter: blur(10px);
   transform-origin: 50% 0%;
   will-change: transform, opacity;
 }
@@ -323,7 +350,6 @@
 .dna-soap-layer {
   z-index: 4;
   mix-blend-mode: normal;
-  filter: drop-shadow(0 20px 32px rgba(0, 0, 0, 0.72));
 }
 
 .dna-render-img {
@@ -474,9 +500,7 @@
 }
 
 .dna-stage[data-open="true"][data-focus-layer="nutrition"] .dna-soap-layer > * {
-  filter: brightness(0.94) saturate(0.95)
-    drop-shadow(0 0 8px rgba(var(--accent-rgb), 0.88))
-    drop-shadow(0 0 26px rgba(var(--accent-rgb), 0.56));
+  filter: brightness(0.96) saturate(0.98) drop-shadow(0 0 10px rgba(var(--accent-rgb), 0.85));
 }
 
 .dna-stage[data-open="true"][data-focus-layer="nutrition"] .dna-layer-glow {

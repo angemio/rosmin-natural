@@ -693,6 +693,17 @@
   display: inline-block;
 }
 
+@media (pointer: coarse), (max-width: 768px) {
+  .detail-word--inner {
+    filter: none;
+    text-shadow: 0 2px 3px rgba(0, 0, 0, 0.16);
+  }
+
+  .detail-garnish-layer img {
+    will-change: auto;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .detail-frame.is-detail-pending *,
   .detail-frame.is-detail-switching * {

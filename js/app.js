@@ -11,9 +11,9 @@ import {
   getComboPrice,
   formatPrice,
   formatCardPrice,
-} from './data/config.js?v=20261205l';
-import { CATEGORIES, SOAPS, getSoapById } from './data/soaps.js?v=20261205l';
-import { getSoapDna } from './data/dna.js?v=20261205l';
+} from './data/config.js?v=20261207a';
+import { CATEGORIES, SOAPS, getSoapById } from './data/soaps.js?v=20261207a';
+import { getSoapDna } from './data/dna.js?v=20261207a';
 import {
   playIntroLoader,
   prepareHomeEntrance,
@@ -44,7 +44,7 @@ import {
   animateDnaAddFeedback,
   animateToastIn,
   animateToastOut,
-} from './animations.js?v=20261205l';
+} from './animations.js?v=20261207a';
 
 const CART_ICONS = {
   minus: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"></path></svg>`,
@@ -519,7 +519,15 @@ function renderDetailPager(activeSoapId, list) {
 }
 
 const preloadCache = new Map();
-const decodedImages = new Set();
+const MAX_DECODED_IMAGE_REFS = 10;
+const decodedImageLru = [];
+
+function retainDecodedImage(img) {
+  decodedImageLru.push(img);
+  if (decodedImageLru.length > MAX_DECODED_IMAGE_REFS) {
+    decodedImageLru.shift();
+  }
+}
 
 function preloadImage(src) {
   if (!src) return Promise.resolve();
@@ -528,7 +536,7 @@ function preloadImage(src) {
     const img = new Image();
     img.decoding = 'async';
     img.src = src;
-    decodedImages.add(img);
+    retainDecodedImage(img);
     if (typeof img.decode === 'function') {
       img.decode().then(resolve, resolve);
     } else {
@@ -574,13 +582,12 @@ function waitForDetailImagesDecode(frameEl, soap, maxWaitMs = 350) {
 function preloadAllDetailAssets(currentSoapId) {
   const list = getDetailSoapList();
   const idx = list.findIndex((s) => s.id === currentSoapId);
-  if (idx !== -1 && list.length > 1) {
+  if (idx === -1) return;
+  preloadSoapAssets(list[idx]);
+  if (list.length > 1) {
     preloadSoapAssets(list[(idx + 1) % list.length]);
     preloadSoapAssets(list[(idx - 1 + list.length) % list.length]);
   }
-  const rest = list.filter((s) => s.id !== currentSoapId);
-  const schedule = window.requestIdleCallback || ((cb) => setTimeout(cb, 120));
-  schedule(() => rest.forEach((s) => preloadSoapAssets(s)));
 }
 
 function populateDetailView(soapId) {
@@ -811,16 +818,12 @@ function preloadDnaSoapAssets(soapId) {
 
 function preloadAllDnaAssets(prioritySoapId = state.dna.soapId) {
   const idx = SOAPS.findIndex((s) => s.id === prioritySoapId);
-  if (idx !== -1) {
-    preloadDnaSoapAssets(SOAPS[idx].id);
-    if (SOAPS.length > 1) {
-      preloadDnaSoapAssets(SOAPS[(idx + 1) % SOAPS.length].id);
-      preloadDnaSoapAssets(SOAPS[(idx - 1 + SOAPS.length) % SOAPS.length].id);
-    }
+  if (idx === -1) return;
+  preloadDnaSoapAssets(SOAPS[idx].id);
+  if (SOAPS.length > 1) {
+    preloadDnaSoapAssets(SOAPS[(idx + 1) % SOAPS.length].id);
+    preloadDnaSoapAssets(SOAPS[(idx - 1 + SOAPS.length) % SOAPS.length].id);
   }
-  const rest = SOAPS.filter((s) => s.id !== prioritySoapId);
-  const schedule = window.requestIdleCallback || ((cb) => setTimeout(cb, 180));
-  schedule(() => rest.forEach((s) => preloadDnaSoapAssets(s.id)));
 }
 
 function dismissDnaTapHint() {
@@ -1985,14 +1988,6 @@ function warmInitialAssets() {
   return Promise.all([...urls.map(preloadImage), fontsReady]);
 }
 
-function scheduleIdleHeroPreload() {
-  const schedule = window.requestIdleCallback || ((cb) => setTimeout(cb, 150));
-  schedule(() => {
-    SOAPS.forEach((s) => preloadSoapAssets(s));
-    preloadAllDnaAssets(state.dna.soapId);
-  });
-}
-
 function init() {
   el.promoDuo.textContent = `${COMBOS.duo.shortLabel} · ${formatPrice(COMBOS.duo.basePrice)}`;
   el.promoTrio.textContent = `${COMBOS.trio.shortLabel} · ${formatPrice(COMBOS.trio.basePrice)}`;
@@ -2026,7 +2021,6 @@ function init() {
     onReveal: () => {
       playHomeEntrance({
         skipCurtain: true,
-        onComplete: () => scheduleIdleHeroPreload(),
       });
       setHomeScrollLocked(false);
       resizeHomeScroll();

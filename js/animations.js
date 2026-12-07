@@ -576,16 +576,18 @@ export function playDetailEntrance(frameEl, { direction = 0 } = {}) {
       applyParallax(0, 0);
     }
 
-    frameEl.addEventListener('pointermove', onPointerMove, { passive: true });
-    frameEl.addEventListener('pointerleave', onPointerLeave, { passive: true });
-    detailCleanupCallbacks.push(() => {
-      if (parallaxRaf) {
-        cancelAnimationFrame(parallaxRaf);
-        parallaxRaf = 0;
-      }
-      frameEl.removeEventListener('pointermove', onPointerMove);
-      frameEl.removeEventListener('pointerleave', onPointerLeave);
-    });
+    if (window.matchMedia('(pointer: fine) and (hover: hover)').matches) {
+      frameEl.addEventListener('pointermove', onPointerMove, { passive: true });
+      frameEl.addEventListener('pointerleave', onPointerLeave, { passive: true });
+      detailCleanupCallbacks.push(() => {
+        if (parallaxRaf) {
+          cancelAnimationFrame(parallaxRaf);
+          parallaxRaf = 0;
+        }
+        frameEl.removeEventListener('pointermove', onPointerMove);
+        frameEl.removeEventListener('pointerleave', onPointerLeave);
+      });
+    }
 
     if (
       window.DeviceOrientationEvent &&
@@ -973,6 +975,9 @@ let releaseHomePull = null;
 export function initHomeSmoothScroll() {
   const gsap = getGsap();
   const canvas = document.querySelector('.app-canvas');
+  if (!window.matchMedia('(pointer: fine) and (hover: hover)').matches) {
+    return null;
+  }
   if (homeLenis || prefersReducedMotion() || !gsap || typeof window.Lenis !== 'function' || !canvas) {
     return homeLenis;
   }
@@ -980,7 +985,7 @@ export function initHomeSmoothScroll() {
   homeLenis = new window.Lenis({
     lerp: 0.11,
     smoothWheel: true,
-    syncTouch: true,
+    syncTouch: false,
     syncTouchLerp: 0.085,
     touchInertiaExponent: 1.7,
     wheelMultiplier: 0.95,
@@ -993,7 +998,7 @@ export function initHomeSmoothScroll() {
   gsap.ticker.add((time) => {
     homeLenis?.raf(time * 1000);
   });
-  gsap.ticker.lagSmoothing(0);
+  gsap.ticker.lagSmoothing(500, 33);
 
   let pullAccum = 0;
   let pullOffset = 0;
@@ -1159,6 +1164,7 @@ function setHomeBackdropDepth(recessed) {
   const gsap = getGsap();
   const canvas = document.querySelector('.app-canvas');
   if (!gsap || !canvas) return;
+  if (window.innerWidth <= 768 || window.matchMedia('(pointer: coarse)').matches) return;
 
   if (prefersReducedMotion()) {
     gsap.set(canvas, { clearProps: 'transform,opacity,transformOrigin' });
@@ -1389,14 +1395,9 @@ export function initInteractiveFeedback() {
     '.combo-promo-cta',
     '.combo-size-card',
     '.combo-mold-pill',
-    '.combo-upsell',
-    '.combo-hero__cart-link',
     '.detail-mold-btn',
     '.detail-combo-pill',
-    '.cart-add-one-btn',
     '.cart-edit-btn',
-    '.cart-more-btn',
-    '.fav-add-pill',
     '.mold-row',
     '.aroma-row',
     '.close-circle',
@@ -1682,7 +1683,16 @@ export function createDnaCutController(frameEl, { onOpenChange } = {}) {
     applyImmediateState(openState);
   };
 
+  const onVisibilityChange = () => {
+    floatTweens.forEach((tw) => {
+      if (document.hidden) tw.pause();
+      else tw.resume();
+    });
+  };
+  document.addEventListener('visibilitychange', onVisibilityChange);
+
   const destroy = () => {
+    document.removeEventListener('visibilitychange', onVisibilityChange);
     killActionTl();
     killFloat();
     const { soapLayer, ingredientsLayer } = getNodes();

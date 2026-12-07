@@ -5,8 +5,8 @@
 
 export const SOAP_DNA = {
   'avena-arroz': {
-    intactImg: './assets/dna/avena-arroz-intact.webp?v=20261205c',
-    cutImg: './assets/dna/avena-arroz-cut.webp?v=20261205c',
+    intactImg: './assets/dna/avena-arroz-intact.webp?v=20261207a',
+    cutImg: './assets/dna/avena-arroz-cut.webp?v=20261207a',
     ingredientsImg: null,
     accent: '#EDE3CF',
     accentRgb: '237, 227, 207',
@@ -35,8 +35,8 @@ export const SOAP_DNA = {
     ],
   },
   'cafe-canela': {
-    intactImg: './assets/dna/cafe-canela-intact.webp?v=20261205c',
-    cutImg: './assets/dna/cafe-canela-cut.webp?v=20261205c',
+    intactImg: './assets/dna/cafe-canela-intact.webp?v=20261207a',
+    cutImg: './assets/dna/cafe-canela-cut.webp?v=20261207a',
     ingredientsImg: './assets/dna/cafe-canela-ingredients.webp',
     accent: '#D4B49A',
     accentRgb: '212, 180, 154',
@@ -65,8 +65,8 @@ export const SOAP_DNA = {
     ],
   },
   curcuma: {
-    intactImg: './assets/dna/curcuma-intact.webp?v=20261205c',
-    cutImg: './assets/dna/curcuma-cut.webp?v=20261205c',
+    intactImg: './assets/dna/curcuma-intact.webp?v=20261207a',
+    cutImg: './assets/dna/curcuma-cut.webp?v=20261207a',
     ingredientsImg: './assets/dna/curcuma-ingredients.webp',
     accent: '#F4C27A',
     accentRgb: '244, 194, 122',
@@ -95,8 +95,8 @@ export const SOAP_DNA = {
     ],
   },
   'eucalipto-menta': {
-    intactImg: './assets/dna/eucalipto-menta-intact.webp?v=20261205c',
-    cutImg: './assets/dna/eucalipto-menta-cut.webp?v=20261205c',
+    intactImg: './assets/dna/eucalipto-menta-intact.webp?v=20261207a',
+    cutImg: './assets/dna/eucalipto-menta-cut.webp?v=20261207a',
     ingredientsImg: './assets/dna/eucalipto-menta-ingredients.webp',
     accent: '#A8D5BA',
     accentRgb: '168, 213, 186',
@@ -125,7 +125,7 @@ export const SOAP_DNA = {
     ],
   },
   'aloe-vera': {
-    intactImg: './assets/dna/aloe-vera-intact.webp?v=20261205c',
+    intactImg: './assets/dna/aloe-vera-intact.webp?v=20261207a',
     cutImg: null,
     ingredientsImg: './assets/dna/aloe-vera-ingredients.webp',
     accent: '#B5DDB0',
@@ -155,8 +155,8 @@ export const SOAP_DNA = {
     ],
   },
   sandia: {
-    intactImg: './assets/dna/sandia-intact.webp?v=20261205c',
-    cutImg: './assets/dna/sandia-cut.webp?v=20261205c',
+    intactImg: './assets/dna/sandia-intact.webp?v=20261207a',
+    cutImg: './assets/dna/sandia-cut.webp?v=20261207a',
     ingredientsImg: './assets/dna/sandia-ingredients.webp',
     accent: '#F7A396',
     accentRgb: '247, 163, 150',
@@ -185,7 +185,7 @@ export const SOAP_DNA = {
     ],
   },
   'lavanda-karite': {
-    intactImg: './assets/dna/lavanda-karite-intact.webp?v=20261205c',
+    intactImg: './assets/dna/lavanda-karite-intact.webp?v=20261207a',
     cutImg: null,
     ingredientsImg: './assets/dna/lavanda-karite-ingredients.webp',
     accent: '#C9B6E4',
@@ -215,8 +215,8 @@ export const SOAP_DNA = {
     ],
   },
   'avena-miel': {
-    intactImg: './assets/dna/avena-miel-intact.webp?v=20261205c',
-    cutImg: './assets/dna/avena-miel-cut.webp?v=20261205c',
+    intactImg: './assets/dna/avena-miel-intact.webp?v=20261207a',
+    cutImg: './assets/dna/avena-miel-cut.webp?v=20261207a',
     ingredientsImg: null,
     accent: '#F2D9A0',
     accentRgb: '242, 217, 160',
