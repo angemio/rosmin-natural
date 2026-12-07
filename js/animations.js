@@ -11,6 +11,30 @@ let detailSwitchToken = 0;
 let detailCleanupCallbacks = [];
 let detailAddTimer = null;
 let isDetailSwiping = false;
+let lowPowerMode = false;
+
+function detectLowPowerMode() {
+  if (prefersReducedMotion() || typeof window.requestAnimationFrame !== 'function') return;
+  let last = performance.now();
+  const deltas = [];
+  const sample = (now) => {
+    deltas.push(now - last);
+    last = now;
+    if (deltas.length < 4) {
+      window.requestAnimationFrame(sample);
+      return;
+    }
+    deltas.sort((a, b) => a - b);
+    const median = deltas[Math.floor(deltas.length / 2)];
+    if (median >= 26) {
+      lowPowerMode = true;
+      document.documentElement.classList.add('is-low-power');
+    }
+  };
+  window.requestAnimationFrame(sample);
+}
+
+detectLowPowerMode();
 
 function getGsap() {
   return window.gsap || null;
@@ -149,6 +173,26 @@ export function playHomeEntrance(options = {}) {
     );
     gsap.set(canvas, { clearProps: 'clipPath,opacity,transform' });
     onComplete?.();
+    return;
+  }
+
+  if (lowPowerMode) {
+    canvas.classList.remove('is-home-pending');
+    gsap.set(
+      canvas.querySelectorAll([...headTargets, '.soap-card'].join(', ')),
+      { clearProps: 'transform,opacity,visibility' }
+    );
+    gsap.fromTo(
+      canvas,
+      { opacity: 0 },
+      {
+        opacity: 1,
+        duration: 0.18,
+        ease: 'power2.out',
+        clearProps: 'opacity,clipPath,transform',
+        onComplete: () => onComplete?.(),
+      }
+    );
     return;
   }
 
@@ -505,18 +549,7 @@ export function playDetailEntrance(frameEl, { direction = 0 } = {}) {
       );
     }
 
-    // Flotación continua orgánica en gravedad cero sobre la foto interna
-    gsap.to('#detail-soap-photo', {
-      y: -5,
-      rotation: 0.7,
-      duration: 2.8,
-      yoyo: true,
-      repeat: -1,
-      ease: 'sine.inOut',
-      force3D: true,
-    });
-
-    // Parallax multicapa con quickTo agrupado en rAF (sin stacking context en .detail-garnish-layer)
+    // Parallax multicapa con quickTo agrupado en rAF (solo puntero fino en escritorio)
     const setWordTopX = gsap.quickTo('.detail-word-top', 'x', { duration: 0.5, ease: 'power3.out' });
     const setWordTopY = gsap.quickTo('.detail-word-top', 'y', { duration: 0.5, ease: 'power3.out' });
     const setWordBotX = gsap.quickTo('.detail-word-bottom', 'x', { duration: 0.5, ease: 'power3.out' });
@@ -1250,6 +1283,21 @@ export function animateScreenOpen(
   );
 
   if (surface) {
+    if (lowPowerMode) {
+      tl.fromTo(
+        surface,
+        { opacity: 0 },
+        {
+          opacity: 1,
+          duration: 0.2,
+          ease: 'power2.out',
+          clearProps: 'transform,opacity',
+        },
+        0.01
+      );
+      return;
+    }
+
     const enterVars =
       variant === 'detail' || variant === 'dna'
         ? { y: 34, scale: 0.965, opacity: 0 }
@@ -1275,7 +1323,7 @@ export function animateScreenOpen(
     );
   }
 
-  if (staggerSelector) {
+  if (staggerSelector && !lowPowerMode) {
     const items = Array.from(overlayEl.querySelectorAll(staggerSelector)).slice(0, 12);
     if (items.length) {
       const itemY = variant === 'dialog' ? 8 : 10;
@@ -1409,6 +1457,7 @@ export function initInteractiveFeedback() {
   ].join(', ');
 
   document.addEventListener('click', (e) => {
+    if (lowPowerMode) return;
     const btn = e.target.closest(selector);
     if (!btn || !btn.isConnected) return;
     animateButtonPress(btn, 0.94);
@@ -1421,7 +1470,6 @@ export function initInteractiveFeedback() {
 export function createDnaCutController(frameEl, { onOpenChange } = {}) {
   const gsap = getGsap();
   let actionTl = null;
-  let floatTweens = [];
   let openState = false;
 
   const getNodes = () => ({
@@ -1440,44 +1488,6 @@ export function createDnaCutController(frameEl, { onOpenChange } = {}) {
     if (actionTl) {
       actionTl.kill();
       actionTl = null;
-    }
-  };
-
-  const killFloat = () => {
-    floatTweens.forEach((tw) => tw.kill());
-    floatTweens = [];
-  };
-
-  const ensureFloat = () => {
-    if (!gsap || !frameEl || prefersReducedMotion() || floatTweens.length) return;
-    const { soapLayer, ingredientsLayer } = getNodes();
-    if (soapLayer) {
-      gsap.set(soapLayer, { y: 4, rotation: -0.7, force3D: true });
-      floatTweens.push(
-        gsap.to(soapLayer, {
-          y: -6,
-          rotation: 0.7,
-          duration: 3.2,
-          ease: 'sine.inOut',
-          yoyo: true,
-          repeat: -1,
-          force3D: true,
-        })
-      );
-    }
-    if (ingredientsLayer) {
-      gsap.set(ingredientsLayer, { y: -4, rotation: 0.5, force3D: true });
-      floatTweens.push(
-        gsap.to(ingredientsLayer, {
-          y: 5,
-          rotation: -0.5,
-          duration: 3.6,
-          ease: 'sine.inOut',
-          yoyo: true,
-          repeat: -1,
-          force3D: true,
-        })
-      );
     }
   };
 
@@ -1527,8 +1537,6 @@ export function createDnaCutController(frameEl, { onOpenChange } = {}) {
       if (lightBeam) gsap.set(lightBeam, { scaleX: 1, opacity: 0.85 });
       if (spotlight) gsap.set(spotlight, { scale: 1, opacity: 0.8 });
     }
-
-    ensureFloat();
   };
 
   const open = ({ immediate = false } = {}) => {
@@ -1683,21 +1691,8 @@ export function createDnaCutController(frameEl, { onOpenChange } = {}) {
     applyImmediateState(openState);
   };
 
-  const onVisibilityChange = () => {
-    floatTweens.forEach((tw) => {
-      if (document.hidden) tw.pause();
-      else tw.resume();
-    });
-  };
-  document.addEventListener('visibilitychange', onVisibilityChange);
-
   const destroy = () => {
-    document.removeEventListener('visibilitychange', onVisibilityChange);
     killActionTl();
-    killFloat();
-    const { soapLayer, ingredientsLayer } = getNodes();
-    if (gsap && soapLayer) gsap.set(soapLayer, { y: 0, rotation: 0 });
-    if (gsap && ingredientsLayer) gsap.set(ingredientsLayer, { y: 0, rotation: 0 });
   };
 
   return {
@@ -1710,12 +1705,17 @@ export function createDnaCutController(frameEl, { onOpenChange } = {}) {
   };
 }
 
+let dnaCommitSeq = 0;
+
 /**
  * Transición física (0.35s power3.out) únicamente por GPU (x, rotationY, opacity) al cambiar de jabón.
  */
 export function animateDnaSoapSwap(stageEl, direction = 1) {
   const gsap = getGsap();
   if (!gsap || !stageEl || !direction) return;
+
+  dnaCommitSeq += 1;
+  stageEl.classList.remove('is-dragging');
 
   const soapLayer = stageEl.querySelector('#dna-soap-layer');
   const ingredientsLayer = stageEl.querySelector('#dna-ingredients-layer');
@@ -1782,6 +1782,8 @@ export function animateDnaArrowSwap(stageEl, direction = 1, onMidpoint) {
     return;
   }
 
+  const seq = ++dnaCommitSeq;
+  stageEl.classList.remove('is-dragging');
   gsap.killTweensOf(soapLayer, 'x,rotationY,opacity');
   gsap.to(soapLayer, {
     x: -direction * Math.min(stageW * 0.42, 160),
@@ -1790,24 +1792,29 @@ export function animateDnaArrowSwap(stageEl, direction = 1, onMidpoint) {
     duration: 0.14,
     ease: 'power2.in',
     force3D: true,
-    onComplete: () => onMidpoint?.(),
+    onComplete: () => {
+      if (seq === dnaCommitSeq) onMidpoint?.();
+    },
   });
 }
 
 /**
- * Arrastre táctil 1:1 en vivo sobre ADN del Jabón con inclinación, peeks, umbral del 22% y flick.
+ * Arrastre táctil y de ratón 1:1 en iOS/Android con touchmove preventivo, umbral 22% y flick.
  */
 export function bindDnaSwipe(stageEl, { onCommit, onTap } = {}) {
   const gsap = getGsap();
   if (!stageEl) return () => {};
 
-  let pointerId = null;
+  let active = false;
+  let isMouse = false;
   let startX = 0;
   let startY = 0;
+  let lastX = 0;
+  let lastY = 0;
   let startTime = 0;
+  let lastTouchEndAt = 0;
   let axis = null;
   let wasDrag = false;
-  let animatingOut = false;
 
   const clamp = (min, max, val) => Math.max(min, Math.min(max, val));
 
@@ -1819,6 +1826,7 @@ export function bindDnaSwipe(stageEl, { onCommit, onTap } = {}) {
   });
 
   const resetVisuals = (immediate = false) => {
+    stageEl.classList.remove('is-dragging');
     const { soapLayer, ingredientsLayer, peekPrev, peekNext } = getNodes();
     const peeks = [peekPrev, peekNext].filter(Boolean);
     if (!gsap) return;
@@ -1831,53 +1839,65 @@ export function bindDnaSwipe(stageEl, { onCommit, onTap } = {}) {
       return;
     }
     if (soapLayer) {
+      gsap.killTweensOf(soapLayer, 'x,rotationY,opacity');
       gsap.to(soapLayer, {
         x: 0,
         rotationY: 0,
         opacity: 1,
-        duration: 0.28,
+        duration: 0.26,
         ease: 'power3.out',
         force3D: true,
       });
     }
     if (ingredientsLayer && stageEl.dataset.open === 'true') {
-      gsap.to(ingredientsLayer, { x: 0, opacity: 1, duration: 0.28, ease: 'power3.out', force3D: true });
+      gsap.killTweensOf(ingredientsLayer, 'x,opacity');
+      gsap.to(ingredientsLayer, { x: 0, opacity: 1, duration: 0.26, ease: 'power3.out', force3D: true });
     }
     if (peeks.length) {
-      gsap.to(peeks, { x: 0, scale: 0.62, opacity: 0.25, duration: 0.28, ease: 'power3.out', force3D: true });
+      gsap.killTweensOf(peeks);
+      gsap.to(peeks, { x: 0, scale: 0.62, opacity: 0.25, duration: 0.26, ease: 'power3.out', force3D: true });
     }
   };
 
-  const onPointerDown = (e) => {
-    if (animatingOut || (e.pointerType === 'mouse' && e.button !== 0)) return;
-    pointerId = e.pointerId;
-    startX = e.clientX;
-    startY = e.clientY;
+  const begin = (clientX, clientY, fromMouse) => {
+    dnaCommitSeq += 1;
+    active = true;
+    isMouse = fromMouse;
+    startX = clientX;
+    startY = clientY;
+    lastX = clientX;
+    lastY = clientY;
     startTime = performance.now();
     axis = null;
     wasDrag = false;
+    const { soapLayer } = getNodes();
+    if (gsap && soapLayer) {
+      gsap.killTweensOf(soapLayer, 'x,rotationY,opacity');
+      gsap.set(soapLayer, { opacity: 1 });
+    }
   };
 
-  const onPointerMove = (e) => {
-    if (pointerId === null || e.pointerId !== pointerId) return;
-    const dx = e.clientX - startX;
-    const dy = e.clientY - startY;
+  const move = (clientX, clientY, preventDefaultFn) => {
+    if (!active) return;
+    lastX = clientX;
+    lastY = clientY;
+    const dx = clientX - startX;
+    const dy = clientY - startY;
 
     if (!axis) {
       if (Math.max(Math.abs(dx), Math.abs(dy)) < 8) return;
       if (Math.abs(dy) > Math.abs(dx) * 1.15) {
         axis = 'y';
+        active = false;
+        stageEl.classList.remove('is-dragging');
         return;
       }
       axis = 'x';
-      try {
-        stageEl.setPointerCapture?.(e.pointerId);
-      } catch {
-        // ignore pointer capture restriction
-      }
+      stageEl.classList.add('is-dragging');
     }
 
     if (axis !== 'x') return;
+    preventDefaultFn?.();
     if (Math.abs(dx) > 10) wasDrag = true;
     if (!gsap || prefersReducedMotion()) return;
 
@@ -1891,7 +1911,6 @@ export function bindDnaSwipe(stageEl, { onCommit, onTap } = {}) {
 
     const { soapLayer, ingredientsLayer, peekPrev, peekNext } = getNodes();
     if (soapLayer) {
-      gsap.killTweensOf(soapLayer, 'x,rotationY,opacity');
       gsap.set(soapLayer, {
         x: liveX,
         rotationY: rotY,
@@ -1900,7 +1919,6 @@ export function bindDnaSwipe(stageEl, { onCommit, onTap } = {}) {
       });
     }
     if (ingredientsLayer && stageEl.dataset.open === 'true') {
-      gsap.killTweensOf(ingredientsLayer, 'x,opacity');
       gsap.set(ingredientsLayer, {
         x: liveX * 0.65,
         opacity: clamp(0.18, 1, 1 - ratio * 0.72),
@@ -1928,9 +1946,11 @@ export function bindDnaSwipe(stageEl, { onCommit, onTap } = {}) {
     }
   };
 
-  const finishGesture = (e, cancelled = false) => {
-    if (pointerId === null || e.pointerId !== pointerId) return;
-    pointerId = null;
+  const end = (clientX, clientY, cancelled = false) => {
+    if (!active) return;
+    active = false;
+    isMouse = false;
+    stageEl.classList.remove('is-dragging');
 
     if (cancelled) {
       if (axis === 'x' || wasDrag) resetVisuals();
@@ -1939,13 +1959,13 @@ export function bindDnaSwipe(stageEl, { onCommit, onTap } = {}) {
       return;
     }
 
-    const dx = e.clientX - startX;
-    const dy = e.clientY - startY;
+    const dx = clientX - startX;
+    const dy = clientY - startY;
     const stageW = stageEl.clientWidth || 390;
     const elapsed = Math.max(16, performance.now() - startTime);
     const velocity = Math.abs(dx) / elapsed;
     const shouldCommit =
-      axis === 'x' && (Math.abs(dx) > stageW * 0.22 || (Math.abs(dx) > 28 && velocity > 0.45));
+      axis === 'x' && (Math.abs(dx) > stageW * 0.22 || (Math.abs(dx) > 28 && velocity > 0.42));
 
     if (shouldCommit) {
       const delta = dx < 0 ? 1 : -1;
@@ -1953,17 +1973,16 @@ export function bindDnaSwipe(stageEl, { onCommit, onTap } = {}) {
       wasDrag = false;
       const { soapLayer } = getNodes();
       if (gsap && soapLayer && !prefersReducedMotion()) {
-        animatingOut = true;
+        const seq = ++dnaCommitSeq;
         gsap.to(soapLayer, {
           x: -delta * Math.min(stageW * 0.72, 280),
           rotationY: -delta * 8,
           opacity: 0,
-          duration: 0.15,
+          duration: 0.12,
           ease: 'power2.in',
           force3D: true,
           onComplete: () => {
-            animatingOut = false;
-            onCommit?.(delta);
+            if (seq === dnaCommitSeq) onCommit?.(delta);
           },
         });
       } else {
@@ -1984,19 +2003,65 @@ export function bindDnaSwipe(stageEl, { onCommit, onTap } = {}) {
     onTap?.();
   };
 
-  const onPointerUp = (e) => finishGesture(e, false);
-  const onPointerCancel = (e) => finishGesture(e, true);
+  const onTouchStart = (e) => {
+    if (e.touches.length !== 1) {
+      if (active) end(lastX, lastY, true);
+      return;
+    }
+    const t = e.touches[0];
+    begin(t.clientX, t.clientY, false);
+  };
 
-  stageEl.addEventListener('pointerdown', onPointerDown, { passive: true });
-  stageEl.addEventListener('pointermove', onPointerMove, { passive: true });
-  stageEl.addEventListener('pointerup', onPointerUp);
-  stageEl.addEventListener('pointercancel', onPointerCancel);
+  const onTouchMove = (e) => {
+    if (!active || e.touches.length !== 1) return;
+    const t = e.touches[0];
+    move(t.clientX, t.clientY, () => {
+      if (e.cancelable) e.preventDefault();
+    });
+  };
+
+  const onTouchEnd = (e) => {
+    lastTouchEndAt = performance.now();
+    const t = e.changedTouches[0];
+    end(t ? t.clientX : lastX, t ? t.clientY : lastY, false);
+  };
+
+  const onTouchCancel = () => {
+    lastTouchEndAt = performance.now();
+    end(lastX, lastY, true);
+  };
+
+  const onMouseDown = (e) => {
+    if (e.button !== 0 || performance.now() - lastTouchEndAt < 500) return;
+    begin(e.clientX, e.clientY, true);
+  };
+
+  const onMouseMove = (e) => {
+    if (!active || !isMouse) return;
+    move(e.clientX, e.clientY);
+  };
+
+  const onMouseUp = (e) => {
+    if (!active || !isMouse) return;
+    end(e.clientX, e.clientY, false);
+  };
+
+  stageEl.addEventListener('touchstart', onTouchStart, { passive: true });
+  stageEl.addEventListener('touchmove', onTouchMove, { passive: false });
+  stageEl.addEventListener('touchend', onTouchEnd);
+  stageEl.addEventListener('touchcancel', onTouchCancel);
+  stageEl.addEventListener('mousedown', onMouseDown);
+  window.addEventListener('mousemove', onMouseMove);
+  window.addEventListener('mouseup', onMouseUp);
 
   return () => {
-    stageEl.removeEventListener('pointerdown', onPointerDown);
-    stageEl.removeEventListener('pointermove', onPointerMove);
-    stageEl.removeEventListener('pointerup', onPointerUp);
-    stageEl.removeEventListener('pointercancel', onPointerCancel);
+    stageEl.removeEventListener('touchstart', onTouchStart);
+    stageEl.removeEventListener('touchmove', onTouchMove);
+    stageEl.removeEventListener('touchend', onTouchEnd);
+    stageEl.removeEventListener('touchcancel', onTouchCancel);
+    stageEl.removeEventListener('mousedown', onMouseDown);
+    window.removeEventListener('mousemove', onMouseMove);
+    window.removeEventListener('mouseup', onMouseUp);
   };
 }
 

@@ -12,6 +12,7 @@ html {
   overflow-x: clip;
   overscroll-behavior-y: none;
   scroll-behavior: smooth;
+  background-color: #344733;
   -webkit-tap-highlight-color: transparent;
 }
 
@@ -93,11 +94,23 @@ img {
   padding: calc(24px + env(safe-area-inset-top, 0px)) 10.5px 18px;
   background: linear-gradient(
     180deg,
-    rgba(39, 54, 38, 0.92) 2.88%,
-    rgba(58, 78, 56, 0.72) 43.27%,
-    rgba(128, 152, 122, 0.28) 75.96%,
+    #344733 0%,
+    rgba(52, 71, 51, 0.94) 18%,
+    rgba(58, 78, 56, 0.72) 48%,
+    rgba(128, 152, 122, 0.26) 78%,
     rgba(128, 152, 122, 0) 100%
   );
+}
+
+.navbar-fade::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 100%;
+  height: 300px;
+  background: #344733;
+  pointer-events: none;
 }
 
 .navbar-top {
@@ -531,26 +544,6 @@ img {
   font-weight: 700;
   line-height: 15px;
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
-}
-
-.soap-thumb-cam {
-  position: absolute;
-  right: 6px;
-  bottom: 6px;
-  z-index: 2;
-  width: 28px;
-  height: 28px;
-  border-radius: 9999px;
-  background: rgba(255, 255, 255, 0.9);
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1), 0 1px 2px -1px rgba(0, 0, 0, 0.1);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.soap-thumb-cam img {
-  width: 14px;
-  height: 14px;
 }
 
 .soap-info {
@@ -2295,7 +2288,6 @@ textarea:focus-visible {
 
 .soap-thumb-img,
 .combo-promo-img,
-.soap-thumb-cam,
 .soap-thumb-badge,
 .floating-cart__arrow,
 .hero-cta-pill svg {
@@ -2354,11 +2346,6 @@ textarea:focus-visible {
 
   .soap-card:hover .soap-thumb-img {
     transform: scale(1.065);
-  }
-
-  .soap-card:hover .soap-thumb-cam {
-    transform: scale(1.12) translateY(-1px);
-    box-shadow: 0 4px 10px rgba(35, 43, 34, 0.16);
   }
 
   .soap-card:hover .soap-thumb-badge {
@@ -2531,7 +2518,6 @@ textarea:focus-visible {
   .combo-promo-card,
   .soap-thumb-img,
   .combo-promo-img,
-  .soap-thumb-cam,
   .soap-thumb-badge,
   .soap-title,
   .navbar-cart-btn,

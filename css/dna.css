@@ -347,9 +347,46 @@
   mix-blend-mode: normal;
 }
 
+@keyframes dnaSoapFloat {
+  0%,
+  100% {
+    translate: 0 4px;
+    rotate: -0.7deg;
+  }
+  50% {
+    translate: 0 -6px;
+    rotate: 0.7deg;
+  }
+}
+
+@keyframes dnaIngredientsFloat {
+  0%,
+  100% {
+    translate: 0 -4px;
+    rotate: 0.5deg;
+  }
+  50% {
+    translate: 0 5px;
+    rotate: -0.5deg;
+  }
+}
+
 .dna-soap-layer {
   z-index: 4;
   mix-blend-mode: normal;
+}
+
+.dna-overlay:not([hidden]) .dna-soap-layer {
+  animation: dnaSoapFloat 3.4s ease-in-out infinite;
+}
+
+.dna-overlay:not([hidden]) .dna-stage[data-open="true"] .dna-ingredients-layer {
+  animation: dnaIngredientsFloat 3.8s ease-in-out infinite;
+}
+
+.dna-stage.is-dragging .dna-soap-layer,
+.dna-stage.is-dragging .dna-ingredients-layer {
+  animation-play-state: paused;
 }
 
 .dna-render-img {
@@ -716,6 +753,13 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .dna-soap-layer,
+  .dna-ingredients-layer {
+    animation: none !important;
+    translate: none !important;
+    rotate: none !important;
+  }
+
   .dna-icon-btn,
   .dna-nav-arrow,
   .dna-peek,

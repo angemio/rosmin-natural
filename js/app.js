@@ -11,9 +11,9 @@ import {
   getComboPrice,
   formatPrice,
   formatCardPrice,
-} from './data/config.js?v=20261207a';
-import { CATEGORIES, SOAPS, getSoapById } from './data/soaps.js?v=20261207a';
-import { getSoapDna } from './data/dna.js?v=20261207a';
+} from './data/config.js?v=20261207c';
+import { CATEGORIES, SOAPS, getSoapById } from './data/soaps.js?v=20261207c';
+import { getSoapDna } from './data/dna.js?v=20261207c';
 import {
   playIntroLoader,
   prepareHomeEntrance,
@@ -44,7 +44,7 @@ import {
   animateDnaAddFeedback,
   animateToastIn,
   animateToastOut,
-} from './animations.js?v=20261207a';
+} from './animations.js?v=20261207c';
 
 const CART_ICONS = {
   minus: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"></path></svg>`,
@@ -455,9 +455,6 @@ function renderCatalog() {
           >
             <img class="soap-thumb-img" src="${soap.images.thumb}" alt="${soap.cardTitle}" width="128" height="128" loading="lazy" decoding="async">
             <span class="soap-thumb-badge" style="--badge-bg:${soap.badgeBg}">${soap.badgeLabel}</span>
-            <span class="soap-thumb-cam" aria-hidden="true">
-              <img src="./assets/icon-camera.svg" alt="" width="14" height="14" decoding="async">
-            </span>
           </button>
 
           <div class="soap-info">
@@ -922,16 +919,14 @@ function navigateDnaSoap(delta) {
   const nextIdx = ((currentIdx === -1 ? 0 : currentIdx) + delta + SOAPS.length) % SOAPS.length;
   populateDnaView(SOAPS[nextIdx].id, {
     preserveOpen: false,
-    waitDecode: true,
     swipeDir: delta >= 0 ? 1 : -1,
   });
 }
 
-async function populateDnaView(
+function populateDnaView(
   soapId,
-  { preserveOpen = false, waitDecode = false, swipeDir = 0 } = {}
+  { preserveOpen = false, swipeDir = 0 } = {}
 ) {
-  const token = ++dnaSwapToken;
   const soap = getSoapById(soapId);
   const dna = getSoapDna(soap.id);
   const soapIdx = Math.max(0, SOAPS.findIndex((s) => s.id === soap.id));
@@ -951,16 +946,6 @@ async function populateDnaView(
 
   if (el.dnaPeekPrev) el.dnaPeekPrev.src = getSoapDna(prevSoap.id).intactImg;
   if (el.dnaPeekNext) el.dnaPeekNext.src = getSoapDna(nextSoap.id).intactImg;
-
-  if (waitDecode) {
-    await Promise.race([
-      preloadDnaSoapAssets(soap.id),
-      new Promise((resolve) => setTimeout(resolve, 260)),
-    ]);
-    if (token !== dnaSwapToken) return;
-  } else {
-    preloadDnaSoapAssets(soap.id);
-  }
 
   const prevOpen = preserveOpen ? getDnaController().isOpen() : false;
   state.dna.isOpen = prevOpen;
@@ -1024,31 +1009,17 @@ async function populateDnaView(
     }
   }
 
-  if (waitDecode) {
-    const liveImgs = [
-      el.dnaIntactImg,
-      ...(dna.cutImg ? [el.dnaCutImg] : [el.dnaSplitLeftImg, el.dnaSplitRightImg]),
-      ...(dna.ingredientsImg
-        ? [el.dnaIngredientsImg]
-        : [...(el.dnaIngredientsFallback?.querySelectorAll('img') || [])]),
-    ].filter(Boolean);
-    await Promise.race([
-      Promise.all(liveImgs.map(decodeImgEl)),
-      new Promise((resolve) => setTimeout(resolve, 120)),
-    ]);
-    if (token !== dnaSwapToken) return;
-  }
-
   renderDnaLayerTabs();
   renderDnaInfoCard({ animate: Boolean(swipeDir) });
   getDnaController().rebuild(prevOpen);
   syncDnaStageFocus();
   if (swipeDir) animateDnaSoapSwap(el.dnaStage, swipeDir);
+  preloadAllDnaAssets(soap.id);
 }
 
 function openDna(soapId = state.dna.soapId, { immediate = false, skipHistory = false } = {}) {
   setThemeColor('#0b0e0c');
-  populateDnaView(soapId, { preserveOpen: false, waitDecode: false });
+  populateDnaView(soapId, { preserveOpen: false });
   if (!skipHistory) ensureHistoryState();
   animateScreenOpen(el.dnaOverlay, {
     variant: 'dna',
@@ -1057,12 +1028,11 @@ function openDna(soapId = state.dna.soapId, { immediate = false, skipHistory = f
   });
   if (el.dnaScroll) el.dnaScroll.scrollTop = 0;
   lockScroll();
-  preloadAllDnaAssets(soapId);
 }
 
 function closeDna({ immediate = false, keepHomeRecessed = false, onClosed } = {}) {
   dnaSwapToken += 1;
-  setThemeColor('#3c4f38');
+  setThemeColor('#344733');
   if (dnaHintHideTimer) {
     clearTimeout(dnaHintHideTimer);
     dnaHintHideTimer = null;
@@ -1879,7 +1849,6 @@ function bindEvents() {
     animateDnaArrowSwap(el.dnaStage, dir, () => {
       populateDnaView(dot.dataset.dnaSoap, {
         preserveOpen: false,
-        waitDecode: true,
         swipeDir: dir,
       });
     });

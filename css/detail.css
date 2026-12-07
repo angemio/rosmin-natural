@@ -402,6 +402,18 @@
   pointer-events: none;
 }
 
+@keyframes detailSoapFloat {
+  0%,
+  100% {
+    translate: 0 0;
+    rotate: 0deg;
+  }
+  50% {
+    translate: 0 -5px;
+    rotate: 0.7deg;
+  }
+}
+
 .detail-soap-photo {
   position: relative;
   width: calc(318 * var(--u));
@@ -409,6 +421,10 @@
   object-fit: contain;
   filter: drop-shadow(4px 6px 6px rgba(0, 0, 0, 0.25));
   pointer-events: none;
+}
+
+.detail-overlay:not([hidden]) .detail-soap-photo {
+  animation: detailSoapFloat 2.8s ease-in-out infinite;
 }
 
 /* Tarjeta glassmorphic y controles anclados abajo */
@@ -705,6 +721,12 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .detail-soap-photo {
+    animation: none !important;
+    translate: none !important;
+    rotate: none !important;
+  }
+
   .detail-frame.is-detail-pending *,
   .detail-frame.is-detail-switching * {
     visibility: visible !important;

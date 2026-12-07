@@ -5,9 +5,9 @@
 
 export const SOAP_DNA = {
   'avena-arroz': {
-    intactImg: './assets/dna/avena-arroz-intact.webp?v=20261207a',
-    cutImg: './assets/dna/avena-arroz-cut.webp?v=20261207a',
-    ingredientsImg: null,
+    intactImg: './assets/dna/avena-arroz-intact.webp?v=20261207b',
+    cutImg: './assets/dna/avena-arroz-cut.webp?v=20261207b',
+    ingredientsImg: './assets/dna/avena-arroz-ingredients.webp?v=20261207b',
     accent: '#EDE3CF',
     accentRgb: '237, 227, 207',
     layers: [
@@ -215,9 +215,9 @@ export const SOAP_DNA = {
     ],
   },
   'avena-miel': {
-    intactImg: './assets/dna/avena-miel-intact.webp?v=20261207a',
-    cutImg: './assets/dna/avena-miel-cut.webp?v=20261207a',
-    ingredientsImg: null,
+    intactImg: './assets/dna/avena-miel-intact.webp?v=20261207b',
+    cutImg: './assets/dna/avena-miel-cut.webp?v=20261207b',
+    ingredientsImg: './assets/dna/avena-miel-ingredients.webp?v=20261207b',
     accent: '#F2D9A0',
     accentRgb: '242, 217, 160',
     layers: [
