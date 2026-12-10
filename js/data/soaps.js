@@ -168,7 +168,7 @@ export const SOAPS = [
     id: 'eucalipto-menta',
     shortName: 'Eucalipto y Menta',
     detailTitle: 'Eucalipto & Menta',
-    cardTitle: 'Jabón Eucalipto y Limón',
+    cardTitle: 'Jabón de Eucalipto y Menta',
     cardDesc: 'Fresco y limpio, con eucalipto, menta y limón',
     category: 'refrescantes',
     badgeLabel: 'Refrescante',

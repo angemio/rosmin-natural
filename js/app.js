@@ -11,9 +11,9 @@ import {
   getComboPrice,
   formatPrice,
   formatCardPrice,
-} from './data/config.js?v=20261209c';
-import { CATEGORIES, SOAPS, getSoapById } from './data/soaps.js?v=20261209c';
-import { getSoapDna } from './data/dna.js?v=20261209c';
+} from './data/config.js?v=20261209d';
+import { CATEGORIES, SOAPS, getSoapById } from './data/soaps.js?v=20261209d';
+import { getSoapDna } from './data/dna.js?v=20261209d';
 import {
   playIntroLoader,
   prepareHomeEntrance,
@@ -44,7 +44,7 @@ import {
   animateDnaAddFeedback,
   animateToastIn,
   animateToastOut,
-} from './animations.js?v=20261209c';
+} from './animations.js?v=20261209d';
 
 const CART_ICONS = {
   minus: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"></path></svg>`,
@@ -148,8 +148,6 @@ const el = {
   dnaCartBtn: document.getElementById('dna-cart-btn'),
   dnaCartCount: document.getElementById('dna-cart-count'),
   dnaStage: document.getElementById('dna-stage'),
-  dnaPeekPrev: document.getElementById('dna-peek-prev'),
-  dnaPeekNext: document.getElementById('dna-peek-next'),
   dnaIngredientsLayer: document.getElementById('dna-ingredients-layer'),
   dnaIngredientsImg: document.getElementById('dna-ingredients-img'),
   dnaIngredientsFallback: document.getElementById('dna-ingredients-fallback'),
@@ -399,6 +397,23 @@ function renderFilters() {
   ).join('');
 }
 
+function buildCardActionHtml(soapId, qty) {
+  if (qty > 0) {
+    return `
+      <div class="soap-stepper">
+        <button type="button" class="soap-stepper-btn" data-card-minus="${soapId}" aria-label="Restar">−</button>
+        <span class="soap-stepper-num">${qty}</span>
+        <button type="button" class="soap-stepper-btn" data-card-plus="${soapId}" aria-label="Sumar">+</button>
+      </div>
+    `;
+  }
+  return `
+    <button type="button" class="soap-add-btn" data-card-add="${soapId}">
+      Agregar al pedido
+    </button>
+  `;
+}
+
 function renderCatalog() {
   const list =
     state.category === 'todos'
@@ -409,29 +424,12 @@ function renderCatalog() {
     list.length === 1 ? '1 jabón hecho a mano' : `${list.length} jabones hechos a mano`;
 
   el.soapGrid.innerHTML = list
-    .map((soap) => {
-      const found = state.cart.singles.find(
-        (x) => x.soapId === soap.id && x.moldId === 'clasica'
-      );
-      const qty = found ? found.qty : 0;
-
-      const actionHtml =
-        qty > 0
-          ? `
-            <div class="soap-stepper">
-              <button type="button" class="soap-stepper-btn" data-card-minus="${soap.id}" aria-label="Restar">−</button>
-              <span class="soap-stepper-num">${qty}</span>
-              <button type="button" class="soap-stepper-btn" data-card-plus="${soap.id}" aria-label="Sumar">+</button>
-            </div>
-          `
-          : `
-            <button type="button" class="soap-add-btn" data-card-add="${soap.id}">
-              Agregar al pedido
-            </button>
-          `;
+    .map((soap, idx) => {
+      const qty = getSingleQty(soap.id, 'clasica');
+      const imgLoadingAttr = idx < 2 ? 'fetchpriority="high"' : 'loading="lazy"';
 
       return `
-        <article class="soap-card" data-flip-id="${soap.id}" data-card-open="${soap.id}">
+        <article class="soap-card" data-flip-id="${soap.id}" data-card-open="${soap.id}" data-card-qty="${qty}">
           <button
             type="button"
             class="soap-thumb-btn"
@@ -439,7 +437,7 @@ function renderCatalog() {
             data-open-detail="${soap.id}"
             aria-label="Ver ${soap.cardTitle}"
           >
-            <img class="soap-thumb-img" src="${soap.images.thumb}" alt="${soap.cardTitle}" width="128" height="128" loading="lazy" decoding="async">
+            <img class="soap-thumb-img" src="${soap.images.thumb}" alt="${soap.cardTitle}" width="128" height="128" ${imgLoadingAttr} decoding="async">
             <span class="soap-thumb-badge" style="--badge-bg:${soap.badgeBg}">${soap.badgeLabel}</span>
           </button>
 
@@ -456,7 +454,7 @@ function renderCatalog() {
                 <span class="soap-price-val">${formatCardPrice(BASE_SOAP_PRICE)}</span>
                 <span class="soap-price-sub">Hecho a mano</span>
               </div>
-              ${actionHtml}
+              ${buildCardActionHtml(soap.id, qty)}
             </div>
           </div>
         </article>
@@ -465,6 +463,27 @@ function renderCatalog() {
     .join('');
 
   resizeHomeScroll();
+}
+
+function syncCatalogQuantities() {
+  const cards = el.soapGrid?.querySelectorAll('.soap-card[data-flip-id]');
+  if (!cards || !cards.length) {
+    renderCatalog();
+    return;
+  }
+
+  cards.forEach((card) => {
+    const soapId = card.dataset.flipId;
+    const qty = getSingleQty(soapId, 'clasica');
+    if (Number(card.dataset.cardQty) === qty) return;
+    card.dataset.cardQty = String(qty);
+
+    const priceBlock = card.querySelector('.soap-price-block');
+    if (!priceBlock) return;
+    const oldAction = priceBlock.querySelector('.soap-stepper, .soap-add-btn');
+    if (oldAction) oldAction.remove();
+    priceBlock.insertAdjacentHTML('beforeend', buildCardActionHtml(soapId, qty));
+  });
 }
 
 /* Vista de detalle */
@@ -774,7 +793,7 @@ function closeDetail({ immediate = false, keepHomeRecessed = false, onClosed } =
 }
 
 /* ADN del Jabón (progresión en 3 fases: Base -> Activo -> Nutrición) */
-const DNA_NUTRITION_IMG = './assets/dna/nutrition-oils.webp?v=20261209a';
+const DNA_NUTRITION_IMG = './assets/dna/nutrition-oils.webp?v=20261209d';
 const DNA_PHASE_ORDER = ['base', 'active', 'nutrition'];
 const DNA_GARNISH_OFFSETS = [
   { gx: -84, gy: -42 },
@@ -931,8 +950,6 @@ function populateDnaView(
   const soap = getSoapById(soapId);
   const dna = getSoapDna(soap.id);
   const soapIdx = Math.max(0, SOAPS.findIndex((s) => s.id === soap.id));
-  const prevSoap = SOAPS[(soapIdx - 1 + SOAPS.length) % SOAPS.length];
-  const nextSoap = SOAPS[(soapIdx + 1) % SOAPS.length];
 
   state.dna.soapId = soap.id;
   if (el.dnaTitle) el.dnaTitle.textContent = soap.detailTitle;
@@ -944,9 +961,6 @@ function populateDnaView(
     if (!state.dna.hasTappedOnce) el.dnaTapHint.style.opacity = '';
   }
   renderDnaDots();
-
-  if (el.dnaPeekPrev) el.dnaPeekPrev.src = getSoapDna(prevSoap.id).intactImg;
-  if (el.dnaPeekNext) el.dnaPeekNext.src = getSoapDna(nextSoap.id).intactImg;
 
   const nextPhase = preserveOpen && DNA_PHASE_ORDER.includes(state.dna.activeLayerId)
     ? state.dna.activeLayerId
@@ -1561,7 +1575,7 @@ function syncUI() {
     totals.totalSoaps === 1 ? 'jabón' : 'jabones'
   } · ${formatPrice(totals.grandTotal)}`;
 
-  renderCatalog();
+  syncCatalogQuantities();
   if (!el.cartModal.hidden) renderCartModal();
   if (!el.favoritesModal.hidden) renderFavoritesModal();
 }
@@ -1957,6 +1971,7 @@ function init() {
   if (el.footerIgLink) el.footerIgLink.href = INSTAGRAM_URL;
 
   renderFilters();
+  renderCatalog();
   syncUI();
   bindEvents();
   initHomeSmoothScroll();

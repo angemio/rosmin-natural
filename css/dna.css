@@ -28,6 +28,7 @@
   color: #FFFFFF;
   isolation: isolate;
   overflow: hidden;
+  contain: layout style paint;
   display: flex;
   flex-direction: column;
 }
@@ -171,6 +172,7 @@
   width: 100%;
   height: clamp(310px, 46dvh, 400px);
   overflow: hidden;
+  contain: layout style paint;
   perspective: 900px;
   touch-action: pan-y;
   user-select: none;
@@ -190,36 +192,6 @@
   background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.72) 0%, transparent 72%);
   pointer-events: none;
   z-index: 2;
-}
-
-.dna-peek {
-  position: absolute;
-  top: 50%;
-  width: 72%;
-  height: 64%;
-  margin-top: -32%;
-  object-fit: contain;
-  pointer-events: none;
-  z-index: 2;
-  opacity: 0.25;
-  transform-origin: center;
-  will-change: transform, opacity;
-  transition: opacity 220ms ease-out;
-}
-
-.dna-peek--prev {
-  left: -52%;
-  transform: scale(0.62);
-}
-
-.dna-peek--next {
-  right: -52%;
-  transform: scale(0.62);
-}
-
-.dna-peek {
-  opacity: 0;
-  visibility: hidden;
 }
 
 .dna-stage:focus-visible {
@@ -267,7 +239,6 @@
     0 2px 14px 3px rgba(var(--accent-rgb), 0.55),
     0 0 8px rgba(255, 255, 255, 0.72);
   transition: box-shadow 260ms ease-out;
-  will-change: transform, opacity;
 }
 
 .dna-light-beam {
@@ -286,7 +257,6 @@
   );
   clip-path: polygon(39% 0%, 61% 0%, 98% 100%, 2% 100%);
   transform-origin: 50% 0%;
-  will-change: transform, opacity;
 }
 
 .dna-spotlight {
@@ -300,7 +270,6 @@
     transparent 74%
   );
   pointer-events: none;
-  will-change: transform, opacity;
 }
 
 /* Capas visuales del escenario */
@@ -391,16 +360,12 @@
   object-fit: contain;
   object-position: center;
   pointer-events: none;
-  transition: filter 240ms ease-out;
-  will-change: transform, opacity;
 }
 
 .dna-render-img--ingredients,
 .dna-render-img--nutrition {
   width: 144%;
   height: 88%;
-  -webkit-mask-image: radial-gradient(ellipse 88% 84% at 50% 50%, #000000 62%, transparent 98%);
-  mask-image: radial-gradient(ellipse 88% 84% at 50% 50%, #000000 62%, transparent 98%);
 }
 
 .dna-render-img--cut {
@@ -419,7 +384,6 @@
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
-  transition: filter 240ms ease-out;
 }
 
 .dna-split-fallback[hidden] {
@@ -432,7 +396,6 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  will-change: transform;
 }
 
 .dna-split-half--left {
@@ -450,7 +413,6 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
-  transition: filter 240ms ease-out;
 }
 
 .dna-ingredients-fallback[hidden] {
@@ -466,7 +428,6 @@
   margin-left: -47px;
   margin-top: -47px;
   object-fit: contain;
-  filter: drop-shadow(0 8px 18px rgba(var(--accent-rgb), 0.35)) contrast(1.04);
 }
 
 /* Enfoque visual según la fase activa */
@@ -476,8 +437,7 @@
   z-index: 3;
   pointer-events: none;
   opacity: 0;
-  mix-blend-mode: screen;
-  transition: opacity 240ms ease-out, background 240ms ease-out;
+  transition: opacity 240ms ease-out;
 }
 
 .dna-stage[data-phase="base"] .dna-ingredients-layer,
@@ -489,42 +449,26 @@
 .dna-stage[data-phase="base"] .dna-layer-glow {
   z-index: 3;
   opacity: 0.42;
-  background: radial-gradient(ellipse 140px 160px at 50% 52%, rgba(var(--accent-rgb), 0.28) 0%, transparent 72%);
-}
-
-.dna-stage[data-phase="active"] .dna-soap-layer > * {
-  filter: opacity(0.32) brightness(0.48) saturate(0.65);
+  background: radial-gradient(ellipse 140px 160px at 50% 52%, rgba(var(--accent-rgb), 0.24) 0%, transparent 72%);
 }
 
 .dna-stage[data-phase="active"] .dna-layer-glow {
   z-index: 5;
-  opacity: 0.9;
-  background: radial-gradient(circle 145px at 50% 52%, rgba(var(--accent-rgb), 0.42) 0%, transparent 72%);
+  opacity: 0.88;
+  background: radial-gradient(circle 145px at 50% 52%, rgba(var(--accent-rgb), 0.24) 0%, transparent 72%);
 }
 
 .dna-stage[data-phase="active"] .dna-ingredients-layer {
   z-index: 6;
 }
 
-.dna-stage[data-phase="active"] .dna-render-img--ingredients {
-  filter: brightness(1.16) contrast(1.06) saturate(1.1);
-}
-
-.dna-stage[data-phase="active"] .dna-ingredients-fallback {
-  filter: brightness(1.12) contrast(1.06) drop-shadow(0 0 22px rgba(var(--accent-rgb), 0.42));
-}
-
-.dna-stage[data-phase="nutrition"] .dna-soap-layer > * {
-  filter: opacity(0.34) brightness(0.5) saturate(0.7);
-}
-
 .dna-stage[data-phase="nutrition"] .dna-layer-glow {
   z-index: 5;
-  opacity: 0.92;
+  opacity: 0.9;
   background: radial-gradient(
     circle 156px at 50% 50%,
-    rgba(var(--oil-glow-rgb, var(--accent-rgb)), 0.42) 0%,
-    rgba(var(--accent-rgb), 0.2) 44%,
+    rgba(var(--oil-glow-rgb, var(--accent-rgb)), 0.26) 0%,
+    rgba(var(--accent-rgb), 0.12) 44%,
     transparent 76%
   );
 }
@@ -551,14 +495,12 @@
   inset: 0;
   background: radial-gradient(
     circle 136px at 50% 50%,
-    rgba(255, 255, 255, 0.46) 0%,
-    rgba(var(--accent-rgb), 0.34) 36%,
+    rgba(255, 255, 255, 0.34) 0%,
+    rgba(var(--accent-rgb), 0.22) 36%,
     transparent 72%
   );
-  mix-blend-mode: screen;
   opacity: 0;
   visibility: hidden;
-  will-change: transform, opacity;
 }
 
 .dna-slash-blade {
@@ -566,23 +508,21 @@
   top: 50%;
   left: 50%;
   width: 122%;
-  height: 3px;
+  height: 10px;
   margin-left: -61%;
-  margin-top: -1.5px;
+  margin-top: -5px;
   border-radius: 9999px;
-  background: linear-gradient(
-    90deg,
-    transparent 0%,
-    rgba(var(--accent-rgb), 0.72) 22%,
-    #FFFFFF 50%,
-    rgba(var(--accent-rgb), 0.72) 78%,
-    transparent 100%
-  );
-  box-shadow: 0 0 14px 2px rgba(var(--accent-rgb), 0.75);
-  mix-blend-mode: screen;
+  background:
+    linear-gradient(
+      180deg,
+      transparent 0%,
+      rgba(var(--accent-rgb), 0.45) 35%,
+      rgba(255, 255, 255, 0.95) 50%,
+      rgba(var(--accent-rgb), 0.45) 65%,
+      transparent 100%
+    );
   opacity: 0;
   visibility: hidden;
-  will-change: transform, opacity;
 }
 
 /* Paginación e indicador de toque */
@@ -785,6 +725,14 @@
   outline-offset: 3px;
 }
 
+html.is-low-power .dna-soap-layer,
+html.is-low-power .dna-ingredients-layer,
+html.is-low-power .dna-nutrition-layer {
+  animation: none !important;
+  translate: none !important;
+  rotate: none !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .dna-soap-layer,
   .dna-ingredients-layer,
@@ -796,11 +744,7 @@
 
   .dna-icon-btn,
   .dna-nav-arrow,
-  .dna-peek,
   .dna-light-fixture__bar,
-  .dna-render-img,
-  .dna-split-fallback,
-  .dna-ingredients-fallback,
   .dna-layer-glow,
   .dna-dot-btn::before,
   .dna-tap-hint,

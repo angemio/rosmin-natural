@@ -710,9 +710,24 @@
     text-shadow: 0 2px 3px rgba(0, 0, 0, 0.16);
   }
 
-  .detail-garnish-layer img {
+  .detail-garnish-layer img,
+  .detail-halo,
+  .detail-qty-num,
+  .detail-cta,
+  .detail-cta__sheen {
     will-change: auto;
   }
+}
+
+html.is-low-power .detail-soap-photo {
+  animation: none !important;
+  translate: none !important;
+  rotate: none !important;
+  filter: none;
+}
+
+html.is-low-power .detail-garnish-layer img {
+  filter: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
