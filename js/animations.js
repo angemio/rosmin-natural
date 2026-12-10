@@ -338,7 +338,7 @@ export function cleanupDetailAnimations() {
     const gsap = getGsap();
     gsap?.set(
       frameEl.querySelectorAll(
-        '#detail-title, #detail-subtitle, .detail-card-desc, .detail-pills, .detail-extra-details, .detail-halo, .detail-word-top, .detail-word-bottom, #detail-soap-wrap'
+        '#detail-title, #detail-subtitle, .detail-card-desc, .detail-notes, .detail-extra-details, .detail-halo, .detail-word-top, .detail-word-bottom, #detail-soap-wrap'
       ),
       { clearProps: 'transform,opacity,visibility' }
     );
@@ -380,7 +380,7 @@ export function playDetailEntrance(frameEl, { direction = 0 } = {}) {
     frameEl.classList.remove('is-detail-pending', 'is-detail-switching');
     gsap.set(
       frameEl.querySelectorAll(
-        '.detail-halo, .detail-word-top, .detail-word-bottom, .detail-soap-wrap, #detail-soap-photo, .detail-garnish-layer img, #detail-title, #detail-subtitle, .detail-card, .detail-card-desc, .detail-pills, .detail-extra-details, .detail-qty-row, .detail-combo-pill, .detail-cta-wrap'
+        '.detail-halo, .detail-word-top, .detail-word-bottom, .detail-soap-wrap, #detail-soap-photo, .detail-garnish-layer img, #detail-title, #detail-subtitle, .detail-card, .detail-card-desc, .detail-notes, .detail-extra-details, .detail-qty-row, .detail-combo-pill, .detail-cta-wrap'
       ),
       { clearProps: 'transform,opacity,visibility' }
     );
@@ -402,7 +402,7 @@ export function playDetailEntrance(frameEl, { direction = 0 } = {}) {
     if (direction === 0) {
       const uiTargets = ['.detail-card', '.detail-qty-row', '.detail-combo-pill', '.detail-cta-wrap'];
       gsap.set(
-        ['#detail-title', '#detail-subtitle', '.detail-card-desc', '.detail-pills', '.detail-extra-details'],
+        ['#detail-title', '#detail-subtitle', '.detail-card-desc', '.detail-notes', '.detail-extra-details'],
         { clearProps: 'transform,opacity,visibility' }
       );
       gsap.set(
@@ -498,7 +498,7 @@ export function playDetailEntrance(frameEl, { direction = 0 } = {}) {
       );
 
       tl.fromTo(
-        ['#detail-title', '#detail-subtitle', '.detail-card-desc', '.detail-pills', '.detail-extra-details'],
+        ['#detail-title', '#detail-subtitle', '.detail-card-desc', '.detail-notes', '.detail-extra-details'],
         { x: direction * 14, autoAlpha: 0 },
         {
           x: 0,
@@ -681,7 +681,7 @@ export function animateSoapSwitch(frameEl, direction, applySoapData, onFinished)
     )
     .to(
       frameEl.querySelectorAll(
-        '#detail-title, #detail-subtitle, .detail-card-desc, .detail-pills, .detail-extra-details'
+        '#detail-title, #detail-subtitle, .detail-card-desc, .detail-notes, .detail-extra-details'
       ),
       { x: -dir * 12, autoAlpha: 0, duration: 0.13 * exitScale },
       0.01 * exitScale

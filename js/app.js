@@ -11,9 +11,9 @@ import {
   getComboPrice,
   formatPrice,
   formatCardPrice,
-} from './data/config.js?v=20261209b';
-import { CATEGORIES, SOAPS, getSoapById } from './data/soaps.js?v=20261209b';
-import { getSoapDna } from './data/dna.js?v=20261209b';
+} from './data/config.js?v=20261209c';
+import { CATEGORIES, SOAPS, getSoapById } from './data/soaps.js?v=20261209c';
+import { getSoapDna } from './data/dna.js?v=20261209c';
 import {
   playIntroLoader,
   prepareHomeEntrance,
@@ -44,7 +44,7 @@ import {
   animateDnaAddFeedback,
   animateToastIn,
   animateToastOut,
-} from './animations.js?v=20261209b';
+} from './animations.js?v=20261209c';
 
 const CART_ICONS = {
   minus: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"></path></svg>`,
@@ -57,18 +57,6 @@ const MOLD_ICONS = {
   clasica: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="6" width="16" height="12" rx="3"></rect></svg>`,
   floral: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="2.5"></circle><path d="M12 4.5a2.5 2.5 0 0 1 2.5 2.5c0 .9-.5 1.7-1.2 2.1M19.5 12a2.5 2.5 0 0 1-2.5 2.5c-.9 0-1.7-.5-2.1-1.2M12 19.5a2.5 2.5 0 0 1-2.5-2.5c0-.9.5-1.7 1.2-2.1M4.5 12A2.5 2.5 0 0 1 7 9.5c.9 0 1.7.5 2.1 1.2"></path></svg>`,
   masajeador: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="4"></rect><circle cx="9" cy="10" r="1"></circle><circle cx="15" cy="10" r="1"></circle><circle cx="9" cy="14" r="1"></circle><circle cx="15" cy="14" r="1"></circle></svg>`,
-};
-
-const PILL_ICONS = {
-  drop: `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path></svg>`,
-  spark: `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3L12 3Z"></path></svg>`,
-  leaf: `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"></path><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path></svg>`,
-};
-
-const EXTRA_ICONS = {
-  skin: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M8.5 14.5c1 1.3 2.2 2 3.5 2s2.5-.7 3.5-2"></path><path d="M9 10h.01M15 10h.01"></path></svg>`,
-  benefit: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3L12 3Z"></path></svg>`,
-  ingredients: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"></path><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path></svg>`,
 };
 
 const state = {
@@ -139,7 +127,7 @@ const el = {
   detailGarnishLayer: document.getElementById('detail-garnish-layer'),
   detailSoapPhoto: document.getElementById('detail-soap-photo'),
   detailCardDesc: document.getElementById('detail-card-desc'),
-  detailPills: document.getElementById('detail-pills'),
+  detailNotes: document.getElementById('detail-notes'),
   detailExtraDetails: document.getElementById('detail-extra-details'),
   detailQtyMinus: document.getElementById('detail-qty-minus'),
   detailQtyNum: document.getElementById('detail-qty-num'),
@@ -633,22 +621,23 @@ function populateDetailView(soapId) {
     )
     .join('');
   el.detailCardDesc.textContent = soap.detailDesc;
-  el.detailPills.innerHTML = soap.benefits
-    .map(
-      (b) => `
-      <span class="detail-pill">
-        ${PILL_ICONS[b.icon] || PILL_ICONS.leaf}
-        <span>${b.text}</span>
-      </span>
-    `
-    )
-    .join('');
+  if (el.detailNotes) {
+    el.detailNotes.innerHTML = (soap.notes || [])
+      .map(
+        (note) => `
+        <div class="detail-note">
+          <dt class="detail-note__label">${note.label}</dt>
+          <dd class="detail-note__value">${note.value}</dd>
+        </div>
+      `
+      )
+      .join('');
+  }
 
   el.detailExtraDetails.innerHTML = (soap.extraDetails || [])
     .map(
       (item) => `
       <div class="detail-extra-row">
-        <span class="detail-extra-icon" aria-hidden="true">${EXTRA_ICONS[item.icon] || EXTRA_ICONS.ingredients}</span>
         <span class="detail-extra-text">
           <strong class="detail-extra-label">${item.label}:</strong>
           <span class="detail-extra-val">${item.value}</span>
