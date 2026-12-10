@@ -1,7 +1,4 @@
-/**
- * ROSMIN Natural — Datos por variedad para "ADN del Jabón"
- * Un solo color pastel por jabón (--accent) y capas concisas sin porcentajes.
- */
+/* Capas y paleta de acento para la vista ADN del Jabón */
 
 export const SOAP_DNA = {
   'avena-arroz': {

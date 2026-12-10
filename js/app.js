@@ -11,9 +11,9 @@ import {
   getComboPrice,
   formatPrice,
   formatCardPrice,
-} from './data/config.js?v=20261207c';
-import { CATEGORIES, SOAPS, getSoapById } from './data/soaps.js?v=20261207c';
-import { getSoapDna } from './data/dna.js?v=20261207c';
+} from './data/config.js?v=20261209a';
+import { CATEGORIES, SOAPS, getSoapById } from './data/soaps.js?v=20261209a';
+import { getSoapDna } from './data/dna.js?v=20261209a';
 import {
   playIntroLoader,
   prepareHomeEntrance,
@@ -44,7 +44,7 @@ import {
   animateDnaAddFeedback,
   animateToastIn,
   animateToastOut,
-} from './animations.js?v=20261207c';
+} from './animations.js?v=20261209a';
 
 const CART_ICONS = {
   minus: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"></path></svg>`,
@@ -82,8 +82,7 @@ const state = {
   },
   dna: {
     soapId: 'sandia',
-    activeLayerId: 'active',
-    isOpen: false,
+    activeLayerId: 'base',
     hasTappedOnce: false,
   },
   combo: {
@@ -116,12 +115,11 @@ const el = {
   footerComboBtn: document.getElementById('footer-combo-btn'),
   footerDnaBtn: document.getElementById('footer-dna-btn'),
 
-  headerCartBtn: document.getElementById('header-cart-btn'),
-  headerCartBadge: document.getElementById('header-cart-badge'),
+  headerWaBtn: document.getElementById('header-wa-btn'),
   floatingCartBtn: document.getElementById('floating-cart-btn'),
   floatingCartPill: document.getElementById('floating-cart-pill'),
 
-  // Detail
+  // Vista de detalle
   detailOverlay: document.getElementById('detail-overlay'),
   detailFrame: document.getElementById('detail-frame'),
   detailHero: document.querySelector('.detail-hero'),
@@ -150,7 +148,7 @@ const el = {
   detailAddBtn: document.getElementById('detail-add-btn'),
   detailCtaPrice: document.getElementById('detail-cta-price'),
 
-  // ADN de Nuestros Jabones
+  // ADN del Jabón
   themeColorMeta: document.getElementById('theme-color-meta'),
   dnaOverlay: document.getElementById('dna-overlay'),
   dnaFrame: document.getElementById('dna-frame'),
@@ -182,12 +180,12 @@ const el = {
   dnaAddBtn: document.getElementById('dna-add-btn'),
   dnaAddLabel: document.getElementById('dna-add-label'),
 
-  // Mold modal
+  // Modal de moldes
   moldModal: document.getElementById('mold-modal'),
   moldCloseBtn: document.getElementById('mold-close-btn'),
   moldList: document.getElementById('mold-list'),
 
-  // Combo modal
+  // Armador de combos
   comboModal: document.getElementById('combo-modal'),
   comboCloseBtn: document.getElementById('combo-close-btn'),
   comboSizeRow: document.getElementById('combo-size-row'),
@@ -196,12 +194,12 @@ const el = {
   comboDockSummary: document.getElementById('combo-dock-summary'),
   comboSaveBtn: document.getElementById('combo-save-btn'),
 
-  // Aroma modal
+  // Selector de jabón
   aromaModal: document.getElementById('aroma-modal'),
   aromaCloseBtn: document.getElementById('aroma-close-btn'),
   aromaList: document.getElementById('aroma-list'),
 
-  // Cart modal
+  // Carrito
   cartModal: document.getElementById('cart-modal'),
   cartCloseBtn: document.getElementById('cart-close-btn'),
   cartTitle: document.getElementById('cart-title'),
@@ -218,7 +216,7 @@ const el = {
   cartGrandTotal: document.getElementById('cart-grand-total'),
   cartWaBtn: document.getElementById('cart-wa-btn'),
 
-  // Favorites modal
+  // Añadir jabones individuales
   favoritesModal: document.getElementById('favorites-modal'),
   favCloseBtn: document.getElementById('fav-close-btn'),
   favVariantTabs: document.getElementById('fav-variant-tabs'),
@@ -226,7 +224,7 @@ const el = {
   favFooterSum: document.getElementById('fav-footer-sum'),
   favDoneBtn: document.getElementById('fav-done-btn'),
 
-  // Global toast
+  // Toast de confirmación
   appToast: document.getElementById('app-toast'),
 };
 
@@ -250,7 +248,7 @@ function saveCart() {
   try {
     window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state.cart));
   } catch {
-    // ignore storage errors
+    // Ignorar errores de almacenamiento local
   }
 }
 
@@ -481,9 +479,7 @@ function renderCatalog() {
   resizeHomeScroll();
 }
 
-/* ==========================================================================
-   Vista de Detalle (Figma 39:433 & 70:*)
-   ========================================================================== */
+/* Vista de detalle */
 function getDetailSoapList() {
   const filtered = getFilteredSoaps();
   return filtered.some((s) => s.id === state.detail.soapId) ? filtered : SOAPS;
@@ -681,7 +677,7 @@ function ensureHistoryState() {
       window.history.pushState({ rosminOverlay: true }, '');
     }
   } catch {
-    // ignore history restrictions
+    // Ignorar restricciones de historial en modo embebido
   }
 }
 
@@ -788,9 +784,9 @@ function closeDetail({ immediate = false, keepHomeRecessed = false, onClosed } =
   });
 }
 
-/* ==========================================================================
-   Sección Interactiva: ADN de Nuestros Jabones
-   ========================================================================== */
+/* ADN del Jabón (progresión en 3 fases: Base -> Activo -> Nutrición) */
+const DNA_NUTRITION_IMG = './assets/dna/nutrition-oils.webp?v=20261209a';
+const DNA_PHASE_ORDER = ['base', 'active', 'nutrition'];
 const DNA_GARNISH_OFFSETS = [
   { gx: -84, gy: -42 },
   { gx: 84, gy: 36 },
@@ -814,6 +810,7 @@ function preloadDnaSoapAssets(soapId) {
 }
 
 function preloadAllDnaAssets(prioritySoapId = state.dna.soapId) {
+  preloadImage(DNA_NUTRITION_IMG);
   const idx = SOAPS.findIndex((s) => s.id === prioritySoapId);
   if (idx === -1) return;
   preloadDnaSoapAssets(SOAPS[idx].id);
@@ -837,20 +834,35 @@ function dismissDnaTapHint() {
 
 function syncDnaStageFocus() {
   if (!el.dnaStage) return;
-  el.dnaStage.dataset.open = String(state.dna.isOpen);
-  el.dnaStage.dataset.focusLayer = state.dna.activeLayerId;
+  const phase = state.dna.activeLayerId || 'base';
+  el.dnaStage.dataset.phase = phase;
+  el.dnaStage.setAttribute('aria-expanded', String(phase !== 'base'));
 }
 
 function getDnaController() {
   if (dnaController) return dnaController;
   dnaController = createDnaCutController(el.dnaFrame, {
-    onOpenChange: (open) => {
-      state.dna.isOpen = open;
-      el.dnaStage?.setAttribute('aria-expanded', String(open));
-      syncDnaStageFocus();
+    onPhaseChange: (phase) => {
+      state.dna.activeLayerId = phase;
+      syncActiveDnaLayer();
     },
   });
   return dnaController;
+}
+
+function setDnaPhase(phase, { animateCard = true } = {}) {
+  const nextPhase = DNA_PHASE_ORDER.includes(phase) ? phase : 'base';
+  if (nextPhase === state.dna.activeLayerId) return;
+  state.dna.activeLayerId = nextPhase;
+  syncActiveDnaLayer();
+  renderDnaInfoCard({ animate: animateCard });
+  getDnaController().setPhase(nextPhase);
+}
+
+function cycleDnaPhase() {
+  const idx = DNA_PHASE_ORDER.indexOf(state.dna.activeLayerId);
+  const nextPhase = DNA_PHASE_ORDER[(idx + 1) % DNA_PHASE_ORDER.length];
+  setDnaPhase(nextPhase);
 }
 
 function renderDnaDots() {
@@ -947,8 +959,10 @@ function populateDnaView(
   if (el.dnaPeekPrev) el.dnaPeekPrev.src = getSoapDna(prevSoap.id).intactImg;
   if (el.dnaPeekNext) el.dnaPeekNext.src = getSoapDna(nextSoap.id).intactImg;
 
-  const prevOpen = preserveOpen ? getDnaController().isOpen() : false;
-  state.dna.isOpen = prevOpen;
+  const nextPhase = preserveOpen && DNA_PHASE_ORDER.includes(state.dna.activeLayerId)
+    ? state.dna.activeLayerId
+    : 'base';
+  state.dna.activeLayerId = nextPhase;
 
   if (el.dnaFrame) {
     el.dnaFrame.dataset.dnaDedicatedCut = String(Boolean(dna.cutImg));
@@ -1011,7 +1025,7 @@ function populateDnaView(
 
   renderDnaLayerTabs();
   renderDnaInfoCard({ animate: Boolean(swipeDir) });
-  getDnaController().rebuild(prevOpen);
+  getDnaController().rebuild(nextPhase);
   syncDnaStageFocus();
   if (swipeDir) animateDnaSoapSwap(el.dnaStage, swipeDir);
   preloadAllDnaAssets(soap.id);
@@ -1093,9 +1107,7 @@ function closeMoldModal({ immediate = false, onClosed } = {}) {
   });
 }
 
-/* ==========================================================================
-   Configurador Arma tu propio combo (Figma 836:6 & 836:136)
-   ========================================================================== */
+/* Configurador de combos */
 function openComboModal(existing = null, { immediate = false, skipHistory = false } = {}) {
   if (existing) {
     state.combo.editingUid = existing.uid;
@@ -1267,9 +1279,7 @@ function closeAromaModal({ immediate = false, onClosed } = {}) {
   });
 }
 
-/* ==========================================================================
-   Carrito único (Tu pedido) + Suma tus favoritos + Toast global
-   ========================================================================== */
+/* Carrito y favoritos */
 let toastHideTimer = null;
 
 function isSoapMoldAvailable(soap, moldId) {
@@ -1551,8 +1561,6 @@ function renderFavoritesModal() {
 
 function syncUI() {
   const totals = getCartTotals();
-  el.headerCartBadge.textContent = String(totals.totalSoaps);
-  el.headerCartBadge.setAttribute('data-count', String(totals.totalSoaps));
   el.detailCartCount.textContent = String(totals.totalSoaps);
   if (el.dnaCartCount) el.dnaCartCount.textContent = String(totals.totalSoaps);
   if (el.dnaCartBtn) {
@@ -1567,9 +1575,7 @@ function syncUI() {
   if (!el.favoritesModal.hidden) renderFavoritesModal();
 }
 
-/* ==========================================================================
-   Eventos
-   ========================================================================== */
+/* Eventos */
 function getFilteredSoaps() {
   return state.category === 'todos'
     ? SOAPS
@@ -1590,7 +1596,7 @@ function bindEvents() {
     if (addBtn) {
       const soapId = addBtn.dataset.cardAdd;
       addSingle(soapId, 'clasica', 1);
-      animateCartBounce(el.headerCartBtn, el.floatingCartBtn);
+      animateCartBounce(null, el.floatingCartBtn);
       const stepper = el.soapGrid.querySelector(`[data-flip-id="${soapId}"] .soap-stepper`);
       animateElementPop(stepper);
       return;
@@ -1599,7 +1605,7 @@ function bindEvents() {
     const plusBtn = e.target.closest('[data-card-plus]');
     if (plusBtn) {
       adjustSingle(plusBtn.dataset.cardPlus, 'clasica', 1);
-      animateCartBounce(el.headerCartBtn, el.floatingCartBtn);
+      animateCartBounce(null, el.floatingCartBtn);
       return;
     }
 
@@ -1617,10 +1623,9 @@ function bindEvents() {
   el.footerComboBtn?.addEventListener('click', () => openComboModal(null));
   el.openDnaBtn?.addEventListener('click', () => openDna(state.dna.soapId));
   el.footerDnaBtn?.addEventListener('click', () => openDna(state.dna.soapId));
-  el.headerCartBtn.addEventListener('click', () => openCartModal());
   el.floatingCartBtn.addEventListener('click', () => openCartModal());
 
-  // Detail
+  // Vista de detalle
   el.detailCloseBtn.addEventListener('click', () => closeDetail());
   el.detailPrevBtn.addEventListener('click', () => {
     animateButtonPress(el.detailPrevBtn);
@@ -1665,7 +1670,7 @@ function bindEvents() {
     animateAddToCart({
       ctaBtn: el.detailAddBtn,
       detailCartBtn: el.detailCartBtn,
-      headerCartBtn: el.headerCartBtn,
+      headerCartBtn: null,
       floatingCartBtn: el.floatingCartBtn,
       onDone: () => {
         state.detail.isAdding = false;
@@ -1674,7 +1679,7 @@ function bindEvents() {
     });
   });
 
-  // Mold modal
+  // Modal de moldes
   el.moldCloseBtn.addEventListener('click', () => closeMoldModal());
   el.moldModal.addEventListener('click', (e) => {
     if (e.target === el.moldModal) return closeMoldModal();
@@ -1693,7 +1698,7 @@ function bindEvents() {
     });
   });
 
-  // Combo modal
+  // Armador de combos
   el.comboCloseBtn.addEventListener('click', () => closeComboModal());
   el.comboModal.addEventListener('click', (e) => {
     if (e.target === el.comboModal) closeComboModal();
@@ -1721,7 +1726,7 @@ function bindEvents() {
 
     const wasEditing = Boolean(state.combo.editingUid);
     saveCombo(state.combo.comboId, state.combo.slots, state.combo.editingUid);
-    animateCartBounce(el.headerCartBtn, el.floatingCartBtn);
+    animateCartBounce(null, el.floatingCartBtn);
     showCartToast(wasEditing ? 'Combo actualizado' : `Combo ${cfg.shortLabel} agregado`);
     if (wasEditing) {
       closeComboModal({ keepHomeRecessed: true, onClosed: () => openCartModal() });
@@ -1730,7 +1735,7 @@ function bindEvents() {
     }
   });
 
-  // Aroma modal
+  // Selector de jabón
   el.aromaCloseBtn.addEventListener('click', () => closeAromaModal());
   el.aromaModal.addEventListener('click', (e) => {
     if (e.target === el.aromaModal) return closeAromaModal();
@@ -1741,7 +1746,7 @@ function bindEvents() {
     closeAromaModal();
   });
 
-  // Cart modal
+  // Carrito
   el.cartCloseBtn.addEventListener('click', () => closeCartModal());
   el.cartModal.addEventListener('click', (e) => {
     if (e.target === el.cartModal) closeCartModal();
@@ -1774,7 +1779,7 @@ function bindEvents() {
     el.cartWaBtn.href = buildWhatsAppUrl();
   });
 
-  // Favorites modal
+  // Añadir jabones individuales
   el.favCloseBtn.addEventListener('click', () => closeFavoritesModal());
   el.favDoneBtn.addEventListener('click', () => {
     closeFavoritesModal({
@@ -1801,11 +1806,11 @@ function bindEvents() {
       if (!isSoapMoldAvailable(soap, state.favorites.moldId)) return;
       adjustSingle(soapId, state.favorites.moldId, delta);
       animateElementPop(el.favFooterSum);
-      animateCartBounce(el.headerCartBtn, el.floatingCartBtn);
+      animateCartBounce(null, el.floatingCartBtn);
     }
   });
 
-  // ADN de Nuestros Jabones
+  // ADN del Jabón
   el.dnaCloseBtn?.addEventListener('click', () => closeDna());
   el.dnaOverlay?.addEventListener('click', (e) => {
     if (e.target === el.dnaOverlay) closeDna();
@@ -1826,7 +1831,7 @@ function bindEvents() {
       onCommit: (delta) => navigateDnaSoap(delta),
       onTap: () => {
         dismissDnaTapHint();
-        getDnaController().toggle();
+        cycleDnaPhase();
       },
     });
 
@@ -1835,7 +1840,7 @@ function bindEvents() {
       if (e.key === 'Enter' || e.key === ' ') {
         e.preventDefault();
         dismissDnaTapHint();
-        getDnaController().toggle();
+        cycleDnaPhase();
       }
     });
   }
@@ -1857,19 +1862,14 @@ function bindEvents() {
   el.dnaLayerTabs?.addEventListener('click', (e) => {
     const tab = e.target.closest('[data-dna-tab]');
     if (!tab) return;
-    state.dna.activeLayerId = tab.dataset.dnaTab;
-    syncActiveDnaLayer();
-    renderDnaInfoCard({ animate: true });
-    if (!getDnaController().isOpen()) {
-      dismissDnaTapHint();
-      getDnaController().open();
-    }
+    dismissDnaTapHint();
+    setDnaPhase(tab.dataset.dnaTab);
   });
 
   el.dnaAddBtn?.addEventListener('click', () => {
     const soap = getSoapById(state.dna.soapId);
     addSingle(state.dna.soapId, 'clasica', 1);
-    animateDnaAddFeedback(el.dnaAddBtn, el.dnaCartBtn, el.headerCartBtn, el.floatingCartBtn);
+    animateDnaAddFeedback(el.dnaAddBtn, el.dnaCartBtn, null, el.floatingCartBtn);
     showCartToast(`${soap.shortName} agregado`);
     if (el.dnaAddLabel) {
       el.dnaAddLabel.textContent = 'Agregado al pedido';
@@ -1960,6 +1960,7 @@ function warmInitialAssets() {
 function init() {
   el.promoDuo.textContent = `${COMBOS.duo.shortLabel} · ${formatPrice(COMBOS.duo.basePrice)}`;
   el.promoTrio.textContent = `${COMBOS.trio.shortLabel} · ${formatPrice(COMBOS.trio.basePrice)}`;
+  if (el.headerWaBtn) el.headerWaBtn.href = `https://wa.me/${WHATSAPP_NUMBER}`;
   if (el.footerWaNum) el.footerWaNum.textContent = WHATSAPP_DISPLAY;
   if (el.footerWaLink) el.footerWaLink.href = `https://wa.me/${WHATSAPP_NUMBER}`;
   if (el.footerIgLink) el.footerIgLink.href = INSTAGRAM_URL;
@@ -1970,7 +1971,7 @@ function init() {
   initHomeSmoothScroll();
   initInteractiveFeedback();
 
-  // Soporte opcional de vista previa directa por query string (?view=detail&soap=cafe-canela, ?view=combo, ?view=cart)
+  // Permite abrir una vista específica directamente por URL (?view=detail&soap=..., ?view=dna, ?view=combo, ?view=cart)
   const params = new URLSearchParams(window.location.search);
   const view = params.get('view');
   if (view) {

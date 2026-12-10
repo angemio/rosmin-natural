@@ -1,6 +1,4 @@
-/**
- * ROSMIN Natural — Motor de animaciones GPU con GSAP (core + Flip)
- */
+/* Animaciones GSAP y scroll */
 
 const REDUCED_MOTION_QUERY = '(prefers-reduced-motion: reduce)';
 
@@ -53,9 +51,7 @@ function registerPlugins() {
 
 registerPlugins();
 
-/**
- * Cortina de carga botánica corta y orgánica al entrar a la página.
- */
+/* Cortina inicial de carga */
 export function playIntroLoader({ waitFor, onReveal } = {}) {
   const gsap = getGsap();
   const loader = document.getElementById('app-loader');
@@ -127,17 +123,13 @@ export function playIntroLoader({ waitFor, onReveal } = {}) {
   }, loader);
 }
 
-/**
- * Oculta los elementos iniciales antes de arrancar la coreografía del Home para evitar FOUC.
- */
+/* Oculta el Home antes de la entrada inicial para evitar parpadeos */
 export function prepareHomeEntrance() {
   if (prefersReducedMotion()) return;
   document.querySelector('.app-canvas')?.classList.add('is-home-pending');
 }
 
-/**
- * Entrada cinematográfica con cortina (clip-path) y cascada en el Home Screen.
- */
+/* Entrada inicial del Home */
 export function playHomeEntrance(options = {}) {
   const opts = typeof options === 'boolean' ? { skipAll: options } : options || {};
   const { skipCurtain = false, skipAll = false, onComplete } = opts;
@@ -159,7 +151,7 @@ export function playHomeEntrance(options = {}) {
     '.brand-sub',
     '.brand-script',
     '.hero-cta-pill',
-    '.navbar-cart-btn',
+    '.navbar-wa-btn',
     '.collection-title-row',
     '.filter-pill',
   ];
@@ -255,9 +247,7 @@ export function playHomeEntrance(options = {}) {
   });
 }
 
-/**
- * Transición fluida del grid al filtrar categorías usando GSAP Flip.
- */
+/* Reordenamiento del catálogo al cambiar categoría */
 export function animateCatalogFilter(renderFn) {
   const gsap = getGsap();
   const Flip = window.Flip;
@@ -292,10 +282,7 @@ export function animateCatalogFilter(renderFn) {
   });
 }
 
-/**
- * Interrumpe animaciones activas del detalle en su posición actual (sin revertir)
- * para encadenar transiciones laterales fluidas ante clics rápidos.
- */
+/* Detiene transiciones activas del detalle sin revertir para encadenar swipes rápidos */
 function stopDetailAnimationsInPlace() {
   detailSwitchToken += 1;
   isDetailSwiping = false;
@@ -321,9 +308,7 @@ function stopDetailAnimationsInPlace() {
   }
 }
 
-/**
- * Limpia todas las animaciones y listeners activos de la vista de detalle.
- */
+/* Limpia tweens y listeners de la vista de detalle */
 export function cleanupDetailAnimations() {
   detailSwitchToken += 1;
   isDetailSwiping = false;
@@ -360,9 +345,7 @@ export function cleanupDetailAnimations() {
   }
 }
 
-/**
- * Oculta temporalmente el detalle hasta que las fotos del hero estén decodificadas.
- */
+/* Oculta el detalle mientras decodifican las fotos */
 export function prepareDetailEntrance(frameEl) {
   if (!frameEl || prefersReducedMotion()) return;
   frameEl.classList.add('is-detail-pending');
@@ -375,9 +358,7 @@ export function prepareDetailEntrance(frameEl) {
   );
 }
 
-/**
- * Coreografía Z-depth por capas, flotación en gravedad cero y parallax interactivo.
- */
+/* Entrada por capas de la vista de detalle */
 export function playDetailEntrance(frameEl, { direction = 0 } = {}) {
   if (direction === 0) {
     cleanupDetailAnimations();
@@ -531,7 +512,7 @@ export function playDetailEntrance(frameEl, { direction = 0 } = {}) {
         0.08
       );
 
-      // Ingredientes aterrizan al final con recorrido suave para evitar brusquedad visual
+      // Los ingredientes aterrizan al final para suavizar el conjunto
       tl.fromTo(
         '.detail-garnish-layer img',
         { x: direction * 16, y: 4, scale: 0.95, autoAlpha: 0 },
@@ -549,7 +530,7 @@ export function playDetailEntrance(frameEl, { direction = 0 } = {}) {
       );
     }
 
-    // Parallax multicapa con quickTo agrupado en rAF (solo puntero fino en escritorio)
+    // Parallax sutil con ratón solo en escritorio
     const setWordTopX = gsap.quickTo('.detail-word-top', 'x', { duration: 0.5, ease: 'power3.out' });
     const setWordTopY = gsap.quickTo('.detail-word-top', 'y', { duration: 0.5, ease: 'power3.out' });
     const setWordBotX = gsap.quickTo('.detail-word-bottom', 'x', { duration: 0.5, ease: 'power3.out' });
@@ -638,15 +619,13 @@ export function playDetailEntrance(frameEl, { direction = 0 } = {}) {
           window.removeEventListener('deviceorientation', onOrientation);
         });
       } catch {
-        // fallback silencioso si el entorno bloquea sensores
+        // Sensores no disponibles o bloqueados
       }
     }
   }, frameEl);
 }
 
-/**
- * Transición direccional GPU al navegar entre jabones dentro de la vista de detalle.
- */
+/* Cambio lateral entre jabones en la vista de detalle */
 export function animateSoapSwitch(frameEl, direction, applySoapData, onFinished) {
   const gsap = getGsap();
   if (!gsap || !frameEl || prefersReducedMotion()) {
@@ -709,9 +688,7 @@ export function animateSoapSwitch(frameEl, direction, applySoapData, onFinished)
     );
 }
 
-/**
- * Gesto de deslizamiento horizontal (swipe) con seguimiento en 60-120 FPS (rAF + velocidad).
- */
+/* Swipe lateral en la vista de detalle */
 export function bindDetailSwipe(heroEl, { onNavigate } = {}) {
   if (!heroEl || typeof onNavigate !== 'function') return;
 
@@ -819,9 +796,7 @@ export function bindDetailSwipe(heroEl, { onNavigate } = {}) {
   heroEl.addEventListener('pointercancel', finishSwipe);
 }
 
-/**
- * Transición elástica al cambiar la forma del jabón + pulso en precio y peso.
- */
+/* Cambio de molde en detalle */
 export function animateMoldChange(frameEl, updateCallback) {
   const gsap = getGsap();
   if (!gsap || !frameEl || prefersReducedMotion()) {
@@ -861,9 +836,7 @@ export function animateMoldChange(frameEl, updateCallback) {
   });
 }
 
-/**
- * Feedback táctil elástico para botones `-` / `+` y flechas.
- */
+/* Pulso táctil en botones */
 export function animateButtonPress(btnEl, fromScale = 0.92) {
   const gsap = getGsap();
   if (!gsap || !btnEl || prefersReducedMotion()) return;
@@ -882,9 +855,7 @@ export function animateButtonPress(btnEl, fromScale = 0.92) {
   gsap.fromTo(btnEl, fromVars, toVars);
 }
 
-/**
- * Micro-deslizamiento vertical tipo odómetro para el contador de cantidad.
- */
+/* Cambio numérico vertical en cantidad */
 export function animateQtyOdometer(numEl, nextValue, direction, priceEl) {
   const gsap = getGsap();
   if (!gsap || !numEl || prefersReducedMotion()) {
@@ -926,9 +897,7 @@ export function animateQtyOdometer(numEl, nextValue, direction, priceEl) {
   }
 }
 
-/**
- * Salto del carrito en la esquina superior derecha y destello en "Agregar al carrito".
- */
+/* Confirmación al agregar desde detalle */
 export function animateAddToCart({
   ctaBtn,
   detailCartBtn,
@@ -974,9 +943,7 @@ export function animateAddToCart({
   }, 360);
 }
 
-/**
- * Rebote del ícono de carrito en el header y píldora flotante del Home.
- */
+/* Rebote visual de los botones de carrito */
 export function animateCartBounce(headerCartBtn, floatingCartBtn) {
   const gsap = getGsap();
   if (!gsap || prefersReducedMotion()) return;
@@ -1000,11 +967,8 @@ export function animateCartBounce(headerCartBtn, floatingCartBtn) {
 let homeLenis = null;
 let releaseHomePull = null;
 
-/**
- * Smooth scroll con Lenis sincronizado al ticker de GSAP y rubber-banding
- * acelerado por GPU en los bordes superior e inferior del Home Screen.
- * Solo transforma `.app-canvas` (nunca `.floating-cart`).
- */
+/* Scroll suave en escritorio (desactivado en pantallas táctiles para mantener inercia nativa) */
+/* Solo mueve .app-canvas para no romper el translateX(-50%) de .floating-cart */
 export function initHomeSmoothScroll() {
   const gsap = getGsap();
   const canvas = document.querySelector('.app-canvas');
@@ -1160,9 +1124,7 @@ export function initHomeSmoothScroll() {
   return homeLenis;
 }
 
-/**
- * Pausa o reanuda Lenis cuando se abren overlays o durante el loader inicial.
- */
+/* Control de bloqueo de scroll cuando hay un modal abierto */
 export function setHomeScrollLocked(locked) {
   if (!homeLenis) return;
   if (locked) {
@@ -1174,9 +1136,7 @@ export function setHomeScrollLocked(locked) {
   }
 }
 
-/**
- * Recalcula los límites de Lenis tras cambios dinámicos de altura en el catálogo.
- */
+/* Actualiza altura scrollable tras filtrar o abrir secciones */
 export function resizeHomeScroll() {
   homeLenis?.resize();
 }
@@ -1234,9 +1194,7 @@ export function isOverlayClosing(overlayEl) {
   return Boolean(overlayEl && overlayClosing.has(overlayEl));
 }
 
-/**
- * Transición GPU suave al abrir una pantalla o modal (hacia adelante).
- */
+/* Apertura de modales y hojas */
 export function animateScreenOpen(
   overlayEl,
   { variant = 'sheet', immediate = false, recessHome = false, staggerSelector = null, onComplete } = {}
@@ -1347,9 +1305,7 @@ export function animateScreenOpen(
   }
 }
 
-/**
- * Transición GPU suave al salir o retroceder desde una pantalla o modal.
- */
+/* Cierre de modales y hojas */
 export function animateScreenClose(
   overlayEl,
   { variant = 'sheet', immediate = false, restoreHome = false, durationScale = 1, onComplete } = {}
@@ -1416,9 +1372,7 @@ export function animateScreenClose(
   );
 }
 
-/**
- * Pequeño rebote elástico al actualizar o revelar un elemento táctil.
- */
+/* Rebote breve al actualizar tarjetas o totales */
 export function animateElementPop(targetEl) {
   const gsap = getGsap();
   if (!gsap || !targetEl || prefersReducedMotion()) return;
@@ -1430,9 +1384,7 @@ export function animateElementPop(targetEl) {
   );
 }
 
-/**
- * Feedback elástico global al presionar botones interactivos sin romper centrado CSS.
- */
+/* Respuesta táctil global en controles interactivos */
 export function initInteractiveFeedback() {
   if (interactiveFeedbackBound) return;
   interactiveFeedbackBound = true;
@@ -1464,13 +1416,14 @@ export function initInteractiveFeedback() {
   });
 }
 
-/**
- * Controlador limpio del corte del jabón (200–300ms ease-out, sin elementos decorativos).
- */
-export function createDnaCutController(frameEl, { onOpenChange } = {}) {
+/* Controlador de las 3 fases del escenario ADN (base -> activo -> nutrición) */
+export function createDnaCutController(frameEl, { onPhaseChange } = {}) {
   const gsap = getGsap();
   let actionTl = null;
-  let openState = false;
+  let currentPhase = 'base';
+
+  const normalizePhase = (phase) =>
+    phase === 'active' || phase === 'nutrition' ? phase : 'base';
 
   const getNodes = () => ({
     lightBeam: frameEl?.querySelector('#dna-light-beam'),
@@ -1482,6 +1435,7 @@ export function createDnaCutController(frameEl, { onOpenChange } = {}) {
     splitLeft: frameEl?.querySelector('.dna-split-half--left'),
     splitRight: frameEl?.querySelector('.dna-split-half--right'),
     ingredientsLayer: frameEl?.querySelector('#dna-ingredients-layer'),
+    nutritionLayer: frameEl?.querySelector('#dna-nutrition-layer'),
   });
 
   const killActionTl = () => {
@@ -1491,7 +1445,7 @@ export function createDnaCutController(frameEl, { onOpenChange } = {}) {
     }
   };
 
-  const applyImmediateState = (nextOpen) => {
+  const applyImmediatePhase = (nextPhase) => {
     if (!gsap || !frameEl) return;
     killActionTl();
     const {
@@ -1504,50 +1458,63 @@ export function createDnaCutController(frameEl, { onOpenChange } = {}) {
       splitLeft,
       splitRight,
       ingredientsLayer,
+      nutritionLayer,
     } = getNodes();
     const hasDedicatedCut = frameEl.dataset.dnaDedicatedCut === 'true';
 
     if (soapLayer) gsap.killTweensOf(soapLayer, 'x,rotationY,opacity,visibility');
     if (ingredientsLayer) gsap.killTweensOf(ingredientsLayer, 'x,scale,opacity,visibility');
+    if (nutritionLayer) gsap.killTweensOf(nutritionLayer, 'x,scale,opacity,visibility');
     gsap.killTweensOf(
       [intactImg, cutImg, splitFallback, splitLeft, splitRight, lightBeam, spotlight].filter(Boolean)
     );
 
     if (soapLayer) gsap.set(soapLayer, { x: 0, rotationY: 0, opacity: 1, visibility: 'visible' });
 
-    if (nextOpen) {
-      if (intactImg) gsap.set(intactImg, { scale: 0.96, autoAlpha: 0 });
-      if (hasDedicatedCut && cutImg) {
-        gsap.set(cutImg, { scale: 1.06, autoAlpha: 1 });
-      } else if (splitFallback && splitLeft && splitRight) {
-        gsap.set(splitFallback, { autoAlpha: 1 });
-        gsap.set(splitLeft, { x: -20, rotation: -3.5 });
-        gsap.set(splitRight, { x: 20, rotation: 3.5 });
-      }
-      if (ingredientsLayer) gsap.set(ingredientsLayer, { x: 0, scale: 1.12, autoAlpha: 1 });
-      if (lightBeam) gsap.set(lightBeam, { scaleX: 1.08, opacity: 1 });
-      if (spotlight) gsap.set(spotlight, { scale: 1.12, opacity: 1 });
-    } else {
+    if (nextPhase === 'base') {
       if (intactImg) gsap.set(intactImg, { scale: 1, autoAlpha: 1 });
       if (cutImg) gsap.set(cutImg, { scale: 0.94, autoAlpha: 0 });
       if (splitFallback) gsap.set(splitFallback, { autoAlpha: 0 });
       if (splitLeft) gsap.set(splitLeft, { x: 0, rotation: 0 });
       if (splitRight) gsap.set(splitRight, { x: 0, rotation: 0 });
       if (ingredientsLayer) gsap.set(ingredientsLayer, { x: 0, scale: 0.72, autoAlpha: 0 });
+      if (nutritionLayer) gsap.set(nutritionLayer, { x: 0, scale: 0.72, autoAlpha: 0 });
       if (lightBeam) gsap.set(lightBeam, { scaleX: 1, opacity: 0.85 });
       if (spotlight) gsap.set(spotlight, { scale: 1, opacity: 0.8 });
+      return;
+    }
+
+    if (intactImg) gsap.set(intactImg, { scale: 0.96, autoAlpha: 0 });
+    if (hasDedicatedCut && cutImg) {
+      gsap.set(cutImg, { scale: 1.06, autoAlpha: 1 });
+    } else if (splitFallback && splitLeft && splitRight) {
+      gsap.set(splitFallback, { autoAlpha: 1 });
+      gsap.set(splitLeft, { x: -20, rotation: -3.5 });
+      gsap.set(splitRight, { x: 20, rotation: 3.5 });
+    }
+    if (lightBeam) gsap.set(lightBeam, { scaleX: 1.08, opacity: 1 });
+    if (spotlight) gsap.set(spotlight, { scale: 1.12, opacity: 1 });
+
+    if (nextPhase === 'active') {
+      if (ingredientsLayer) gsap.set(ingredientsLayer, { x: 0, scale: 1.12, autoAlpha: 1 });
+      if (nutritionLayer) gsap.set(nutritionLayer, { x: 0, scale: 0.72, autoAlpha: 0 });
+    } else {
+      if (ingredientsLayer) gsap.set(ingredientsLayer, { x: 0, scale: 0.78, autoAlpha: 0 });
+      if (nutritionLayer) gsap.set(nutritionLayer, { x: 0, scale: 1.12, autoAlpha: 1 });
     }
   };
 
-  const open = ({ immediate = false } = {}) => {
+  const setPhase = (nextPhase, { immediate = false } = {}) => {
     if (!gsap || !frameEl) return;
-    if (openState && !immediate) return;
+    const targetPhase = normalizePhase(nextPhase);
+    if (targetPhase === currentPhase && !immediate) return;
 
-    openState = true;
-    onOpenChange?.(true);
+    const prevPhase = currentPhase;
+    currentPhase = targetPhase;
+    onPhaseChange?.(currentPhase);
 
     if (immediate || prefersReducedMotion()) {
-      applyImmediateState(true);
+      applyImmediatePhase(currentPhase);
       return;
     }
 
@@ -1561,6 +1528,7 @@ export function createDnaCutController(frameEl, { onOpenChange } = {}) {
       splitLeft,
       splitRight,
       ingredientsLayer,
+      nutritionLayer,
     } = getNodes();
     const hasDedicatedCut = frameEl.dataset.dnaDedicatedCut === 'true';
 
@@ -1570,125 +1538,115 @@ export function createDnaCutController(frameEl, { onOpenChange } = {}) {
       },
     });
 
-    if (intactImg) {
-      tl.to(intactImg, { scale: 0.96, autoAlpha: 0, duration: 0.22, ease: 'power2.out', force3D: true }, 0);
+    if (currentPhase === 'base') {
+      if (ingredientsLayer) {
+        tl.to(ingredientsLayer, { scale: 0.72, autoAlpha: 0, duration: 0.22, ease: 'power2.out', force3D: true }, 0);
+      }
+      if (nutritionLayer) {
+        tl.to(nutritionLayer, { scale: 0.72, autoAlpha: 0, duration: 0.22, ease: 'power2.out', force3D: true }, 0);
+      }
+      if (hasDedicatedCut && cutImg) {
+        tl.to(cutImg, { scale: 0.94, autoAlpha: 0, duration: 0.22, ease: 'power2.out', force3D: true }, 0);
+      } else if (splitFallback && splitLeft && splitRight) {
+        tl.to([splitLeft, splitRight], { x: 0, rotation: 0, duration: 0.22, ease: 'power2.out', force3D: true }, 0)
+          .to(splitFallback, { autoAlpha: 0, duration: 0.1, ease: 'none' }, 0.14);
+      }
+      if (lightBeam) {
+        tl.to(lightBeam, { scaleX: 1, opacity: 0.85, duration: 0.24, ease: 'power2.out', force3D: true }, 0);
+      }
+      if (spotlight) {
+        tl.to(spotlight, { scale: 1, opacity: 0.8, duration: 0.24, ease: 'power2.out', force3D: true }, 0);
+      }
+      if (intactImg) {
+        tl.fromTo(
+          intactImg,
+          { scale: 0.96, autoAlpha: 0 },
+          { scale: 1, autoAlpha: 1, duration: 0.24, ease: 'power2.out', force3D: true },
+          0.04
+        );
+      }
+      actionTl = tl;
+      return;
     }
 
-    if (lightBeam) {
-      tl.to(lightBeam, { scaleX: 1.08, opacity: 1, duration: 0.28, ease: 'power2.out', force3D: true }, 0);
-    }
-
-    if (spotlight) {
-      tl.to(spotlight, { scale: 1.12, opacity: 1, duration: 0.28, ease: 'power2.out', force3D: true }, 0);
-    }
-
-    if (hasDedicatedCut && cutImg) {
-      tl.fromTo(
-        cutImg,
-        { scale: 0.94, autoAlpha: 0 },
-        { scale: 1.06, autoAlpha: 1, duration: 0.28, ease: 'power2.out', force3D: true },
-        0.02
-      );
-    } else if (splitFallback && splitLeft && splitRight) {
-      tl.fromTo(splitFallback, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.12, ease: 'none' }, 0)
-        .fromTo(
-          splitLeft,
-          { x: 0, rotation: 0 },
-          { x: -20, rotation: -3.5, duration: 0.28, ease: 'power2.out', force3D: true },
-          0.02
-        )
-        .fromTo(
-          splitRight,
-          { x: 0, rotation: 0 },
-          { x: 20, rotation: 3.5, duration: 0.28, ease: 'power2.out', force3D: true },
+    if (prevPhase === 'base') {
+      if (intactImg) {
+        tl.to(intactImg, { scale: 0.96, autoAlpha: 0, duration: 0.22, ease: 'power2.out', force3D: true }, 0);
+      }
+      if (lightBeam) {
+        tl.to(lightBeam, { scaleX: 1.08, opacity: 1, duration: 0.28, ease: 'power2.out', force3D: true }, 0);
+      }
+      if (spotlight) {
+        tl.to(spotlight, { scale: 1.12, opacity: 1, duration: 0.28, ease: 'power2.out', force3D: true }, 0);
+      }
+      if (hasDedicatedCut && cutImg) {
+        tl.fromTo(
+          cutImg,
+          { scale: 0.94, autoAlpha: 0 },
+          { scale: 1.06, autoAlpha: 1, duration: 0.28, ease: 'power2.out', force3D: true },
           0.02
         );
+      } else if (splitFallback && splitLeft && splitRight) {
+        tl.fromTo(splitFallback, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.12, ease: 'none' }, 0)
+          .fromTo(
+            splitLeft,
+            { x: 0, rotation: 0 },
+            { x: -20, rotation: -3.5, duration: 0.28, ease: 'power2.out', force3D: true },
+            0.02
+          )
+          .fromTo(
+            splitRight,
+            { x: 0, rotation: 0 },
+            { x: 20, rotation: 3.5, duration: 0.28, ease: 'power2.out', force3D: true },
+            0.02
+          );
+      }
+    } else {
+      // Asegura que el corte siga abierto si el cambio de fase ocurre a mitad de otro tween
+      if (intactImg) tl.to(intactImg, { scale: 0.96, autoAlpha: 0, duration: 0.14, ease: 'power2.out', force3D: true }, 0);
+      if (hasDedicatedCut && cutImg) {
+        tl.to(cutImg, { scale: 1.06, autoAlpha: 1, duration: 0.2, ease: 'power2.out', force3D: true }, 0);
+      } else if (splitFallback && splitLeft && splitRight) {
+        tl.to(splitFallback, { autoAlpha: 1, duration: 0.12, ease: 'none' }, 0)
+          .to(splitLeft, { x: -20, rotation: -3.5, duration: 0.2, ease: 'power2.out', force3D: true }, 0)
+          .to(splitRight, { x: 20, rotation: 3.5, duration: 0.2, ease: 'power2.out', force3D: true }, 0);
+      }
     }
 
-    if (ingredientsLayer) {
-      tl.fromTo(
-        ingredientsLayer,
-        { x: 0, scale: 0.72, autoAlpha: 0 },
-        { x: 0, scale: 1.12, autoAlpha: 1, duration: 0.3, ease: 'power2.out', force3D: true },
-        0.04
-      );
-    }
-
-    actionTl = tl;
-  };
-
-  const close = ({ immediate = false } = {}) => {
-    if (!gsap || !frameEl) return;
-    if (!openState && !immediate) return;
-
-    openState = false;
-    onOpenChange?.(false);
-
-    if (immediate || prefersReducedMotion()) {
-      applyImmediateState(false);
-      return;
-    }
-
-    killActionTl();
-    const {
-      lightBeam,
-      spotlight,
-      intactImg,
-      cutImg,
-      splitFallback,
-      splitLeft,
-      splitRight,
-      ingredientsLayer,
-    } = getNodes();
-    const hasDedicatedCut = frameEl.dataset.dnaDedicatedCut === 'true';
-
-    const tl = gsap.timeline({
-      onComplete: () => {
-        if (actionTl === tl) actionTl = null;
-      },
-    });
-
-    if (ingredientsLayer) {
-      tl.to(ingredientsLayer, { scale: 0.72, autoAlpha: 0, duration: 0.22, ease: 'power2.out', force3D: true }, 0);
-    }
-
-    if (hasDedicatedCut && cutImg) {
-      tl.to(cutImg, { scale: 0.94, autoAlpha: 0, duration: 0.22, ease: 'power2.out', force3D: true }, 0);
-    } else if (splitFallback && splitLeft && splitRight) {
-      tl.to([splitLeft, splitRight], { x: 0, rotation: 0, duration: 0.22, ease: 'power2.out', force3D: true }, 0)
-        .to(splitFallback, { autoAlpha: 0, duration: 0.1, ease: 'none' }, 0.14);
-    }
-
-    if (lightBeam) {
-      tl.to(lightBeam, { scaleX: 1, opacity: 0.85, duration: 0.24, ease: 'power2.out', force3D: true }, 0);
-    }
-
-    if (spotlight) {
-      tl.to(spotlight, { scale: 1, opacity: 0.8, duration: 0.24, ease: 'power2.out', force3D: true }, 0);
-    }
-
-    if (intactImg) {
-      tl.fromTo(
-        intactImg,
-        { scale: 0.96, autoAlpha: 0 },
-        { scale: 1, autoAlpha: 1, duration: 0.24, ease: 'power2.out', force3D: true },
-        0.04
-      );
+    if (currentPhase === 'active') {
+      if (nutritionLayer) {
+        tl.to(nutritionLayer, { scale: 0.78, autoAlpha: 0, duration: 0.2, ease: 'power2.out', force3D: true }, 0);
+      }
+      if (ingredientsLayer) {
+        tl.fromTo(
+          ingredientsLayer,
+          { x: 0, scale: 0.72, autoAlpha: 0 },
+          { x: 0, scale: 1.12, autoAlpha: 1, duration: 0.3, ease: 'power2.out', force3D: true },
+          0.04
+        );
+      }
+    } else {
+      if (ingredientsLayer) {
+        tl.to(ingredientsLayer, { scale: 0.78, autoAlpha: 0, duration: 0.2, ease: 'power2.out', force3D: true }, 0);
+      }
+      if (nutritionLayer) {
+        tl.fromTo(
+          nutritionLayer,
+          { x: 0, scale: 0.72, autoAlpha: 0 },
+          { x: 0, scale: 1.12, autoAlpha: 1, duration: 0.3, ease: 'power2.out', force3D: true },
+          0.04
+        );
+      }
     }
 
     actionTl = tl;
   };
 
-  const toggle = () => {
-    if (openState) close();
-    else open();
-  };
-
-  const build = (keepOpen = false) => {
+  const build = (phase = 'base') => {
     if (!gsap || !frameEl) return;
-    openState = Boolean(keepOpen);
-    onOpenChange?.(openState);
-    applyImmediateState(openState);
+    currentPhase = normalizePhase(phase);
+    onPhaseChange?.(currentPhase);
+    applyImmediatePhase(currentPhase);
   };
 
   const destroy = () => {
@@ -1697,19 +1655,15 @@ export function createDnaCutController(frameEl, { onOpenChange } = {}) {
 
   return {
     rebuild: build,
-    open,
-    close,
-    toggle,
-    isOpen: () => openState,
+    setPhase,
+    getPhase: () => currentPhase,
     destroy,
   };
 }
 
 let dnaCommitSeq = 0;
 
-/**
- * Transición física (0.35s power3.out) únicamente por GPU (x, rotationY, opacity) al cambiar de jabón.
- */
+/* Transición lateral entre jabones en ADN */
 export function animateDnaSoapSwap(stageEl, direction = 1) {
   const gsap = getGsap();
   if (!gsap || !stageEl || !direction) return;
@@ -1719,12 +1673,14 @@ export function animateDnaSoapSwap(stageEl, direction = 1) {
 
   const soapLayer = stageEl.querySelector('#dna-soap-layer');
   const ingredientsLayer = stageEl.querySelector('#dna-ingredients-layer');
+  const nutritionLayer = stageEl.querySelector('#dna-nutrition-layer');
   const peekPrev = stageEl.querySelector('#dna-peek-prev');
   const peekNext = stageEl.querySelector('#dna-peek-next');
   const peeks = [peekPrev, peekNext].filter(Boolean);
 
   if (soapLayer) gsap.killTweensOf(soapLayer, 'x,rotationY,opacity');
   if (ingredientsLayer) gsap.killTweensOf(ingredientsLayer, 'x,scale,opacity,visibility');
+  if (nutritionLayer) gsap.killTweensOf(nutritionLayer, 'x,scale,opacity,visibility');
   if (peeks.length) gsap.killTweensOf(peeks);
 
   if (prefersReducedMotion()) {
@@ -1735,6 +1691,7 @@ export function animateDnaSoapSwap(stageEl, direction = 1) {
 
   const stageW = stageEl.clientWidth || 390;
   const slideInDist = Math.min(stageW * 0.55, 220);
+  const phase = stageEl.dataset.phase || 'base';
 
   if (soapLayer) {
     gsap.fromTo(
@@ -1745,7 +1702,7 @@ export function animateDnaSoapSwap(stageEl, direction = 1) {
   }
 
   if (ingredientsLayer) {
-    if (stageEl.dataset.open === 'true') {
+    if (phase === 'active') {
       gsap.fromTo(
         ingredientsLayer,
         { x: direction * 24, scale: 1.06, autoAlpha: 0 },
@@ -1753,6 +1710,18 @@ export function animateDnaSoapSwap(stageEl, direction = 1) {
       );
     } else {
       gsap.set(ingredientsLayer, { x: 0, scale: 0.72, autoAlpha: 0 });
+    }
+  }
+
+  if (nutritionLayer) {
+    if (phase === 'nutrition') {
+      gsap.fromTo(
+        nutritionLayer,
+        { x: direction * 24, scale: 1.06, autoAlpha: 0 },
+        { x: 0, scale: 1.12, autoAlpha: 1, duration: 0.35, ease: 'power3.out', force3D: true }
+      );
+    } else {
+      gsap.set(nutritionLayer, { x: 0, scale: 0.72, autoAlpha: 0 });
     }
   }
 
@@ -1765,9 +1734,7 @@ export function animateDnaSoapSwap(stageEl, direction = 1) {
   }
 }
 
-/**
- * Desliza suavemente el jabón actual hacia afuera antes de cambiar con flechas o dots.
- */
+/* Salida previa al pulsar flechas o puntos del selector */
 export function animateDnaArrowSwap(stageEl, direction = 1, onMidpoint) {
   const gsap = getGsap();
   if (!gsap || !stageEl || prefersReducedMotion()) {
@@ -1798,9 +1765,7 @@ export function animateDnaArrowSwap(stageEl, direction = 1, onMidpoint) {
   });
 }
 
-/**
- * Arrastre táctil y de ratón 1:1 en iOS/Android con touchmove preventivo, umbral 22% y flick.
- */
+/* Swipe 1:1 con touchmove no pasivo para no chocar con el scroll vertical */
 export function bindDnaSwipe(stageEl, { onCommit, onTap } = {}) {
   const gsap = getGsap();
   if (!stageEl) return () => {};
@@ -1821,20 +1786,21 @@ export function bindDnaSwipe(stageEl, { onCommit, onTap } = {}) {
   const getNodes = () => ({
     soapLayer: stageEl.querySelector('#dna-soap-layer'),
     ingredientsLayer: stageEl.querySelector('#dna-ingredients-layer'),
+    nutritionLayer: stageEl.querySelector('#dna-nutrition-layer'),
     peekPrev: stageEl.querySelector('#dna-peek-prev'),
     peekNext: stageEl.querySelector('#dna-peek-next'),
   });
 
   const resetVisuals = (immediate = false) => {
     stageEl.classList.remove('is-dragging');
-    const { soapLayer, ingredientsLayer, peekPrev, peekNext } = getNodes();
+    const { soapLayer, ingredientsLayer, nutritionLayer, peekPrev, peekNext } = getNodes();
     const peeks = [peekPrev, peekNext].filter(Boolean);
+    const phase = stageEl.dataset.phase || 'base';
     if (!gsap) return;
     if (immediate || prefersReducedMotion()) {
       if (soapLayer) gsap.set(soapLayer, { x: 0, rotationY: 0, opacity: 1 });
-      if (ingredientsLayer && stageEl.dataset.open === 'true') {
-        gsap.set(ingredientsLayer, { x: 0, opacity: 1 });
-      }
+      if (ingredientsLayer && phase === 'active') gsap.set(ingredientsLayer, { x: 0, opacity: 1 });
+      if (nutritionLayer && phase === 'nutrition') gsap.set(nutritionLayer, { x: 0, opacity: 1 });
       if (peeks.length) gsap.set(peeks, { x: 0, scale: 0.62, opacity: 0.25 });
       return;
     }
@@ -1849,9 +1815,13 @@ export function bindDnaSwipe(stageEl, { onCommit, onTap } = {}) {
         force3D: true,
       });
     }
-    if (ingredientsLayer && stageEl.dataset.open === 'true') {
+    if (ingredientsLayer && phase === 'active') {
       gsap.killTweensOf(ingredientsLayer, 'x,opacity');
       gsap.to(ingredientsLayer, { x: 0, opacity: 1, duration: 0.26, ease: 'power3.out', force3D: true });
+    }
+    if (nutritionLayer && phase === 'nutrition') {
+      gsap.killTweensOf(nutritionLayer, 'x,opacity');
+      gsap.to(nutritionLayer, { x: 0, opacity: 1, duration: 0.26, ease: 'power3.out', force3D: true });
     }
     if (peeks.length) {
       gsap.killTweensOf(peeks);
@@ -1908,8 +1878,9 @@ export function bindDnaSwipe(stageEl, { onCommit, onTap } = {}) {
     const liveX = absDx <= maxFree ? dx : sign * (maxFree + (absDx - maxFree) * 0.35);
     const rotY = clamp(-8, 8, (liveX / stageW) * 18);
     const ratio = clamp(0, 1, Math.abs(liveX) / (stageW * 0.45));
+    const phase = stageEl.dataset.phase || 'base';
 
-    const { soapLayer, ingredientsLayer, peekPrev, peekNext } = getNodes();
+    const { soapLayer, ingredientsLayer, nutritionLayer, peekPrev, peekNext } = getNodes();
     if (soapLayer) {
       gsap.set(soapLayer, {
         x: liveX,
@@ -1918,8 +1889,15 @@ export function bindDnaSwipe(stageEl, { onCommit, onTap } = {}) {
         force3D: true,
       });
     }
-    if (ingredientsLayer && stageEl.dataset.open === 'true') {
+    if (ingredientsLayer && phase === 'active') {
       gsap.set(ingredientsLayer, {
+        x: liveX * 0.65,
+        opacity: clamp(0.18, 1, 1 - ratio * 0.72),
+        force3D: true,
+      });
+    }
+    if (nutritionLayer && phase === 'nutrition') {
+      gsap.set(nutritionLayer, {
         x: liveX * 0.65,
         opacity: clamp(0.18, 1, 1 - ratio * 0.72),
         force3D: true,
@@ -1928,7 +1906,7 @@ export function bindDnaSwipe(stageEl, { onCommit, onTap } = {}) {
 
     const activePeek = dx < 0 ? peekNext : peekPrev;
     const idlePeek = dx < 0 ? peekPrev : peekNext;
-    if (activePeek && stageEl.dataset.open !== 'true') {
+    if (activePeek && phase === 'base') {
       gsap.set(activePeek, {
         x: dx < 0 ? -ratio * 26 : ratio * 26,
         scale: 0.62 + ratio * 0.16,
@@ -1936,7 +1914,7 @@ export function bindDnaSwipe(stageEl, { onCommit, onTap } = {}) {
         force3D: true,
       });
     }
-    if (idlePeek && stageEl.dataset.open !== 'true') {
+    if (idlePeek && phase === 'base') {
       gsap.set(idlePeek, {
         x: 0,
         scale: 0.62 - ratio * 0.06,
@@ -2065,9 +2043,7 @@ export function bindDnaSwipe(stageEl, { onCommit, onTap } = {}) {
   };
 }
 
-/**
- * Transición breve (220ms ease-out) al cambiar entre capas.
- */
+/* Cambio entre descripciones de capas */
 export function animateDnaCardSwap(targetEl) {
   const gsap = getGsap();
   if (!gsap || !targetEl || prefersReducedMotion()) return;
@@ -2079,9 +2055,7 @@ export function animateDnaCardSwap(targetEl) {
   );
 }
 
-/**
- * Confirmación breve al agregar el jabón al pedido.
- */
+/* Feedback al agregar desde ADN */
 export function animateDnaAddFeedback(btnEl, dnaCartBtn, headerCartBtn, floatingCartBtn) {
   const gsap = getGsap();
   if (!gsap || prefersReducedMotion()) return;
@@ -2113,9 +2087,7 @@ export function animateDnaAddFeedback(btnEl, dnaCartBtn, headerCartBtn, floating
   animateCartBounce(headerCartBtn, floatingCartBtn);
 }
 
-/**
- * Entrada y salida breve para el toast global de confirmación.
- */
+/* Entrada y salida del toast global */
 export function animateToastIn(toastEl) {
   const gsap = getGsap();
   if (!gsap || !toastEl || prefersReducedMotion()) return;

@@ -1,6 +1,4 @@
-/**
- * ROSMIN Natural — Catálogo exacto de los 8 jabones del archivo de Figma
- */
+/* Catálogo y temas visuales de los 8 jabones */
 
 export const CATEGORIES = [
   { id: 'todos', label: 'Todos', bg: '#FFE5D9' },

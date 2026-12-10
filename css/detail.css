@@ -1,6 +1,4 @@
-/* ==========================================================================
-   ROSMIN Natural — Vista de Detalle 1:1 con Figma (39:433 y 70:12..70:847)
-   ========================================================================== */
+/* Vista de detalle del jabón */
 
 .detail-overlay {
   position: fixed;
@@ -88,7 +86,7 @@
   width: 166px;
 }
 
-/* Header (Figma 39:456, anclado arriba con espaciado fluido) */
+/* Encabezado anclado arriba */
 .detail-header {
   position: relative;
   z-index: 10;
@@ -230,7 +228,7 @@
   color: var(--texto-principal);
 }
 
-/* Hero central fluido (flex: 1 absorbe el espacio extra y escala con --u) */
+/* Escenario central fluido */
 .detail-hero {
   position: relative;
   flex: 1 1 auto;
@@ -287,7 +285,7 @@
   contain: layout style;
 }
 
-/* Corte bicolor GPU con textura ligera de papel cacheada */
+/* Fondo bicolor dividido con textura sutil de papel */
 .detail-hero-stage::before {
   content: "";
   position: absolute;
@@ -427,7 +425,7 @@
   animation: detailSoapFloat 2.8s ease-in-out infinite;
 }
 
-/* Tarjeta glassmorphic y controles anclados abajo */
+/* Tarjeta inferior y controles principales */
 .detail-bottom {
   position: relative;
   z-index: 10;
@@ -502,7 +500,7 @@
   color: var(--texto-principal);
 }
 
-/* Detalles extra (visible solo en pantallas altas >= 880px) */
+/* Detalles extra en pantallas altas */
 .detail-extra-details {
   display: none;
 }
@@ -564,7 +562,7 @@
   }
 }
 
-/* Controles curvos de cantidad (Figma 48:980) */
+/* Selector de cantidad */
 .detail-qty-row {
   display: flex;
   align-items: center;
@@ -623,7 +621,7 @@
   color: var(--detail-qty-label);
 }
 
-/* Acceso Arma tu propio combo (Figma 836:121) */
+/* Enlace al armador de combos */
 .detail-combo-pill {
   display: flex;
   align-items: center;
@@ -638,7 +636,7 @@
   font-weight: 700;
 }
 
-/* Botón Píldora Inferior (Figma 39:554) */
+/* Botón inferior para agregar al pedido */
 .detail-cta-wrap {
   padding: 0 20px;
 }
@@ -782,7 +780,7 @@
   }
 }
 
-/* Guard anti-FOUC antes de completar decodificación del hero */
+/* Oculta elementos antes de completar la carga inicial del hero */
 .detail-frame.is-detail-pending .detail-halo,
 .detail-frame.is-detail-pending .detail-word-top,
 .detail-frame.is-detail-pending .detail-word-bottom,
@@ -797,7 +795,7 @@
   opacity: 0;
 }
 
-/* Microinteracciones responsivas de botones en Vista de Detalle */
+/* Estados hover/active de controles en detalle */
 .detail-back-btn,
 .detail-cart-btn,
 .detail-mold-btn,

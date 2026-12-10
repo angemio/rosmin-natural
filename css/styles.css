@@ -1,6 +1,4 @@
-/* ==========================================================================
-   ROSMIN Natural — Estilos 1:1 del archivo de Figma (Mobile-first 393px)
-   ========================================================================== */
+/* Estilos principales (mobile-first) */
 
 *,
 *::before,
@@ -85,9 +83,7 @@ img {
   }
 }
 
-/* ==========================================================================
-   Header · navbar fade (Figma 23:15)
-   ========================================================================== */
+/* Header superior */
 .navbar-fade {
   position: relative;
   width: 100%;
@@ -121,44 +117,26 @@ img {
   padding-top: 0;
 }
 
-.navbar-cart-btn {
+.navbar-wa-btn {
   position: absolute;
-  top: 4px;
-  right: 10px;
-  width: 40px;
-  height: 40px;
+  top: 2px;
+  right: 8px;
+  width: 44px;
+  height: 44px;
   border-radius: 9999px;
-  background: rgba(244, 248, 238, 0.94);
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+  background: rgba(20, 31, 19, 0.36);
+  border: 1px solid rgba(250, 246, 240, 0.28);
+  color: #FAF6F0;
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  text-decoration: none;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
 }
 
-.navbar-cart-btn img {
-  width: 20px;
-  height: 20px;
-}
-
-.navbar-cart-badge {
-  position: absolute;
-  top: -4px;
-  right: -4px;
-  min-width: 20px;
-  height: 20px;
-  padding-inline: 4px;
-  border-radius: 9999px;
-  background: var(--boton-wasa);
-  color: #FFFFFF;
-  font-size: 11px;
-  font-weight: 700;
-  line-height: 20px;
-  text-align: center;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1), 0 1px 2px -1px rgba(0, 0, 0, 0.1);
-}
-
-.navbar-cart-badge[data-count="0"] {
-  display: none;
+.navbar-wa-btn:focus-visible {
+  outline: 2px solid #FAF6F0;
+  outline-offset: 2px;
 }
 
 .brand-lockup {
@@ -217,9 +195,7 @@ img {
   text-decoration: none;
 }
 
-/* ==========================================================================
-   Nuestra Colección + 4 Píldoras de filtro (Figma 20:255)
-   ========================================================================== */
+/* Colección y filtros */
 .collection-head {
   padding: 18px 10px 0;
 }
@@ -282,9 +258,7 @@ img {
   box-shadow: 0 0 0 1px rgba(212, 165, 165, 0.5), 0 1px 2px rgba(0, 0, 0, 0.05);
 }
 
-/* ==========================================================================
-   Main Grid: Tarjeta Arma tu propio combo + 8 Jabones (Figma 20:256)
-   ========================================================================== */
+/* Catálogo y tarjeta de combos */
 .catalog-main {
   padding: 12px 10.5px 0;
 }
@@ -299,9 +273,7 @@ img {
   }
 }
 
-/* ==========================================================================
-   Loader botánico inicial (cortina orgánica)
-   ========================================================================== */
+/* Pantalla de carga inicial */
 .app-loader {
   position: fixed;
   inset: 0;
@@ -368,7 +340,7 @@ img {
   transform: scaleX(0);
 }
 
-/* Tarjeta Arma tu propio combo (Figma 836:110) */
+/* Tarjeta promocional de combos */
 .combo-promo-card {
   position: relative;
   display: flex;
@@ -496,7 +468,7 @@ img {
   }
 }
 
-/* Tarjeta individual de jabón (Figma 20:257, 20:284, etc.) */
+/* Tarjeta de jabón */
 .soap-card {
   position: relative;
   display: flex;
@@ -645,9 +617,7 @@ img {
   color: var(--texto-principal);
 }
 
-/* ==========================================================================
-   Sección 5: Confianza Botánica (Figma 20:355)
-   ========================================================================== */
+/* Sección de confianza botánica */
 .trust-section {
   margin-top: 20px;
   padding-inline: 10.5px;
@@ -741,9 +711,7 @@ img {
   color: var(--texto-secundario);
 }
 
-/* ==========================================================================
-   Sección 6: Footer con Guía de Cuidado e Identidad Botánica
-   ========================================================================== */
+/* Footer */
 .site-footer {
   margin-top: 22px;
   padding: 20px 14px calc(112px + env(safe-area-inset-bottom, 0px));
@@ -964,9 +932,7 @@ img {
   opacity: 0.9;
 }
 
-/* ==========================================================================
-   Carrito flotante inferior (alineado al diseño botánico ROSMIN)
-   ========================================================================== */
+/* Barra flotante del carrito */
 .floating-cart {
   position: fixed;
   left: 50%;
@@ -1050,9 +1016,7 @@ img {
   flex-shrink: 0;
 }
 
-/* ==========================================================================
-   Overlays y Sheets (Moldes 836:165, Combos 836:6, Aroma 836:136, Carrito 831:6)
-   ========================================================================== */
+/* Modales y hojas inferiores */
 .modal-backdrop {
   position: fixed;
   inset: 0;
@@ -1163,7 +1127,7 @@ img {
   flex-shrink: 0;
 }
 
-/* Moldes (Figma 836:165) */
+/* Selección de molde */
 .mold-list {
   display: grid;
   gap: 10px;
@@ -1205,9 +1169,7 @@ img {
   color: var(--texto-principal);
 }
 
-/* ==========================================================================
-   Configurador Arma tu propio combo + Selector de jabón
-   ========================================================================== */
+/* Armador de combos */
 .sheet-shell--combo {
   background: var(--base-fondo);
   max-height: 92dvh;
@@ -1600,9 +1562,7 @@ img {
   color: var(--texto-principal);
 }
 
-/* ==========================================================================
-   Carrito único (Tu pedido) + Suma tus favoritos + Toast global
-   ========================================================================== */
+/* Carrito, favoritos y notificaciones */
 .sheet-shell--cart {
   background: var(--base-fondo-tarjeta);
   max-height: 92dvh;
@@ -2252,9 +2212,7 @@ img {
   flex-shrink: 0;
 }
 
-/* ==========================================================================
-   Microinteracciones táctiles, hover y focus (Tarjetas + Botones)
-   ========================================================================== */
+/* Estados hover, active y focus */
 button:focus-visible,
 a:focus-visible,
 textarea:focus-visible {
@@ -2266,7 +2224,7 @@ textarea:focus-visible {
 .app-canvas.is-home-pending .brand-sub,
 .app-canvas.is-home-pending .brand-script,
 .app-canvas.is-home-pending .hero-cta-pill,
-.app-canvas.is-home-pending .navbar-cart-btn,
+.app-canvas.is-home-pending .navbar-wa-btn,
 .app-canvas.is-home-pending .collection-title-row,
 .app-canvas.is-home-pending .filter-pill,
 .app-canvas.is-home-pending .combo-promo-card,
@@ -2301,7 +2259,7 @@ textarea:focus-visible {
   transition: color 0.22s ease;
 }
 
-.navbar-cart-btn,
+.navbar-wa-btn,
 .hero-cta-pill,
 .filter-pill,
 .combo-promo-cta,
@@ -2416,7 +2374,7 @@ textarea:focus-visible {
     box-shadow: 0 6px 14px -6px rgba(35, 43, 34, 0.16);
   }
 
-  .navbar-cart-btn:hover,
+  .navbar-wa-btn:hover,
   .close-circle:hover,
   .combo-back:hover,
   .aroma-close-btn:hover,
@@ -2424,6 +2382,11 @@ textarea:focus-visible {
   .fav-close-btn:hover {
     transform: scale(1.07);
     box-shadow: 0 6px 14px -6px rgba(35, 43, 34, 0.2);
+  }
+
+  .navbar-wa-btn:hover {
+    background: rgba(20, 31, 19, 0.54);
+    border-color: rgba(250, 246, 240, 0.48);
   }
 
   .mold-row:hover,
@@ -2490,7 +2453,12 @@ textarea:focus-visible {
   transition-duration: 0.1s;
 }
 
-.navbar-cart-btn:active,
+.navbar-wa-btn:active {
+  background: rgba(20, 31, 19, 0.54);
+  border-color: rgba(250, 246, 240, 0.48);
+}
+
+.navbar-wa-btn:active,
 .soap-stepper-btn:active,
 .cart-qty-btn:active,
 .fav-stepper__btn:not(:disabled):active,
@@ -2520,7 +2488,7 @@ textarea:focus-visible {
   .combo-promo-img,
   .soap-thumb-badge,
   .soap-title,
-  .navbar-cart-btn,
+  .navbar-wa-btn,
   .hero-cta-pill,
   .hero-cta-pill svg,
   .filter-pill,
@@ -2569,8 +2537,8 @@ textarea:focus-visible {
   .soap-add-btn:active,
   .soap-stepper-btn:hover,
   .soap-stepper-btn:active,
-  .navbar-cart-btn:hover,
-  .navbar-cart-btn:active,
+  .navbar-wa-btn:hover,
+  .navbar-wa-btn:active,
   .close-circle:hover,
   .close-circle:active,
   .mold-row:hover,
