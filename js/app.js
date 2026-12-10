@@ -11,9 +11,9 @@ import {
   getComboPrice,
   formatPrice,
   formatCardPrice,
-} from './data/config.js?v=20261209d';
-import { CATEGORIES, SOAPS, getSoapById } from './data/soaps.js?v=20261209d';
-import { getSoapDna } from './data/dna.js?v=20261209d';
+} from './data/config.js?v=20261209f';
+import { CATEGORIES, SOAPS, getSoapById } from './data/soaps.js?v=20261209f';
+import { getSoapDna } from './data/dna.js?v=20261209f';
 import {
   playIntroLoader,
   prepareHomeEntrance,
@@ -44,7 +44,7 @@ import {
   animateDnaAddFeedback,
   animateToastIn,
   animateToastOut,
-} from './animations.js?v=20261209d';
+} from './animations.js?v=20261209f';
 
 const CART_ICONS = {
   minus: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"></path></svg>`,
@@ -134,6 +134,7 @@ const el = {
   detailQtyPlus: document.getElementById('detail-qty-plus'),
   detailComboPill: document.getElementById('detail-combo-pill'),
   detailAddBtn: document.getElementById('detail-add-btn'),
+  detailAddLabel: document.querySelector('#detail-add-btn .detail-cta__label'),
   detailCtaPrice: document.getElementById('detail-cta-price'),
 
   // ADN del Jabón
@@ -590,7 +591,18 @@ function preloadAllDetailAssets(currentSoapId) {
   }
 }
 
+let detailAddLabelTimer = null;
+
+function resetDetailAddLabel() {
+  if (detailAddLabelTimer) {
+    clearTimeout(detailAddLabelTimer);
+    detailAddLabelTimer = null;
+  }
+  if (el.detailAddLabel) el.detailAddLabel.textContent = 'Agregar al carrito';
+}
+
 function populateDetailView(soapId) {
+  resetDetailAddLabel();
   const soap = getSoapById(soapId);
   state.detail = {
     soapId: soap.id,
@@ -775,6 +787,7 @@ function renderDetailPricing(animateQtyDir = 0) {
 
 function closeDetail({ immediate = false, keepHomeRecessed = false, onClosed } = {}) {
   detailOpenToken += 1;
+  resetDetailAddLabel();
   el.detailFrame?.classList.remove('is-detail-pending', 'is-detail-switching');
   state.detail.isAdding = false;
   state.detail.isSwitching = false;
@@ -793,7 +806,7 @@ function closeDetail({ immediate = false, keepHomeRecessed = false, onClosed } =
 }
 
 /* ADN del Jabón (progresión en 3 fases: Base -> Activo -> Nutrición) */
-const DNA_NUTRITION_IMG = './assets/dna/nutrition-oils.webp?v=20261209d';
+const DNA_NUTRITION_IMG = './assets/dna/nutrition-oils.webp?v=20261209f';
 const DNA_PHASE_ORDER = ['base', 'active', 'nutrition'];
 const DNA_GARNISH_OFFSETS = [
   { gx: -84, gy: -42 },
@@ -1671,7 +1684,18 @@ function bindEvents() {
   el.detailAddBtn.addEventListener('click', () => {
     if (state.detail.isAdding) return;
     state.detail.isAdding = true;
-    addSingle(state.detail.soapId, state.detail.moldId, state.detail.qty);
+    const soap = getSoapById(state.detail.soapId);
+    const qty = state.detail.qty;
+    addSingle(soap.id, state.detail.moldId, qty);
+    showCartToast(qty > 1 ? `${qty} × ${soap.shortName} agregados` : `${soap.shortName} agregado`);
+    if (el.detailAddLabel) {
+      el.detailAddLabel.textContent = 'Agregado al carrito';
+      if (detailAddLabelTimer) clearTimeout(detailAddLabelTimer);
+      detailAddLabelTimer = setTimeout(() => {
+        detailAddLabelTimer = null;
+        if (el.detailAddLabel) el.detailAddLabel.textContent = 'Agregar al carrito';
+      }, 1100);
+    }
     animateAddToCart({
       ctaBtn: el.detailAddBtn,
       detailCartBtn: el.detailCartBtn,
@@ -1679,7 +1703,6 @@ function bindEvents() {
       floatingCartBtn: el.floatingCartBtn,
       onDone: () => {
         state.detail.isAdding = false;
-        closeDetail();
       },
     });
   });

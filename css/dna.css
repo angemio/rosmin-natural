@@ -288,21 +288,8 @@
 .dna-ingredients-layer,
 .dna-nutrition-layer {
   z-index: 2;
-  mix-blend-mode: normal;
   opacity: 0;
   visibility: hidden;
-}
-
-.dna-stage[data-phase="active"] .dna-ingredients-layer:not(.is-fallback-ingredients) {
-  mix-blend-mode: lighten;
-}
-
-.dna-stage[data-phase="nutrition"] .dna-nutrition-layer {
-  mix-blend-mode: lighten;
-}
-
-.dna-ingredients-layer.is-fallback-ingredients {
-  mix-blend-mode: normal;
 }
 
 @keyframes dnaSoapFloat {
@@ -331,7 +318,6 @@
 
 .dna-soap-layer {
   z-index: 4;
-  mix-blend-mode: normal;
 }
 
 .dna-overlay:not([hidden]) .dna-soap-layer {
@@ -443,7 +429,6 @@
 .dna-stage[data-phase="base"] .dna-ingredients-layer,
 .dna-stage[data-phase="base"] .dna-nutrition-layer {
   z-index: 2;
-  mix-blend-mode: normal;
 }
 
 .dna-stage[data-phase="base"] .dna-layer-glow {
