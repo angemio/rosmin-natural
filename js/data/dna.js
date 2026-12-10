@@ -7,6 +7,8 @@ export const SOAP_DNA = {
     ingredientsImg: './assets/dna/avena-arroz-ingredients.webp?v=20261207b',
     accent: '#EDE3CF',
     accentRgb: '237, 227, 207',
+    oilFilter: 'saturate(0.46) brightness(1.16) contrast(1.06)',
+    oilGlowRgb: '242, 236, 222',
     layers: [
       {
         id: 'base',
@@ -26,8 +28,8 @@ export const SOAP_DNA = {
         id: 'nutrition',
         label: 'Nutrición',
         layerName: 'Nutrición',
-        headline: 'Aceites vegetales y Vitamina E',
-        summary: 'Retiene la humedad tras la ducha y aporta elasticidad duradera.',
+        headline: 'Aceite de coco y Vitamina E',
+        summary: 'Nutre con ligereza junto a la avena y el arroz, manteniendo la piel suave tras la ducha.',
       },
     ],
   },
@@ -37,6 +39,8 @@ export const SOAP_DNA = {
     ingredientsImg: './assets/dna/cafe-canela-ingredients.webp',
     accent: '#D4B49A',
     accentRgb: '212, 180, 154',
+    oilFilter: 'hue-rotate(-8deg) saturate(1.12) brightness(1.06) contrast(1.05)',
+    oilGlowRgb: '224, 174, 114',
     layers: [
       {
         id: 'base',
@@ -56,8 +60,8 @@ export const SOAP_DNA = {
         id: 'nutrition',
         label: 'Nutrición',
         layerName: 'Nutrición',
-        headline: 'Aceite de coco y Vitamina E',
-        summary: 'Nutre al instante después del pulido para una piel flexible y suave.',
+        headline: 'Aceite de almendra y Vitamina E',
+        summary: 'Suaviza al instante después de la exfoliación para dejar la piel flexible y tersa.',
       },
     ],
   },
@@ -67,6 +71,8 @@ export const SOAP_DNA = {
     ingredientsImg: './assets/dna/curcuma-ingredients.webp',
     accent: '#F4C27A',
     accentRgb: '244, 194, 122',
+    oilFilter: 'hue-rotate(2deg) saturate(1.26) brightness(1.12) contrast(1.06)',
+    oilGlowRgb: '245, 194, 92',
     layers: [
       {
         id: 'base',
@@ -87,7 +93,7 @@ export const SOAP_DNA = {
         label: 'Nutrición',
         layerName: 'Nutrición',
         headline: 'Aceites esenciales y Vitamina E',
-        summary: 'Aporta suavidad prolongada y cuida la piel frente al desgaste diario.',
+        summary: 'Aporta aroma natural según el lote y protege la piel con suavidad duradera.',
       },
     ],
   },
@@ -97,6 +103,8 @@ export const SOAP_DNA = {
     ingredientsImg: './assets/dna/eucalipto-menta-ingredients.webp',
     accent: '#A8D5BA',
     accentRgb: '168, 213, 186',
+    oilFilter: 'hue-rotate(56deg) saturate(0.72) brightness(1.12) contrast(1.05)',
+    oilGlowRgb: '168, 218, 178',
     layers: [
       {
         id: 'base',
@@ -116,8 +124,8 @@ export const SOAP_DNA = {
         id: 'nutrition',
         label: 'Nutrición',
         layerName: 'Nutrición',
-        headline: 'Aceites botánicos y Vitamina E',
-        summary: 'Mantiene la piel fresca pero hidratada después de cada ducha.',
+        headline: 'Aceite de coco, almendra y Vitamina E',
+        summary: 'Combina ambos aceites vegetales para mantener la piel fresca e hidratada.',
       },
     ],
   },
@@ -127,6 +135,8 @@ export const SOAP_DNA = {
     ingredientsImg: './assets/dna/aloe-vera-ingredients.webp',
     accent: '#B5DDB0',
     accentRgb: '181, 221, 176',
+    oilFilter: 'hue-rotate(48deg) saturate(0.84) brightness(1.12) contrast(1.05)',
+    oilGlowRgb: '172, 224, 158',
     layers: [
       {
         id: 'base',
@@ -146,8 +156,8 @@ export const SOAP_DNA = {
         id: 'nutrition',
         label: 'Nutrición',
         layerName: 'Nutrición',
-        headline: 'Aceite vegetal ligero y Vitamina E',
-        summary: 'Sella la frescura natural dejando una sensación limpia y elástica.',
+        headline: 'Aceite de coco y Vitamina E',
+        summary: 'Sella la frescura de la sábila dejando una sensación ligera, limpia y elástica.',
       },
     ],
   },
@@ -157,6 +167,8 @@ export const SOAP_DNA = {
     ingredientsImg: './assets/dna/sandia-ingredients.webp',
     accent: '#F7A396',
     accentRgb: '247, 163, 150',
+    oilFilter: 'hue-rotate(-36deg) saturate(1.18) brightness(1.1) contrast(1.06)',
+    oilGlowRgb: '247, 152, 144',
     layers: [
       {
         id: 'base',
@@ -176,8 +188,8 @@ export const SOAP_DNA = {
         id: 'nutrition',
         label: 'Nutrición',
         layerName: 'Nutrición',
-        headline: 'Aceites vegetales y Vitamina E',
-        summary: 'Suaviza al instante y aporta vitalidad sin sensación pesada.',
+        headline: 'Fragancia de sandía, aceite de coco y Vitamina E',
+        summary: 'Envuelve la piel con un aroma fresco de sandía mientras suaviza sin sensación pesada.',
       },
     ],
   },
@@ -187,6 +199,8 @@ export const SOAP_DNA = {
     ingredientsImg: './assets/dna/lavanda-karite-ingredients.webp',
     accent: '#C9B6E4',
     accentRgb: '201, 182, 228',
+    oilFilter: 'hue-rotate(-128deg) saturate(0.68) brightness(1.12) contrast(1.05)',
+    oilGlowRgb: '201, 182, 228',
     layers: [
       {
         id: 'base',
@@ -206,8 +220,8 @@ export const SOAP_DNA = {
         id: 'nutrition',
         label: 'Nutrición',
         layerName: 'Nutrición',
-        headline: 'Aceites esenciales y Vitamina E',
-        summary: 'Aporta elasticidad extra y una fragancia floral sutil al caer la noche.',
+        headline: 'Aceite esencial de lavanda y Vitamina E',
+        summary: 'Aporta elasticidad extra y una fragancia floral relajante ideal al caer la noche.',
       },
     ],
   },
@@ -217,6 +231,8 @@ export const SOAP_DNA = {
     ingredientsImg: './assets/dna/avena-miel-ingredients.webp?v=20261207b',
     accent: '#F2D9A0',
     accentRgb: '242, 217, 160',
+    oilFilter: 'hue-rotate(-3deg) saturate(1.28) brightness(1.1) contrast(1.06)',
+    oilGlowRgb: '244, 198, 96',
     layers: [
       {
         id: 'base',
@@ -237,7 +253,7 @@ export const SOAP_DNA = {
         label: 'Nutrición',
         layerName: 'Nutrición',
         headline: 'Aceite de almendra dulce y Vitamina E',
-        summary: 'Refuerza la barrera natural dejando la piel tersa y protegida.',
+        summary: 'Refuerza la barrera natural junto a la miel, dejando la piel tersa y protegida.',
       },
     ],
   },

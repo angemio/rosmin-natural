@@ -1436,6 +1436,8 @@ export function createDnaCutController(frameEl, { onPhaseChange } = {}) {
     splitRight: frameEl?.querySelector('.dna-split-half--right'),
     ingredientsLayer: frameEl?.querySelector('#dna-ingredients-layer'),
     nutritionLayer: frameEl?.querySelector('#dna-nutrition-layer'),
+    slashBlade: frameEl?.querySelector('#dna-slash-blade'),
+    slashFlash: frameEl?.querySelector('#dna-slash-flash'),
   });
 
   const killActionTl = () => {
@@ -1459,48 +1461,52 @@ export function createDnaCutController(frameEl, { onPhaseChange } = {}) {
       splitRight,
       ingredientsLayer,
       nutritionLayer,
+      slashBlade,
+      slashFlash,
     } = getNodes();
     const hasDedicatedCut = frameEl.dataset.dnaDedicatedCut === 'true';
 
-    if (soapLayer) gsap.killTweensOf(soapLayer, 'x,rotationY,opacity,visibility');
-    if (ingredientsLayer) gsap.killTweensOf(ingredientsLayer, 'x,scale,opacity,visibility');
-    if (nutritionLayer) gsap.killTweensOf(nutritionLayer, 'x,scale,opacity,visibility');
+    if (soapLayer) gsap.killTweensOf(soapLayer, 'x,scale,rotationY,opacity,visibility');
+    if (ingredientsLayer) gsap.killTweensOf(ingredientsLayer, 'x,scale,rotation,opacity,visibility');
+    if (nutritionLayer) gsap.killTweensOf(nutritionLayer, 'x,scale,rotation,opacity,visibility');
     gsap.killTweensOf(
-      [intactImg, cutImg, splitFallback, splitLeft, splitRight, lightBeam, spotlight].filter(Boolean)
+      [intactImg, cutImg, splitFallback, splitLeft, splitRight, lightBeam, spotlight, slashBlade, slashFlash].filter(Boolean)
     );
 
-    if (soapLayer) gsap.set(soapLayer, { x: 0, rotationY: 0, opacity: 1, visibility: 'visible' });
+    if (soapLayer) gsap.set(soapLayer, { x: 0, scale: 1, rotationY: 0, opacity: 1, visibility: 'visible' });
+    if (slashBlade) gsap.set(slashBlade, { x: 0, y: 0, scaleX: 0.25, rotation: -28, autoAlpha: 0 });
+    if (slashFlash) gsap.set(slashFlash, { scale: 0.5, autoAlpha: 0 });
 
     if (nextPhase === 'base') {
-      if (intactImg) gsap.set(intactImg, { scale: 1, autoAlpha: 1 });
-      if (cutImg) gsap.set(cutImg, { scale: 0.94, autoAlpha: 0 });
+      if (intactImg) gsap.set(intactImg, { scale: 1, rotation: 0, autoAlpha: 1 });
+      if (cutImg) gsap.set(cutImg, { scale: 0.94, rotation: 0, autoAlpha: 0 });
       if (splitFallback) gsap.set(splitFallback, { autoAlpha: 0 });
       if (splitLeft) gsap.set(splitLeft, { x: 0, rotation: 0 });
       if (splitRight) gsap.set(splitRight, { x: 0, rotation: 0 });
-      if (ingredientsLayer) gsap.set(ingredientsLayer, { x: 0, scale: 0.72, autoAlpha: 0 });
-      if (nutritionLayer) gsap.set(nutritionLayer, { x: 0, scale: 0.72, autoAlpha: 0 });
+      if (ingredientsLayer) gsap.set(ingredientsLayer, { x: 0, scale: 0.72, rotation: 0, autoAlpha: 0 });
+      if (nutritionLayer) gsap.set(nutritionLayer, { x: 0, scale: 0.72, rotation: 0, autoAlpha: 0 });
       if (lightBeam) gsap.set(lightBeam, { scaleX: 1, opacity: 0.85 });
       if (spotlight) gsap.set(spotlight, { scale: 1, opacity: 0.8 });
       return;
     }
 
-    if (intactImg) gsap.set(intactImg, { scale: 0.96, autoAlpha: 0 });
+    if (intactImg) gsap.set(intactImg, { scale: 0.96, rotation: 0, autoAlpha: 0 });
     if (hasDedicatedCut && cutImg) {
-      gsap.set(cutImg, { scale: 1.06, autoAlpha: 1 });
+      gsap.set(cutImg, { scale: 1.06, rotation: 0, autoAlpha: 1 });
     } else if (splitFallback && splitLeft && splitRight) {
       gsap.set(splitFallback, { autoAlpha: 1 });
-      gsap.set(splitLeft, { x: -20, rotation: -3.5 });
-      gsap.set(splitRight, { x: 20, rotation: 3.5 });
+      gsap.set(splitLeft, { x: -24, rotation: -4.2 });
+      gsap.set(splitRight, { x: 24, rotation: 4.2 });
     }
-    if (lightBeam) gsap.set(lightBeam, { scaleX: 1.08, opacity: 1 });
+    if (lightBeam) gsap.set(lightBeam, { scaleX: 1.1, opacity: 1 });
     if (spotlight) gsap.set(spotlight, { scale: 1.12, opacity: 1 });
 
     if (nextPhase === 'active') {
-      if (ingredientsLayer) gsap.set(ingredientsLayer, { x: 0, scale: 1.12, autoAlpha: 1 });
-      if (nutritionLayer) gsap.set(nutritionLayer, { x: 0, scale: 0.72, autoAlpha: 0 });
+      if (ingredientsLayer) gsap.set(ingredientsLayer, { x: 0, scale: 1.12, rotation: 0, autoAlpha: 1 });
+      if (nutritionLayer) gsap.set(nutritionLayer, { x: 0, scale: 0.72, rotation: 0, autoAlpha: 0 });
     } else {
-      if (ingredientsLayer) gsap.set(ingredientsLayer, { x: 0, scale: 0.78, autoAlpha: 0 });
-      if (nutritionLayer) gsap.set(nutritionLayer, { x: 0, scale: 1.12, autoAlpha: 1 });
+      if (ingredientsLayer) gsap.set(ingredientsLayer, { x: 0, scale: 0.78, rotation: 0, autoAlpha: 0 });
+      if (nutritionLayer) gsap.set(nutritionLayer, { x: 0, scale: 1.12, rotation: 0, autoAlpha: 1 });
     }
   };
 
@@ -1522,6 +1528,7 @@ export function createDnaCutController(frameEl, { onPhaseChange } = {}) {
     const {
       lightBeam,
       spotlight,
+      soapLayer,
       intactImg,
       cutImg,
       splitFallback,
@@ -1529,6 +1536,8 @@ export function createDnaCutController(frameEl, { onPhaseChange } = {}) {
       splitRight,
       ingredientsLayer,
       nutritionLayer,
+      slashBlade,
+      slashFlash,
     } = getNodes();
     const hasDedicatedCut = frameEl.dataset.dnaDedicatedCut === 'true';
 
@@ -1538,15 +1547,21 @@ export function createDnaCutController(frameEl, { onPhaseChange } = {}) {
       },
     });
 
+    if (soapLayer) {
+      tl.to(soapLayer, { scale: 1, duration: 0.16, ease: 'back.out(2)', force3D: true }, 0);
+    }
+
     if (currentPhase === 'base') {
+      if (slashBlade) gsap.set(slashBlade, { autoAlpha: 0 });
+      if (slashFlash) gsap.set(slashFlash, { autoAlpha: 0 });
       if (ingredientsLayer) {
-        tl.to(ingredientsLayer, { scale: 0.72, autoAlpha: 0, duration: 0.22, ease: 'power2.out', force3D: true }, 0);
+        tl.to(ingredientsLayer, { scale: 0.72, rotation: 0, autoAlpha: 0, duration: 0.22, ease: 'power2.out', force3D: true }, 0);
       }
       if (nutritionLayer) {
-        tl.to(nutritionLayer, { scale: 0.72, autoAlpha: 0, duration: 0.22, ease: 'power2.out', force3D: true }, 0);
+        tl.to(nutritionLayer, { scale: 0.72, rotation: 0, autoAlpha: 0, duration: 0.22, ease: 'power2.out', force3D: true }, 0);
       }
       if (hasDedicatedCut && cutImg) {
-        tl.to(cutImg, { scale: 0.94, autoAlpha: 0, duration: 0.22, ease: 'power2.out', force3D: true }, 0);
+        tl.to(cutImg, { scale: 0.94, rotation: 0, autoAlpha: 0, duration: 0.22, ease: 'power2.out', force3D: true }, 0);
       } else if (splitFallback && splitLeft && splitRight) {
         tl.to([splitLeft, splitRight], { x: 0, rotation: 0, duration: 0.22, ease: 'power2.out', force3D: true }, 0)
           .to(splitFallback, { autoAlpha: 0, duration: 0.1, ease: 'none' }, 0.14);
@@ -1560,8 +1575,8 @@ export function createDnaCutController(frameEl, { onPhaseChange } = {}) {
       if (intactImg) {
         tl.fromTo(
           intactImg,
-          { scale: 0.96, autoAlpha: 0 },
-          { scale: 1, autoAlpha: 1, duration: 0.24, ease: 'power2.out', force3D: true },
+          { scale: 0.96, rotation: 0, autoAlpha: 0 },
+          { scale: 1, rotation: 0, autoAlpha: 1, duration: 0.24, ease: 'power2.out', force3D: true },
           0.04
         );
       }
@@ -1569,71 +1584,109 @@ export function createDnaCutController(frameEl, { onPhaseChange } = {}) {
       return;
     }
 
+    const activeBurstLayer = currentPhase === 'active' ? ingredientsLayer : nutritionLayer;
+    const prevOverlayLayer = currentPhase === 'active' ? nutritionLayer : ingredientsLayer;
+
     if (prevPhase === 'base') {
+      if (typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') {
+        try {
+          navigator.vibrate(12);
+        } catch {
+          // Ignorar si el navegador bloquea vibración
+        }
+      }
+
+      if (slashBlade) {
+        tl.fromTo(
+          slashBlade,
+          { x: -140, y: 74, scaleX: 0.25, rotation: -28, autoAlpha: 0 },
+          { x: 0, y: 0, scaleX: 1.05, rotation: -28, autoAlpha: 1, duration: 0.085, ease: 'power3.out', force3D: true },
+          0
+        ).to(
+          slashBlade,
+          { x: 150, y: -80, scaleX: 0.32, autoAlpha: 0, duration: 0.13, ease: 'power2.in', force3D: true },
+          0.085
+        );
+      }
+
+      if (slashFlash) {
+        tl.fromTo(
+          slashFlash,
+          { scale: 0.45, autoAlpha: 0 },
+          { scale: 1.12, autoAlpha: 0.92, duration: 0.085, ease: 'power2.out', force3D: true },
+          0.015
+        ).to(
+          slashFlash,
+          { scale: 1.38, autoAlpha: 0, duration: 0.2, ease: 'power2.out', force3D: true },
+          0.1
+        );
+      }
+
       if (intactImg) {
-        tl.to(intactImg, { scale: 0.96, autoAlpha: 0, duration: 0.22, ease: 'power2.out', force3D: true }, 0);
+        tl.to(intactImg, { scale: 0.91, rotation: -1.6, autoAlpha: 0, duration: 0.14, ease: 'power2.in', force3D: true }, 0);
       }
       if (lightBeam) {
-        tl.to(lightBeam, { scaleX: 1.08, opacity: 1, duration: 0.28, ease: 'power2.out', force3D: true }, 0);
+        tl.to(lightBeam, { scaleX: 1.1, opacity: 1, duration: 0.26, ease: 'power3.out', force3D: true }, 0);
       }
       if (spotlight) {
-        tl.to(spotlight, { scale: 1.12, opacity: 1, duration: 0.28, ease: 'power2.out', force3D: true }, 0);
+        tl.to(spotlight, { scale: 1.12, opacity: 1, duration: 0.26, ease: 'power3.out', force3D: true }, 0);
       }
       if (hasDedicatedCut && cutImg) {
         tl.fromTo(
           cutImg,
-          { scale: 0.94, autoAlpha: 0 },
-          { scale: 1.06, autoAlpha: 1, duration: 0.28, ease: 'power2.out', force3D: true },
-          0.02
+          { scale: 0.91, rotation: 1.8, autoAlpha: 0 },
+          { scale: 1.06, rotation: 0, autoAlpha: 1, duration: 0.32, ease: 'back.out(1.65)', force3D: true },
+          0.045
         );
       } else if (splitFallback && splitLeft && splitRight) {
-        tl.fromTo(splitFallback, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.12, ease: 'none' }, 0)
+        tl.fromTo(splitFallback, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.08, ease: 'none' }, 0.01)
           .fromTo(
             splitLeft,
             { x: 0, rotation: 0 },
-            { x: -20, rotation: -3.5, duration: 0.28, ease: 'power2.out', force3D: true },
-            0.02
+            { x: -24, rotation: -4.2, duration: 0.32, ease: 'back.out(1.7)', force3D: true },
+            0.035
           )
           .fromTo(
             splitRight,
             { x: 0, rotation: 0 },
-            { x: 20, rotation: 3.5, duration: 0.28, ease: 'power2.out', force3D: true },
-            0.02
+            { x: 24, rotation: 4.2, duration: 0.32, ease: 'back.out(1.7)', force3D: true },
+            0.035
           );
       }
-    } else {
-      // Asegura que el corte siga abierto si el cambio de fase ocurre a mitad de otro tween
-      if (intactImg) tl.to(intactImg, { scale: 0.96, autoAlpha: 0, duration: 0.14, ease: 'power2.out', force3D: true }, 0);
-      if (hasDedicatedCut && cutImg) {
-        tl.to(cutImg, { scale: 1.06, autoAlpha: 1, duration: 0.2, ease: 'power2.out', force3D: true }, 0);
-      } else if (splitFallback && splitLeft && splitRight) {
-        tl.to(splitFallback, { autoAlpha: 1, duration: 0.12, ease: 'none' }, 0)
-          .to(splitLeft, { x: -20, rotation: -3.5, duration: 0.2, ease: 'power2.out', force3D: true }, 0)
-          .to(splitRight, { x: 20, rotation: 3.5, duration: 0.2, ease: 'power2.out', force3D: true }, 0);
-      }
-    }
 
-    if (currentPhase === 'active') {
-      if (nutritionLayer) {
-        tl.to(nutritionLayer, { scale: 0.78, autoAlpha: 0, duration: 0.2, ease: 'power2.out', force3D: true }, 0);
+      if (prevOverlayLayer) {
+        gsap.set(prevOverlayLayer, { scale: 0.72, rotation: 0, autoAlpha: 0 });
       }
-      if (ingredientsLayer) {
+      if (activeBurstLayer) {
         tl.fromTo(
-          ingredientsLayer,
-          { x: 0, scale: 0.72, autoAlpha: 0 },
-          { x: 0, scale: 1.12, autoAlpha: 1, duration: 0.3, ease: 'power2.out', force3D: true },
-          0.04
+          activeBurstLayer,
+          { x: 0, scale: 0.62, rotation: -4, autoAlpha: 0 },
+          { x: 0, scale: 1.12, rotation: 0, autoAlpha: 1, duration: 0.34, ease: 'back.out(1.35)', force3D: true },
+          0.06
         );
       }
     } else {
-      if (ingredientsLayer) {
-        tl.to(ingredientsLayer, { scale: 0.78, autoAlpha: 0, duration: 0.2, ease: 'power2.out', force3D: true }, 0);
+      if (slashBlade) gsap.set(slashBlade, { autoAlpha: 0 });
+      if (slashFlash) gsap.set(slashFlash, { autoAlpha: 0 });
+
+      // Asegura que el corte siga abierto si el cambio de fase ocurre a mitad de otro tween
+      if (intactImg) tl.to(intactImg, { scale: 0.96, rotation: 0, autoAlpha: 0, duration: 0.14, ease: 'power2.out', force3D: true }, 0);
+      if (hasDedicatedCut && cutImg) {
+        tl.to(cutImg, { scale: 1.06, rotation: 0, autoAlpha: 1, duration: 0.2, ease: 'power2.out', force3D: true }, 0);
+      } else if (splitFallback && splitLeft && splitRight) {
+        tl.to(splitFallback, { autoAlpha: 1, duration: 0.12, ease: 'none' }, 0)
+          .to(splitLeft, { x: -24, rotation: -4.2, duration: 0.2, ease: 'power2.out', force3D: true }, 0)
+          .to(splitRight, { x: 24, rotation: 4.2, duration: 0.2, ease: 'power2.out', force3D: true }, 0);
       }
-      if (nutritionLayer) {
+
+      if (prevOverlayLayer) {
+        tl.to(prevOverlayLayer, { scale: 0.78, rotation: 0, autoAlpha: 0, duration: 0.18, ease: 'power2.out', force3D: true }, 0);
+      }
+      if (activeBurstLayer) {
         tl.fromTo(
-          nutritionLayer,
-          { x: 0, scale: 0.72, autoAlpha: 0 },
-          { x: 0, scale: 1.12, autoAlpha: 1, duration: 0.3, ease: 'power2.out', force3D: true },
+          activeBurstLayer,
+          { x: 0, scale: 0.72, rotation: 3, autoAlpha: 0 },
+          { x: 0, scale: 1.12, rotation: 0, autoAlpha: 1, duration: 0.3, ease: 'back.out(1.25)', force3D: true },
           0.04
         );
       }
@@ -1678,13 +1731,13 @@ export function animateDnaSoapSwap(stageEl, direction = 1) {
   const peekNext = stageEl.querySelector('#dna-peek-next');
   const peeks = [peekPrev, peekNext].filter(Boolean);
 
-  if (soapLayer) gsap.killTweensOf(soapLayer, 'x,rotationY,opacity');
+  if (soapLayer) gsap.killTweensOf(soapLayer, 'x,scale,rotationY,opacity');
   if (ingredientsLayer) gsap.killTweensOf(ingredientsLayer, 'x,scale,opacity,visibility');
   if (nutritionLayer) gsap.killTweensOf(nutritionLayer, 'x,scale,opacity,visibility');
   if (peeks.length) gsap.killTweensOf(peeks);
 
   if (prefersReducedMotion()) {
-    if (soapLayer) gsap.set(soapLayer, { x: 0, rotationY: 0, opacity: 1 });
+    if (soapLayer) gsap.set(soapLayer, { x: 0, scale: 1, rotationY: 0, opacity: 1 });
     if (peeks.length) gsap.set(peeks, { x: 0, scale: 0.62, opacity: 0.25 });
     return;
   }
@@ -1696,8 +1749,8 @@ export function animateDnaSoapSwap(stageEl, direction = 1) {
   if (soapLayer) {
     gsap.fromTo(
       soapLayer,
-      { x: direction * slideInDist, rotationY: direction * 8, opacity: 0 },
-      { x: 0, rotationY: 0, opacity: 1, duration: 0.35, ease: 'power3.out', force3D: true }
+      { x: direction * slideInDist, scale: 1, rotationY: direction * 8, opacity: 0 },
+      { x: 0, scale: 1, rotationY: 0, opacity: 1, duration: 0.35, ease: 'power3.out', force3D: true }
     );
   }
 
@@ -1798,16 +1851,17 @@ export function bindDnaSwipe(stageEl, { onCommit, onTap } = {}) {
     const phase = stageEl.dataset.phase || 'base';
     if (!gsap) return;
     if (immediate || prefersReducedMotion()) {
-      if (soapLayer) gsap.set(soapLayer, { x: 0, rotationY: 0, opacity: 1 });
+      if (soapLayer) gsap.set(soapLayer, { x: 0, scale: 1, rotationY: 0, opacity: 1 });
       if (ingredientsLayer && phase === 'active') gsap.set(ingredientsLayer, { x: 0, opacity: 1 });
       if (nutritionLayer && phase === 'nutrition') gsap.set(nutritionLayer, { x: 0, opacity: 1 });
       if (peeks.length) gsap.set(peeks, { x: 0, scale: 0.62, opacity: 0.25 });
       return;
     }
     if (soapLayer) {
-      gsap.killTweensOf(soapLayer, 'x,rotationY,opacity');
+      gsap.killTweensOf(soapLayer, 'x,scale,rotationY,opacity');
       gsap.to(soapLayer, {
         x: 0,
+        scale: 1,
         rotationY: 0,
         opacity: 1,
         duration: 0.26,
@@ -1842,8 +1896,17 @@ export function bindDnaSwipe(stageEl, { onCommit, onTap } = {}) {
     wasDrag = false;
     const { soapLayer } = getNodes();
     if (gsap && soapLayer) {
-      gsap.killTweensOf(soapLayer, 'x,rotationY,opacity');
+      gsap.killTweensOf(soapLayer, 'x,scale,rotationY,opacity');
       gsap.set(soapLayer, { opacity: 1 });
+      if (!prefersReducedMotion()) {
+        gsap.to(soapLayer, {
+          scale: 0.965,
+          duration: 0.08,
+          ease: 'power2.out',
+          force3D: true,
+          overwrite: 'auto',
+        });
+      }
     }
   };
 
@@ -1859,7 +1922,7 @@ export function bindDnaSwipe(stageEl, { onCommit, onTap } = {}) {
       if (Math.abs(dy) > Math.abs(dx) * 1.15) {
         axis = 'y';
         active = false;
-        stageEl.classList.remove('is-dragging');
+        resetVisuals();
         return;
       }
       axis = 'x';
@@ -1884,6 +1947,7 @@ export function bindDnaSwipe(stageEl, { onCommit, onTap } = {}) {
     if (soapLayer) {
       gsap.set(soapLayer, {
         x: liveX,
+        scale: 1,
         rotationY: rotY,
         opacity: clamp(0.42, 1, 1 - ratio * 0.48),
         force3D: true,
@@ -1954,6 +2018,7 @@ export function bindDnaSwipe(stageEl, { onCommit, onTap } = {}) {
         const seq = ++dnaCommitSeq;
         gsap.to(soapLayer, {
           x: -delta * Math.min(stageW * 0.72, 280),
+          scale: 1,
           rotationY: -delta * 8,
           opacity: 0,
           duration: 0.12,

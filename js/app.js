@@ -11,9 +11,9 @@ import {
   getComboPrice,
   formatPrice,
   formatCardPrice,
-} from './data/config.js?v=20261209a';
-import { CATEGORIES, SOAPS, getSoapById } from './data/soaps.js?v=20261209a';
-import { getSoapDna } from './data/dna.js?v=20261209a';
+} from './data/config.js?v=20261209b';
+import { CATEGORIES, SOAPS, getSoapById } from './data/soaps.js?v=20261209b';
+import { getSoapDna } from './data/dna.js?v=20261209b';
 import {
   playIntroLoader,
   prepareHomeEntrance,
@@ -44,7 +44,7 @@ import {
   animateDnaAddFeedback,
   animateToastIn,
   animateToastOut,
-} from './animations.js?v=20261209a';
+} from './animations.js?v=20261209b';
 
 const CART_ICONS = {
   minus: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"></path></svg>`,
@@ -969,6 +969,8 @@ function populateDnaView(
     const fs = el.dnaFrame.style;
     fs.setProperty('--accent', dna.accent);
     fs.setProperty('--accent-rgb', dna.accentRgb);
+    fs.setProperty('--oil-filter', dna.oilFilter || 'brightness(1.12) contrast(1.06) saturate(1.08)');
+    fs.setProperty('--oil-glow-rgb', dna.oilGlowRgb || dna.accentRgb);
   }
 
   if (el.dnaIntactImg) {
