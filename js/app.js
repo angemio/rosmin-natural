@@ -1601,6 +1601,16 @@ function getFilteredSoaps() {
 }
 
 function bindEvents() {
+  document.addEventListener('click', (e) => {
+    const anchor = e.target.closest('a[href="#coleccion"]');
+    if (!anchor) return;
+    e.preventDefault();
+    const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    document.getElementById('coleccion')?.scrollIntoView({
+      behavior: reduced ? 'auto' : 'smooth',
+    });
+  });
+
   el.filterBar.addEventListener('click', (e) => {
     const btn = e.target.closest('[data-cat]');
     if (!btn) return;
